@@ -10,6 +10,7 @@ from app.extensions import db
 from app.models import CharacterTemplate, EncounterTemplate, Combatant
 from app.models.user import User
 from app.utils import MONSTER_TEMPLATES, allowed_file
+from app.utils.image_processing import process_portrait_image
 from app.utils.dnd5_rules import resolve_character_creation
 from app.utils.spell_catalog import get_cantrips, get_spells_for_level
 from app.utils.character_builder_engine import get_rules_loaders
@@ -648,8 +649,13 @@ class TemplateService:
         original_name = secure_filename(uploaded_file.filename or "")
         extension = os.path.splitext(original_name)[1].lower()
         unique_name = f"{uuid.uuid4().hex}{extension}"
-        uploaded_file.save(os.path.join(upload_folder, unique_name))
-        return unique_name
+        destination = os.path.join(upload_folder, unique_name)
+        uploaded_file.save(destination)
+        # Lot 0 : les images (portraits) sont réduites en vignette WebP
+        # (256 px max). Les fichiers non image (PDF…) et les échecs de
+        # traitement conservent le fichier original, sans erreur.
+        processed = process_portrait_image(destination)
+        return processed or unique_name
 
     @staticmethod
     def _compose_builder_equipment(form_data):

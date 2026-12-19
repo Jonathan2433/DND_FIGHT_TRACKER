@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 import os
 import json
 from app.utils.decorators import login_required
+from app.utils.image_processing import process_background_image
 from app.extensions import socketio
 
 
@@ -43,8 +44,12 @@ def _save_uploaded_media(file_storage, allowed_extensions):
     if extension not in allowed_extensions:
         return None
     filename = f"{uuid4().hex}_{secure_filename(file_storage.filename)}"
-    file_storage.save(os.path.join(current_app.config['UPLOAD_FOLDER'], filename))
-    return filename
+    destination = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
+    file_storage.save(destination)
+    # Lot 0 : fond de carte redimensionné (max 1920 px) et converti en WebP.
+    # Les vidéos et les échecs de traitement conservent le fichier original.
+    processed = process_background_image(destination)
+    return processed or filename
 
 
 def _save_remote_image(image_url, allowed_extensions):
@@ -78,7 +83,9 @@ def _save_remote_image(image_url, allowed_extensions):
             destination = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
             with open(destination, 'wb') as output_file:
                 output_file.write(response.read())
-            return filename
+            # Lot 0 : même traitement que les fonds uploadés (max 1920 px, WebP).
+            processed = process_background_image(destination)
+            return processed or filename
     except Exception:
         return None
 

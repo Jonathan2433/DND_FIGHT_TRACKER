@@ -13,6 +13,7 @@ from app.models import CharacterTemplate
 from app.models.story_arc import StoryArc
 from app.extensions import db
 from app.utils import allowed_file
+from app.utils.image_processing import process_portrait_image
 
 bp = Blueprint('pnj', __name__, url_prefix='/pnj')
 
@@ -38,7 +39,13 @@ def create_pnj(campaign_id):
                 original_filename = secure_filename(image.filename)
                 _, extension = os.path.splitext(original_filename)
                 image_filename = f"{uuid4().hex}{extension.lower()}"
-                image.save(os.path.join(current_app.config['UPLOAD_FOLDER'], image_filename))
+                image_path = os.path.join(current_app.config['UPLOAD_FOLDER'], image_filename)
+                image.save(image_path)
+                # Lot 0 : portrait réduit en vignette WebP (256 px max) ;
+                # en cas d'échec du traitement, l'original est conservé.
+                processed = process_portrait_image(image_path)
+                if processed:
+                    image_filename = processed
 
             story_arc_id = request.form.get('story_arc_id', type=int)
             story_arc = None

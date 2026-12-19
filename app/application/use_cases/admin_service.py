@@ -12,10 +12,25 @@ from app.models.activity import SiteActivityLog
 class AdminService:
     """Service dédié au back office administrateur."""
 
+    # Endpoints de polling : appelés en boucle par les pages ouvertes, ils
+    # noyaient le journal d'activité (et coûtaient un INSERT par appel).
+    # Ils sont exclus de la journalisation, par nom d'endpoint.
+    UNLOGGED_ENDPOINTS = frozenset({
+        'notification.header_data',
+        'combat.combat_state',
+    })
+
+    # Rétention du journal d'activité : purge des entrées de plus de 30 jours.
+    ACTIVITY_RETENTION_DAYS = 30
+    _last_activity_purge_date = None
+
     @staticmethod
     def log_request_activity(request, response, started_at):
         """Tracer une requête HTTP pour audit technique."""
         if request.endpoint == 'static' or request.path.startswith('/static/'):
+            return
+
+        if request.endpoint in AdminService.UNLOGGED_ENDPOINTS:
             return
 
         duration_ms = None
@@ -35,6 +50,30 @@ class AdminService:
             duration_ms=duration_ms,
         )
         db.session.add(log_entry)
+        db.session.commit()
+
+        # Purge de rétention, au plus une fois par jour (garde en mémoire).
+        try:
+            AdminService.purge_old_activity_logs()
+        except Exception:
+            db.session.rollback()
+
+    @staticmethod
+    def purge_old_activity_logs():
+        """Supprimer les journaux d'activité de plus de 30 jours.
+
+        Ne s'exécute qu'une fois par jour et par processus : la date de la
+        dernière purge est gardée en mémoire de classe.
+        """
+        today = datetime.utcnow().date()
+        if AdminService._last_activity_purge_date == today:
+            return
+        AdminService._last_activity_purge_date = today
+
+        cutoff = datetime.utcnow() - timedelta(days=AdminService.ACTIVITY_RETENTION_DAYS)
+        SiteActivityLog.query.filter(
+            SiteActivityLog.created_at < cutoff
+        ).delete(synchronize_session=False)
         db.session.commit()
 
     @staticmethod

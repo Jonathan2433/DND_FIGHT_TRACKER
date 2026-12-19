@@ -25,8 +25,12 @@ class Config:
     # Upload configuration
     UPLOAD_FOLDER = os.path.join("static", "uploads")
     ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "mp4", "webm", "mov"}
-    UPLOAD_MAX_MB = int(os.environ.get("UPLOAD_MAX_MB", 64))
+    UPLOAD_MAX_MB = int(os.environ.get("UPLOAD_MAX_MB", 16))
     MAX_CONTENT_LENGTH = UPLOAD_MAX_MB * 1024 * 1024
+
+    # Cache des fichiers statiques servis par Flask (7 jours) : sans réglage,
+    # Werkzeug répondait « no-cache » et chaque page rechargeait ses 25 fichiers.
+    SEND_FILE_MAX_AGE_DEFAULT = timedelta(days=7)
 
     # Email configuration
     MAIL_SERVER = os.environ.get('MAIL_SERVER', 'smtp.hostinger.com')

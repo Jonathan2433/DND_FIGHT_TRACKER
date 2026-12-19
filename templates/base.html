@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/combat.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/hud.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/templates.css') }}">
@@ -30,6 +29,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/objectives/pnj-inline.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/objectives/character-inline.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/objectives/combat-inline.css') }}">
+    {% block extra_styles %}{% endblock %}
 </head>
 <body>
     <div class="site-shell">
@@ -60,6 +60,9 @@
                         <a href="{{ url_for('main.index') }}" class="site-nav__link">Accueil</a>
                         <a href="{{ url_for('campaign.list_campaigns') }}" class="site-nav__link">Campagnes</a>
                         <a href="{{ url_for('main.spell_library') }}" class="site-nav__link">Sorts</a>
+                        {% if session.user_id %}
+                            <a href="{{ url_for('main.favorite_spells') }}" class="site-nav__link">Mes sorts</a>
+                        {% endif %}
 
                         {% if session.user_id %}
                             <a href="{{ url_for('template.manage_templates') }}" class="site-nav__link">Personnages</a>
@@ -170,6 +173,7 @@
                     <!--<a href="{{ url_for('main.index') }}">Accueil</a>-->
                     <a href="{{ url_for('campaign.list_campaigns') }}">Campagnes</a>
                     <a href="{{ url_for('main.spell_library') }}">Sorts</a>
+                    <a href="{{ url_for('main.favorite_spells') }}">Mes sorts</a>
                     {% if session.user_id %}
                         <a href="{{ url_for('template.manage_templates') }}">Personnages</a>
                         <a href="{{ url_for('auth.profile') }}">Profil</a>
@@ -186,7 +190,6 @@
         </footer>
     </div>
     <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
-    <script src="{{ url_for('static', filename='js/dynamic_style.js') }}"></script>
     <script src="{{ url_for('static', filename='js/mobile_nav.js') }}"></script>
     <script src="{{ url_for('static', filename='js/notification_center.js') }}"></script>
     <script>
@@ -209,5 +212,6 @@
             });
         });
     </script>
+    {% block extra_scripts %}{% endblock %}
 </body>
 </html>
