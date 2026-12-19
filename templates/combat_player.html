@@ -1356,19 +1356,24 @@ function initializeEvents() {
     initializeBattlemapFullscreen();
 }
 
-// ✅ NOUVEAU : Auto-refresh périodique en fallback si WebSocket échoue
+// ✅ Filet de secours : les mises à jour arrivent en temps réel via le
+// WebSocket (événement 'combat_update' ci-dessus). Ce polling lent (30 s)
+// ne sert qu'à rattraper un événement manqué, et il se met en pause quand
+// l'onglet est caché pour ne pas interroger le serveur pour rien.
 let autoRefreshInterval = null;
 
 function startAutoRefresh() {
-    // Vérification périodique toutes les 3 secondes
     autoRefreshInterval = setInterval(async function() {
+        if (document.hidden) {
+            return;
+        }
         try {
-            // Mettre à jour régulièrement aussi les positions de tokens et le fond de battlemap
+            // Mettre à jour aussi les positions de tokens et le fond de battlemap
             await updateCombatDisplay();
         } catch (error) {
             console.error('❌ Erreur de synchronisation auto-refresh:', error);
         }
-    }, 3000);
+    }, 30000);
 }
 
 function stopAutoRefresh() {
