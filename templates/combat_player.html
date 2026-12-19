@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/combat.css') }}">
+{% endblock %}
 {% block content %}
 
 <!-- ✅ Mode normal sans barre PJ en bas -->
@@ -86,11 +89,11 @@
                                     {% set ratio = c.hp_current / c.hp_max %}
                                     <div class="pj-hp-bar">
                                         <div class="pj-hp-fill js-width {% if ratio > 0.6 %}hp-green{% elif ratio > 0.3 %}hp-yellow{% elif ratio > 0.1 %}hp-orange{% else %}hp-red{% endif %}"
-                                             data-width="{{ (ratio * 100)|round(1) }}%"></div>
+                                             style="width:{{ (ratio * 100)|round(1) }}%"></div>
 
                                         {% if c.temp_hp > 0 %}
                                             <div class="pj-temp-hp js-width"
-                                                 data-width="{{ ((c.temp_hp / c.hp_max) * 100)|round(1) }}%"></div>
+                                                 style="width:{{ ((c.temp_hp / c.hp_max) * 100)|round(1) }}%"></div>
                                         {% endif %}
                                     </div>
 
@@ -142,7 +145,7 @@
                     <div class="hp-container">
                         <div class="hp-bar-container">
                             <div class="hp-bar js-width {% if ratio > 0.75 %}hp-green{% elif ratio > 0.4 %}hp-yellow{% elif ratio > 0.1 %}hp-orange{% else %}hp-red{% endif %}"
-                                 data-width="{{ ratio * 100 }}%"></div>
+                                 style="width:{{ ratio * 100 }}%"></div>
                         </div>
                         <div class="hp-text">{{ c.hp_current }} / {{ c.hp_max }} PV</div>
                         {% if c.temp_hp > 0 %}
@@ -320,11 +323,11 @@
                             {% set ratio = c.hp_current / c.hp_max %}
                             <div class="pj-hp-bar">
                                 <div class="pj-hp-fill js-width {% if ratio > 0.6 %}hp-green{% elif ratio > 0.3 %}hp-yellow{% elif ratio > 0.1 %}hp-orange{% else %}hp-red{% endif %}"
-                                     data-width="{{ (ratio * 100)|round(1) }}%"></div>
+                                     style="width:{{ (ratio * 100)|round(1) }}%"></div>
 
                                 {% if c.temp_hp > 0 %}
                                     <div class="pj-temp-hp js-width"
-                                         data-width="{{ ((c.temp_hp / c.hp_max) * 100)|round(1) }}%"></div>
+                                         style="width:{{ ((c.temp_hp / c.hp_max) * 100)|round(1) }}%"></div>
                                 {% endif %}
                             </div>
 
@@ -369,7 +372,6 @@
         <video id="capture-preview" autoplay muted class="inl-combat-005"></video>
     </div>
 </div>
-<script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
 <script>
 // Initialisation WebSocket
 const socket = window.io ? io() : null;
@@ -524,6 +526,16 @@ function exitHudMode() {
 }
 
 // ✅ CORRECTION : Initialiser les chronos séparément pour éviter les conflits
+function formatChrono(totalSeconds) {
+    const s = Math.max(0, Math.floor(totalSeconds));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return h > 0
+        ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`
+        : `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+}
+
 function initializeChronos() {
     {% if combat.has_started %}
     console.log('Initialisation des chronos...');
@@ -538,21 +550,21 @@ function initializeChronos() {
         const combatSeconds = Math.floor((now - startTime) / 1000);
         const combatTimeElement = document.getElementById('combat-time');
         if (combatTimeElement) {
-            combatTimeElement.textContent = `${Math.floor(combatSeconds / 60).toString().padStart(2, '0')}:${(combatSeconds % 60).toString().padStart(2, '0')}`;
+            combatTimeElement.textContent = `${formatChrono(combatSeconds)}`;
         }
 
         // Round time
         const roundSeconds = Math.floor((now - roundStart) / 1000);
         const roundTimeElement = document.getElementById('round-time');
         if (roundTimeElement) {
-            roundTimeElement.textContent = `${Math.floor(roundSeconds / 60).toString().padStart(2, '0')}:${(roundSeconds % 60).toString().padStart(2, '0')}`;
+            roundTimeElement.textContent = `${formatChrono(roundSeconds)}`;
         }
 
         // Turn time
         const turnSeconds = Math.floor((now - turnStart) / 1000);
         const turnTimeElement = document.getElementById('turn-time');
         if (turnTimeElement) {
-            turnTimeElement.textContent = `${Math.floor(turnSeconds / 60).toString().padStart(2, '0')}:${(turnSeconds % 60).toString().padStart(2, '0')}`;
+            turnTimeElement.textContent = `${formatChrono(turnSeconds)}`;
         }
     }
 
@@ -575,19 +587,19 @@ function initializeHudChronos() {
         const combatSeconds = Math.floor((now - startTime) / 1000);
         const hudCombatTime = document.getElementById('hud-combat-time');
         if (hudCombatTime) {
-            hudCombatTime.textContent = `${Math.floor(combatSeconds / 60).toString().padStart(2, '0')}:${(combatSeconds % 60).toString().padStart(2, '0')}`;
+            hudCombatTime.textContent = `${formatChrono(combatSeconds)}`;
         }
 
         const roundSeconds = Math.floor((now - roundStart) / 1000);
         const hudRoundTime = document.getElementById('hud-round-time');
         if (hudRoundTime) {
-            hudRoundTime.textContent = `${Math.floor(roundSeconds / 60).toString().padStart(2, '0')}:${(roundSeconds % 60).toString().padStart(2, '0')}`;
+            hudRoundTime.textContent = `${formatChrono(roundSeconds)}`;
         }
 
         const turnSeconds = Math.floor((now - turnStart) / 1000);
         const hudTurnTime = document.getElementById('hud-turn-time');
         if (hudTurnTime) {
-            hudTurnTime.textContent = `${Math.floor(turnSeconds / 60).toString().padStart(2, '0')}:${(turnSeconds % 60).toString().padStart(2, '0')}`;
+            hudTurnTime.textContent = `${formatChrono(turnSeconds)}`;
         }
     }
 
@@ -908,9 +920,9 @@ function updatePJBar(combatState) {
                 <div class="pj-ac">${formatAcDisplay(c)}</div>
                 <div class="pj-hp-container">
                     <div class="pj-hp-bar">
-                        <div class="pj-hp-fill js-width ${hpColor}" data-width="${(ratio * 100).toFixed(1)}%"></div>
+                        <div class="pj-hp-fill js-width ${hpColor}" style="width:${(ratio * 100).toFixed(1)}%"></div>
                         ${c.temp_hp > 0 ?
-                            `<div class="pj-temp-hp js-width" data-width="${((c.temp_hp / c.hp_max) * 100).toFixed(1)}%"></div>` :
+                            `<div class="pj-temp-hp js-width" style="width:${((c.temp_hp / c.hp_max) * 100).toFixed(1)}%"></div>` :
                             ''
                         }
                     </div>
@@ -978,9 +990,9 @@ function updateBattlemapFullscreenHud(combatants, currentActorId) {
                     <div class="pj-ac">${formatAcDisplay(combatant)}</div>
                     <div class="pj-hp-container">
                         <div class="pj-hp-bar">
-                            <div class="pj-hp-fill js-width ${hpColor}" data-width="${(ratio * 100).toFixed(1)}%"></div>
+                            <div class="pj-hp-fill js-width ${hpColor}" style="width:${(ratio * 100).toFixed(1)}%"></div>
                             ${combatant.temp_hp > 0
-                                ? `<div class="pj-temp-hp js-width" data-width="${((combatant.temp_hp / combatant.hp_max) * 100).toFixed(1)}%"></div>`
+                                ? `<div class="pj-temp-hp js-width" style="width:${((combatant.temp_hp / combatant.hp_max) * 100).toFixed(1)}%"></div>`
                                 : ''}
                         </div>
                         <div class="pj-hp-text">
@@ -1076,7 +1088,7 @@ function createCombatantElement(combatant, currentActorId) {
             <div class="hp-container">
                 <div class="hp-bar-container">
                     <div class="hp-bar js-width ${ratio > 0.75 ? 'hp-green' : ratio > 0.4 ? 'hp-yellow' : ratio > 0.1 ? 'hp-orange' : 'hp-red'}"
-                         data-width="${ratio * 100}%"></div>
+                         style="width:${ratio * 100}%"></div>
                 </div>
                 <div class="hp-text">${combatant.hp_current} / ${combatant.hp_max} PV</div>
                 <span class="temp-hp-text ${combatant.temp_hp > 0 ? '' : 'is-hidden'}">${combatant.temp_hp > 0 ? `(+${combatant.temp_hp} temp)` : ''}</span>
@@ -1204,8 +1216,8 @@ function createHudPjPortrait(combatant, currentActorId) {
         <div class="hud-pj-hp">
             <div class="hud-pj-hp-bar">
                 <div class="hud-pj-hp-fill js-width ${ratio > 0.75 ? 'hp-green' : ratio > 0.4 ? 'hp-yellow' : ratio > 0.1 ? 'hp-orange' : 'hp-red'}"
-                     data-width="${ratio * 100}%"></div>
-                ${combatant.temp_hp > 0 ? `<div class="hud-pj-temp-hp js-width" data-width="${(combatant.temp_hp / combatant.hp_max) * 100}%"></div>` : ''}
+                     style="width:${ratio * 100}%"></div>
+                ${combatant.temp_hp > 0 ? `<div class="hud-pj-temp-hp js-width" style="width:${(combatant.temp_hp / combatant.hp_max) * 100}%"></div>` : ''}
             </div>
             <div class="hud-pj-hp-text">${combatant.hp_current}/${combatant.hp_max}${combatant.temp_hp > 0 ? ` (+${combatant.temp_hp})` : ''}</div>
         </div>
@@ -1347,19 +1359,24 @@ function initializeEvents() {
     initializeBattlemapFullscreen();
 }
 
-// ✅ NOUVEAU : Auto-refresh périodique en fallback si WebSocket échoue
+// ✅ Filet de secours : les mises à jour arrivent en temps réel via le
+// WebSocket (événement 'combat_update' ci-dessus). Ce polling lent (30 s)
+// ne sert qu'à rattraper un événement manqué, et il se met en pause quand
+// l'onglet est caché pour ne pas interroger le serveur pour rien.
 let autoRefreshInterval = null;
 
 function startAutoRefresh() {
-    // Vérification périodique toutes les 3 secondes
     autoRefreshInterval = setInterval(async function() {
+        if (document.hidden) {
+            return;
+        }
         try {
-            // Mettre à jour régulièrement aussi les positions de tokens et le fond de battlemap
+            // Mettre à jour aussi les positions de tokens et le fond de battlemap
             await updateCombatDisplay();
         } catch (error) {
             console.error('❌ Erreur de synchronisation auto-refresh:', error);
         }
-    }, 3000);
+    }, 30000);
 }
 
 function stopAutoRefresh() {

@@ -13,7 +13,10 @@
     }
 
     const HEADER_DATA_URL = '/notifications/header_data';
-    const POLL_INTERVAL_MS = 15000;
+    // Lot 0 : le temps réel passe par Socket.IO. Le polling HTTP n'est plus
+    // qu'un filet de secours à 120 s, actif uniquement quand le socket est
+    // déconnecté (ou absent), pour ne pas marteler le serveur en continu.
+    const FALLBACK_POLL_INTERVAL_MS = 120000;
 
     const renderBadge = (unreadCount) => {
         let badge = center.querySelector('[data-notification-badge]');
@@ -172,6 +175,24 @@
         }
     });
 
+    // --- Filet de secours : polling lent uniquement si le socket est down ---
+    let fallbackTimer = null;
+
+    const startFallbackPolling = () => {
+        if (fallbackTimer !== null) {
+            return;
+        }
+        fallbackTimer = window.setInterval(refreshNotifications, FALLBACK_POLL_INTERVAL_MS);
+    };
+
+    const stopFallbackPolling = () => {
+        if (fallbackTimer === null) {
+            return;
+        }
+        window.clearInterval(fallbackTimer);
+        fallbackTimer = null;
+    };
+
     if (window.io) {
         const socket = io();
         socket.emit('join_notifications');
@@ -182,8 +203,19 @@
             renderBadge(payload.unread_count);
             refreshNotifications();
         });
+        socket.on('connect', () => {
+            // Socket (re)connecté : le temps réel reprend, on coupe le filet
+            // et on resynchronise immédiatement l'affichage.
+            stopFallbackPolling();
+            refreshNotifications();
+        });
+        socket.on('disconnect', () => {
+            startFallbackPolling();
+        });
+    } else {
+        // Pas de Socket.IO disponible : le filet de secours est le seul canal.
+        startFallbackPolling();
     }
 
     refreshNotifications();
-    window.setInterval(refreshNotifications, POLL_INTERVAL_MS);
 })();

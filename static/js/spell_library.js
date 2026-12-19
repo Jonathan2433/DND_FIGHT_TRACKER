@@ -11,6 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const FAVORITES_STORAGE_KEY = 'spell_library_favorites';
     const pageMode = section.dataset.pageMode || 'library';
+    // Lot 0 : sur la bibliothèque, filtres et pagination sont gérés par le
+    // serveur (query string). Le JS ne s'occupe alors que des favoris et de
+    // la soumission automatique du formulaire. La page « Mes sorts » garde
+    // l'ancien comportement 100 % client (les favoris sont en localStorage,
+    // le serveur ne peut pas les filtrer).
+    const serverPaginated = section.dataset.serverPaginated === 'true';
     const cards = Array.from(grid.querySelectorAll('.spell-card'));
     const filterIds = ['school', 'casting_time', 'class', 'duration', 'level'];
 
@@ -70,6 +76,43 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    // --- Mode paginé serveur (bibliothèque) ---
+    if (serverPaginated) {
+        grid.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-favorite-toggle]');
+            if (!button) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const { slug } = button.dataset;
+            if (!slug) {
+                return;
+            }
+
+            if (favoriteSlugs.has(slug)) {
+                favoriteSlugs.delete(slug);
+            } else {
+                favoriteSlugs.add(slug);
+            }
+
+            saveFavorites(favoriteSlugs);
+            updateFavoriteButtons();
+        });
+
+        // Les listes déroulantes appliquent le filtre immédiatement ;
+        // la recherche par nom se valide avec Entrée ou le bouton Filtrer.
+        form.querySelectorAll('select').forEach((select) => {
+            select.addEventListener('change', () => form.submit());
+        });
+
+        updateFavoriteButtons();
+        return;
+    }
+
+    // --- Mode client historique (page « Mes sorts ») ---
     const datasetKeyByFilter = {
         casting_time: 'castingTime',
         class: 'classes',

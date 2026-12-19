@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/combat.css') }}">
+{% endblock %}
 {% block content %}
 
 <div class="combat-layout">
@@ -178,6 +181,15 @@
                     🏁 Clôturer le combat
                 </a>
             {% endif %}
+
+            <!-- SUPPRIMER LE COMBAT (route existante combat.delete_combat) -->
+            <form method="POST"
+                  action="{{ url_for('combat.delete_combat', combat_id=combat.id) }}"
+                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer définitivement ce combat ? Cette action est irréversible.');">
+                <button type="submit" class="btn-danger">
+                    🗑️ Supprimer le combat
+                </button>
+            </form>
             </div>
 
         </div>
@@ -196,6 +208,9 @@
                 <button type="submit" class="btn-primary">Uploader le fond</button>
             </form>
             <div id="battlemap-fullscreen-target" class="battlemap-fullscreen-target">
+                <button type="button" class="btn-secondary btn-battlemap-exit" data-battlemap-fullscreen-exit>
+                    🡼 Quitter le plein écran
+                </button>
                 <div id="battlemap-board" class="battlemap-board">
                 {% if combat.battlemap_media_filename %}
                     {% if combat.battlemap_media_type == 'video' %}
@@ -391,11 +406,11 @@
                     <div class="hp-bar-container">
                         {% set hp_ratio = (c.hp_current / c.hp_max) if c.hp_max else 0 %}
                         <div class="hp-bar js-width {% if hp_ratio > 0.6 %}hp-green{% elif hp_ratio > 0.3 %}hp-yellow{% elif hp_ratio > 0.1 %}hp-orange{% else %}hp-red{% endif %}"
-                             data-width="{{ hp_ratio * 100 }}%">
+                             style="width:{{ hp_ratio * 100 }}%">
                         </div>
                     </div>
                     <div class="temp-hp-container">
-                        <div class="temp-hp-bar js-width" data-width="{{ (c.temp_hp / c.hp_max) * 100 if c.hp_max else 0 }}%"></div>
+                        <div class="temp-hp-bar js-width" style="width:{{ (c.temp_hp / c.hp_max) * 100 if c.hp_max else 0 }}%"></div>
                     </div>
                 </div>
 
@@ -499,7 +514,6 @@
 <!-- SCRIPTS -->
 <!-- ========================= -->
 
-<script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     const combatId = {{ combat.id }};
@@ -562,10 +576,14 @@ document.addEventListener("DOMContentLoaded", function() {
     /* CHRONOS TEMPS RÉEL */
     {% if combat.has_started and start_time and round_start and turn_start %}
 
-    function formatTime(seconds) {
-        let m = Math.floor(seconds / 60);
-        let s = seconds % 60;
-        return String(m).padStart(2, '0') + ":" + String(s).padStart(2, '0');
+    function formatTime(totalSeconds) {
+        const s = Math.max(0, Math.floor(totalSeconds));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return h > 0
+            ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`
+            : `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
     }
 
     const combatStart = new Date("{{ start_time.isoformat() }}Z");
@@ -609,6 +627,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (battlemapFullscreenToggle) {
         battlemapFullscreenToggle.addEventListener('click', toggleBattlemapFullscreen);
+    }
+
+    const battlemapFullscreenExit = document.querySelector('[data-battlemap-fullscreen-exit]');
+    if (battlemapFullscreenExit) {
+        battlemapFullscreenExit.addEventListener('click', toggleBattlemapFullscreen);
     }
 
     document.addEventListener('fullscreenchange', () => {

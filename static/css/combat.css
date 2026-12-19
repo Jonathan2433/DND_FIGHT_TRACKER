@@ -807,7 +807,22 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+}
+
+/* Bouton de sortie du plein écran battle map : visible uniquement en plein écran */
+.btn-battlemap-exit {
+    display: none;
+}
+
+.battlemap-fullscreen-target:fullscreen .btn-battlemap-exit,
+.battlemap-fullscreen-target:-webkit-full-screen .btn-battlemap-exit,
+body.battlemap-mobile-expanded .btn-battlemap-exit {
+    display: block;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 30;
 }
 
 .battlemap-empty {
