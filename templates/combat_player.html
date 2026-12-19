@@ -369,7 +369,6 @@
         <video id="capture-preview" autoplay muted class="inl-combat-005"></video>
     </div>
 </div>
-<script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
 <script>
 // Initialisation WebSocket
 const socket = window.io ? io() : null;
@@ -524,6 +523,16 @@ function exitHudMode() {
 }
 
 // ✅ CORRECTION : Initialiser les chronos séparément pour éviter les conflits
+function formatChrono(totalSeconds) {
+    const s = Math.max(0, Math.floor(totalSeconds));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return h > 0
+        ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`
+        : `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+}
+
 function initializeChronos() {
     {% if combat.has_started %}
     console.log('Initialisation des chronos...');
@@ -538,21 +547,21 @@ function initializeChronos() {
         const combatSeconds = Math.floor((now - startTime) / 1000);
         const combatTimeElement = document.getElementById('combat-time');
         if (combatTimeElement) {
-            combatTimeElement.textContent = `${Math.floor(combatSeconds / 60).toString().padStart(2, '0')}:${(combatSeconds % 60).toString().padStart(2, '0')}`;
+            combatTimeElement.textContent = `${formatChrono(combatSeconds)}`;
         }
 
         // Round time
         const roundSeconds = Math.floor((now - roundStart) / 1000);
         const roundTimeElement = document.getElementById('round-time');
         if (roundTimeElement) {
-            roundTimeElement.textContent = `${Math.floor(roundSeconds / 60).toString().padStart(2, '0')}:${(roundSeconds % 60).toString().padStart(2, '0')}`;
+            roundTimeElement.textContent = `${formatChrono(roundSeconds)}`;
         }
 
         // Turn time
         const turnSeconds = Math.floor((now - turnStart) / 1000);
         const turnTimeElement = document.getElementById('turn-time');
         if (turnTimeElement) {
-            turnTimeElement.textContent = `${Math.floor(turnSeconds / 60).toString().padStart(2, '0')}:${(turnSeconds % 60).toString().padStart(2, '0')}`;
+            turnTimeElement.textContent = `${formatChrono(turnSeconds)}`;
         }
     }
 
@@ -575,19 +584,19 @@ function initializeHudChronos() {
         const combatSeconds = Math.floor((now - startTime) / 1000);
         const hudCombatTime = document.getElementById('hud-combat-time');
         if (hudCombatTime) {
-            hudCombatTime.textContent = `${Math.floor(combatSeconds / 60).toString().padStart(2, '0')}:${(combatSeconds % 60).toString().padStart(2, '0')}`;
+            hudCombatTime.textContent = `${formatChrono(combatSeconds)}`;
         }
 
         const roundSeconds = Math.floor((now - roundStart) / 1000);
         const hudRoundTime = document.getElementById('hud-round-time');
         if (hudRoundTime) {
-            hudRoundTime.textContent = `${Math.floor(roundSeconds / 60).toString().padStart(2, '0')}:${(roundSeconds % 60).toString().padStart(2, '0')}`;
+            hudRoundTime.textContent = `${formatChrono(roundSeconds)}`;
         }
 
         const turnSeconds = Math.floor((now - turnStart) / 1000);
         const hudTurnTime = document.getElementById('hud-turn-time');
         if (hudTurnTime) {
-            hudTurnTime.textContent = `${Math.floor(turnSeconds / 60).toString().padStart(2, '0')}:${(turnSeconds % 60).toString().padStart(2, '0')}`;
+            hudTurnTime.textContent = `${formatChrono(turnSeconds)}`;
         }
     }
 
