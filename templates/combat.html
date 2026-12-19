@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/combat.css') }}">
+{% endblock %}
 {% block content %}
 
 <div class="combat-layout">
@@ -403,11 +406,11 @@
                     <div class="hp-bar-container">
                         {% set hp_ratio = (c.hp_current / c.hp_max) if c.hp_max else 0 %}
                         <div class="hp-bar js-width {% if hp_ratio > 0.6 %}hp-green{% elif hp_ratio > 0.3 %}hp-yellow{% elif hp_ratio > 0.1 %}hp-orange{% else %}hp-red{% endif %}"
-                             data-width="{{ hp_ratio * 100 }}%">
+                             style="width:{{ hp_ratio * 100 }}%">
                         </div>
                     </div>
                     <div class="temp-hp-container">
-                        <div class="temp-hp-bar js-width" data-width="{{ (c.temp_hp / c.hp_max) * 100 if c.hp_max else 0 }}%"></div>
+                        <div class="temp-hp-bar js-width" style="width:{{ (c.temp_hp / c.hp_max) * 100 if c.hp_max else 0 }}%"></div>
                     </div>
                 </div>
 
