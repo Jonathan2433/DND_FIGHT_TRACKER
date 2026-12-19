@@ -124,19 +124,141 @@ def public_campaigns():
     return render_template('campaign/public_campaigns.html', public_campaigns=campaigns)
 
 
+# --- Bibliothèque de sorts : pagination et filtres côté serveur (Lot 0) ---
+
+SPELLS_PER_PAGE = 50
+
+SPELL_FILTER_KEYS = (
+    'name', 'school', 'level', 'casting_time', 'class', 'duration', 'concentration', 'ritual',
+)
+
+SPELL_CLASS_LABELS = {
+    'artificer': 'Artificier',
+    'bard': 'Barde',
+    'cleric': 'Clerc',
+    'druid': 'Druide',
+    'fighter': 'Guerrier',
+    'monk': 'Moine',
+    'paladin': 'Paladin',
+    'ranger': 'Rôdeur',
+    'rogue': 'Roublard',
+    'sorcerer': 'Ensorceleur',
+    'warlock': 'Occultiste',
+    'wizard': 'Magicien',
+}
+
+
+def _apply_spell_filters(spells, filters):
+    """Appliquer les filtres de la bibliothèque (même sémantique que l'ancien filtrage client)."""
+    name = filters['name'].lower()
+    school = filters['school']
+    level = filters['level']
+    casting_time = filters['casting_time']
+    class_name = filters['class'].lower()
+    duration = filters['duration']
+    concentration = filters['concentration']
+    ritual = filters['ritual']
+
+    def matches(spell):
+        if name and name not in (spell.get('name') or '').lower():
+            return False
+        if school and spell.get('school') != school:
+            return False
+        if level and str(spell.get('level')) != level:
+            return False
+        if casting_time and spell.get('casting_time') != casting_time:
+            return False
+        if class_name and class_name not in [item.lower() for item in spell.get('classes') or []]:
+            return False
+        if duration and spell.get('duration') != duration:
+            return False
+        if concentration and spell.get('concentration') != concentration:
+            return False
+        if ritual and spell.get('ritual') != ritual:
+            return False
+        return True
+
+    return [spell for spell in spells if matches(spell)]
+
+
+def _spell_filter_options(spells):
+    """Valeurs distinctes proposées dans les listes déroulantes des filtres."""
+    def distinct(key):
+        values = {
+            str(spell.get(key) or '').strip()
+            for spell in spells
+            if str(spell.get(key) or '').strip()
+        }
+        return sorted(values, key=lambda value: value.lower())
+
+    class_keys = sorted({
+        item for spell in spells for item in spell.get('classes') or [] if item
+    })
+
+    return {
+        'schools': distinct('school'),
+        'casting_times': distinct('casting_time'),
+        'durations': distinct('duration'),
+        'classes': [
+            {'value': key, 'label': SPELL_CLASS_LABELS.get(key, key)}
+            for key in class_keys
+        ],
+        'levels': sorted({
+            spell.get('level') for spell in spells if spell.get('level') is not None
+        }),
+    }
+
+
 @bp.route('/bibliotheque-des-sorts')
 def spell_library():
-    """Bibliothèque publique de sorts."""
+    """Bibliothèque publique de sorts : filtres en query string appliqués avant la pagination serveur."""
     spells = sorted(load_spell_catalog(), key=lambda spell: spell.get('name', '').lower())
-    for spell in spells:
+    filters = {
+        key: (request.args.get(key) or '').strip()
+        for key in SPELL_FILTER_KEYS
+    }
+    filter_options = _spell_filter_options(spells)
+    filtered = _apply_spell_filters(spells, filters)
+
+    total = len(filtered)
+    total_pages = max(1, (total + SPELLS_PER_PAGE - 1) // SPELLS_PER_PAGE)
+    try:
+        page = int(request.args.get('page', 1))
+    except (TypeError, ValueError):
+        page = 1
+    page = min(max(page, 1), total_pages)
+
+    start = (page - 1) * SPELLS_PER_PAGE
+    page_spells = filtered[start:start + SPELLS_PER_PAGE]
+    for spell in page_spells:
         spell['slug'] = _slugify_spell_name(spell.get('name', ''))
-    return render_template('spell_library.html', spells=spells, page_mode='library')
+
+    return render_template(
+        'spell_library.html',
+        spells=page_spells,
+        page_mode='library',
+        filters=filters,
+        filter_options=filter_options,
+        pagination_args={key: value for key, value in filters.items() if value},
+        pagination={
+            'page': page,
+            'total_pages': total_pages,
+            'total': total,
+            'per_page': SPELLS_PER_PAGE,
+        },
+    )
 
 
 @bp.route('/mes-sorts')
 @login_required
 def favorite_spells():
-    """Vue dédiée aux sorts favoris (stockage local navigateur)."""
+    """Vue dédiée aux sorts favoris (stockage local navigateur).
+
+    Les favoris vivent dans le localStorage du navigateur : le serveur ne
+    peut pas les filtrer. Cette page conserve donc le rendu complet et le
+    filtrage client, inchangés ; seule la bibliothèque est paginée côté
+    serveur.
+    """
     spells = sorted(load_spell_catalog(), key=lambda spell: spell.get('name', '').lower())
     for spell in spells:
         spell['slug'] = _slugify_spell_name(spell.get('name', ''))

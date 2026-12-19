@@ -210,8 +210,24 @@ def _load_spell_catalog_from_rules_json() -> list[dict[str, Any]]:
     return normalized
 
 
+_CATALOG_CACHE: list[dict[str, Any]] | None = None
+
+
 def load_spell_catalog() -> list[dict[str, Any]]:
-    """Retourner la liste complete des sorts depuis la base JSON prioritaire, sinon fallback legacy."""
+    """Retourner la liste complete des sorts, chargée une seule fois puis servie depuis un cache mémoire.
+
+    Le catalogue est statique (fichiers JSON du dépôt) : le relire et le
+    re-parser à chaque requête coûtait un accès disque complet par page.
+    Le cache est invalidé au redéploiement/redémarrage, ce qui suffit.
+    """
+    global _CATALOG_CACHE
+    if _CATALOG_CACHE is None:
+        _CATALOG_CACHE = _load_spell_catalog_uncached()
+    return _CATALOG_CACHE
+
+
+def _load_spell_catalog_uncached() -> list[dict[str, Any]]:
+    """Charger le catalogue depuis la base JSON prioritaire, sinon fallback legacy."""
     rules_json_spells = _load_spell_catalog_from_rules_json()
     if rules_json_spells:
         return rules_json_spells
