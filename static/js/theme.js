@@ -1,34 +1,33 @@
-/* ExalQuest — LOT 1 : bascule de thème (clair/sombre) et de densité.
-   Préférences persistées en localStorage ; le script inline de <head>
-   (base.html) les applique avant le CSS pour éviter tout clignotement. */
+/* ExalQuest — LOT 1 : bascule de thème (clair/sombre).
+   Préférence persistée en localStorage ; le script inline de <head>
+   (base.html) l'applique avant le CSS pour éviter tout clignotement.
+   Densité : le mode compact a été retiré le 2026-12-20 (demande de
+   Jonathan) ; l'interface est toujours en densité « lecture » et
+   l'ancienne clé localStorage 'exalquest-density' est purgée. */
 (function () {
     'use strict';
 
     var THEME_KEY = 'exalquest-theme';
-    var DENSITY_KEY = 'exalquest-density';
+    var LEGACY_DENSITY_KEY = 'exalquest-density';
     var root = document.documentElement;
 
     function getTheme() {
         return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     }
 
-    function getDensity() {
-        return root.getAttribute('data-density') === 'compact' ? 'compact' : 'lecture';
-    }
-
-    function apply(theme, density) {
+    function apply(theme) {
         root.setAttribute('data-theme', theme);
-        root.setAttribute('data-density', density);
+        root.setAttribute('data-density', 'lecture');
         try {
             localStorage.setItem(THEME_KEY, theme);
-            localStorage.setItem(DENSITY_KEY, density);
+            localStorage.removeItem(LEGACY_DENSITY_KEY);
         } catch (e) {
             /* localStorage indisponible : la bascule reste valable pour la page. */
         }
-        syncButtons(theme, density);
+        syncButtons(theme);
     }
 
-    function syncButtons(theme, density) {
+    function syncButtons(theme) {
         var themeBtn = document.querySelector('[data-theme-toggle]');
         if (themeBtn) {
             var isLight = theme === 'light';
@@ -41,30 +40,21 @@
                 icon.textContent = isLight ? '☾' : '☀';
             }
         }
-        var densityBtn = document.querySelector('[data-density-toggle]');
-        if (densityBtn) {
-            var isCompact = density === 'compact';
-            densityBtn.setAttribute('aria-pressed', isCompact ? 'true' : 'false');
-            densityBtn.setAttribute('aria-label', isCompact
-                ? 'Basculer vers la densité lecture (aérée)'
-                : 'Basculer vers la densité compacte (session)');
-        }
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        syncButtons(getTheme(), getDensity());
+        root.setAttribute('data-density', 'lecture');
+        try {
+            localStorage.removeItem(LEGACY_DENSITY_KEY);
+        } catch (e) {
+            /* localStorage indisponible : rien à purger. */
+        }
+        syncButtons(getTheme());
 
         var themeBtn = document.querySelector('[data-theme-toggle]');
         if (themeBtn) {
             themeBtn.addEventListener('click', function () {
-                apply(getTheme() === 'light' ? 'dark' : 'light', getDensity());
-            });
-        }
-
-        var densityBtn = document.querySelector('[data-density-toggle]');
-        if (densityBtn) {
-            densityBtn.addEventListener('click', function () {
-                apply(getTheme(), getDensity() === 'compact' ? 'lecture' : 'compact');
+                apply(getTheme() === 'light' ? 'dark' : 'light');
             });
         }
     });
