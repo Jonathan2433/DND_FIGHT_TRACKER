@@ -120,8 +120,84 @@ def _translate_school(school: str) -> str:
         "necromancy": "Nécromancie",
         "transmutation": "Transmutation",
     }
-    key = school.strip().lower()
+    key = (school or "").strip().lower()
+    # « unknown » (toute casse) et chaîne vide = école non renseignée :
+    # on normalise vers "" pour que les templates affichent
+    # « École non renseignée » et que les filtres ne proposent plus « unknown ».
+    if not key or key == "unknown":
+        return ""
     return labels.get(key, school)
+
+
+# ---------------------------------------------------------------------------
+# Enrichissement sourcé des écoles (lot 6)
+#
+# Quand le catalogue prioritaire (DND_RULES_JSON/spells.json) ne renseigne
+# pas l'école d'un sort (« unknown » ou vide), on cherche le même sort dans
+# le catalogue legacy (app/data/spells_catalog.json, clés Spell/School/…)
+# et on reprend son école si elle y est renseignée. Aucune école n'est
+# jamais inventée : sans correspondance sourcée, l'école reste "".
+# ---------------------------------------------------------------------------
+
+_LEGACY_SCHOOL_INDEX: dict[str, str] | None = None
+
+# Statistiques du dernier chargement (diagnostic / tests).
+ENRICHMENT_STATS: dict[str, int] = {
+    "unknown_before": 0,
+    "enriched_from_legacy": 0,
+    "still_without_school": 0,
+}
+
+
+def _load_legacy_school_index() -> dict[str, str]:
+    """Indexer les écoles du catalogue legacy par nom de sort normalisé (EN et FR)."""
+    global _LEGACY_SCHOOL_INDEX
+    if _LEGACY_SCHOOL_INDEX is not None:
+        return _LEGACY_SCHOOL_INDEX
+
+    index: dict[str, str] = {}
+    if CATALOG_PATH.exists():
+        try:
+            with CATALOG_PATH.open("r", encoding="utf-8") as handle:
+                payload = json.load(handle)
+        except (OSError, json.JSONDecodeError):
+            payload = []
+        spells = payload.get("spells") if isinstance(payload, dict) else payload
+        if isinstance(spells, list):
+            for spell in spells:
+                if not isinstance(spell, dict):
+                    continue
+                school = _translate_school(str(spell.get("School") or "").strip())
+                if not school:
+                    continue
+                for name_key in ("Spell", "Spell_FR"):
+                    normalized = _normalize_spell_name(str(spell.get(name_key) or ""))
+                    if normalized:
+                        index.setdefault(normalized, school)
+
+    _LEGACY_SCHOOL_INDEX = index
+    return index
+
+
+def _enrich_school_from_legacy(normalized_entry: dict[str, Any], raw_spell: dict[str, Any]) -> bool:
+    """Compléter l'école vide d'un sort rules-JSON depuis le legacy. Retourne True si enrichi."""
+    if normalized_entry.get("school"):
+        return False
+    index = _load_legacy_school_index()
+    for candidate in (
+        raw_spell.get("name_en"),
+        raw_spell.get("name"),
+        raw_spell.get("Spell"),
+        raw_spell.get("name_fr"),
+        raw_spell.get("Spell_FR"),
+        normalized_entry.get("name_en"),
+        normalized_entry.get("name"),
+    ):
+        normalized_name = _normalize_spell_name(str(candidate or ""))
+        if normalized_name and normalized_name in index:
+            normalized_entry["school"] = index[normalized_name]
+            return True
+    return False
 
 
 def _translate_casting_time(value: str) -> str:
@@ -135,10 +211,56 @@ def _translate_casting_time(value: str) -> str:
     return translated
 
 
+def _format_metric(value: float) -> str:
+    """Formater une mesure métrique : 1 décimale max, virgule française, pas de « ,0 » inutile."""
+    rounded = round(value, 1)
+    if rounded == int(rounded):
+        return str(int(rounded))
+    return f"{rounded:.1f}".replace(".", ",")
+
+
+def _convert_feet(match: re.Match[str]) -> str:
+    raw_number = match.group(1)
+    feet = float(raw_number.replace(",", "."))
+    meters = _format_metric(feet * 0.3)  # Conversion D&D officielle : 5 pieds = 1,50 m.
+    return f"{meters} m ({raw_number} pieds)"
+
+
+def _convert_miles(match: re.Match[str]) -> str:
+    raw_number = match.group(1)
+    miles = float(raw_number.replace(",", "."))
+    kilometers = _format_metric(miles * 1.609)
+    return f"{kilometers} km ({raw_number} {match.group(2)})"
+
+
 def _translate_range(value: str) -> str:
-    translated = value.replace("Self", "Personnel").replace("Touch", "Contact")
-    translated = translated.replace("Unlimited", "Illimitée")
-    translated = translated.replace(" ft", " pieds")
+    """Normaliser une portée en métrique (original impérial conservé entre parenthèses).
+
+    - « N ft » / « N feet » → « X m (N pieds) » (5 pieds = 1,50 m, donc × 0,3) ;
+    - « N mile(s) » → « Y km (N mile(s)) » (× 1,609) ;
+    - les valeurs déjà métriques (« 45 m », « 1,5 km ») et les valeurs
+      spéciales (Personnel, Contact, Illimitée, Spéciale, Vue…) sont inchangées ;
+    - les formes composées sont converties segment par segment,
+      ex. « Self (30 ft) » → « Personnel (9 m (30 pieds)) ».
+    """
+    translated = (value or "").strip()
+    translated = re.sub(r"\bSelf\b", "Personnel", translated)
+    translated = re.sub(r"\bTouch\b", "Contact", translated)
+    translated = re.sub(r"\bUnlimited\b", "Illimitée", translated)
+    translated = re.sub(r"\bSpecial\b", "Spéciale", translated)
+    translated = re.sub(r"\bSight\b", "Vue", translated)
+    translated = re.sub(
+        r"(\d+(?:[.,]\d+)?)\s*(?:ft|feet)\b",
+        _convert_feet,
+        translated,
+        flags=re.IGNORECASE,
+    )
+    translated = re.sub(
+        r"(\d+(?:[.,]\d+)?)\s*(miles?)\b",
+        _convert_miles,
+        translated,
+        flags=re.IGNORECASE,
+    )
     return translated
 
 
@@ -171,9 +293,21 @@ def _load_spell_catalog_from_rules_json() -> list[dict[str, Any]]:
     class_spell_index = loaders.spells_by_class_and_level
     classes_by_spell = _build_spell_classes_from_rules_json()
 
+    ENRICHMENT_STATS.update(
+        {"unknown_before": 0, "enriched_from_legacy": 0, "still_without_school": 0}
+    )
+
     normalized: list[dict[str, Any]] = []
     for spell in loaders.spell_by_id.values():
+        raw_school = str(spell.get("school") or spell.get("School") or "").strip()
+        if not raw_school or raw_school.lower() == "unknown":
+            ENRICHMENT_STATS["unknown_before"] += 1
         normalized_entry = _normalize_spell_entry(spell)
+        if not normalized_entry.get("school"):
+            if _enrich_school_from_legacy(normalized_entry, spell):
+                ENRICHMENT_STATS["enriched_from_legacy"] += 1
+            else:
+                ENRICHMENT_STATS["still_without_school"] += 1
         spell_key = _normalize_spell_name(
             spell.get("name_en") or spell.get("name") or spell.get("name_fr") or spell.get("id") or ""
         )
