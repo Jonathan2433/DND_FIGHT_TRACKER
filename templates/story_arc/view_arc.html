@@ -1,4 +1,17 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-campagne.css') }}">
+{% endblock %}
+{% block breadcrumb %}
+<nav aria-label="Fil d'Ariane">
+    <ol>
+        <li><a href="{{ url_for('main.index') }}">Accueil</a></li>
+        <li><a href="{{ url_for('campaign.list_campaigns') }}">Campagnes</a></li>
+        <li><a href="{{ url_for('campaign.view_campaign', campaign_id=campaign.id) }}">{{ campaign.name }}</a></li>
+        <li aria-current="page">{{ arc.name }}</li>
+    </ol>
+</nav>
+{% endblock %}
 {% block content %}
 
 <div class="campaign-page">

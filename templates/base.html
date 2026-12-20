@@ -5,30 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{% block title %}ExalQuest{% endblock %}</title>
-    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#fe2c9b">
+    <script src="{{ url_for('static', filename='js/pwa_register.js') }}" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <script>
+        /* LOT 1 : applique thème et densité avant le CSS (anti-clignotement). */
+        (function () {
+            try {
+                var theme = localStorage.getItem('exalquest-theme');
+                var density = localStorage.getItem('exalquest-density');
+                document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-density', density === 'compact' ? 'compact' : 'lecture');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.documentElement.setAttribute('data-density', 'lecture');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/hud.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/templates.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/character.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/summary.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/exp_history.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/campaign.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/notes_mj_pj.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/spell_library.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/objectives/core-inline.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/objectives/auth-inline.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/objectives/campaign-inline.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/objectives/pnj-inline.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/objectives/character-inline.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/objectives/combat-inline.css') }}">
     {% block extra_styles %}{% endblock %}
 </head>
 <body>
@@ -57,27 +58,58 @@
 
                 <nav class="site-nav" id="site-navigation" aria-label="Navigation principale">
                     <div class="site-nav__links">
-                        <a href="{{ url_for('main.index') }}" class="site-nav__link">Accueil</a>
+                        <span class="site-nav__group-label">Préparer</span>
                         <a href="{{ url_for('campaign.list_campaigns') }}" class="site-nav__link">Campagnes</a>
-                        <a href="{{ url_for('main.spell_library') }}" class="site-nav__link">Sorts</a>
-                        {% if session.user_id %}
-                            <a href="{{ url_for('main.favorite_spells') }}" class="site-nav__link">Mes sorts</a>
-                        {% endif %}
-
                         {% if session.user_id %}
                             <a href="{{ url_for('template.manage_templates') }}" class="site-nav__link">Personnages</a>
-
                             {% if current_user and current_user.has_mj_capability() %}
                                 <a href="{{ url_for('campaign.create_campaign') }}" class="site-nav__link site-nav__link--accent">Nouvelle campagne</a>
                             {% endif %}
-
-                            {% if current_user and current_user.role == 'Admin' %}
-                                <a href="{{ url_for('admin.dashboard') }}" class="site-nav__link">Back office</a>
-                            {% endif %}
+                        {% endif %}
+                        <span class="site-nav__group-label">Jouer</span>
+                        <a href="{{ url_for('main.index') }}" class="site-nav__link">Accueil</a>
+                        {% if campagne_active %}
+                            <a href="{{ url_for('campaign.view_campaign', campaign_id=campagne_active.id) }}" class="site-nav__link">Campagne active : {{ campagne_active.name }}</a>
+                            <a href="{{ url_for('campaign.view_campaign', campaign_id=campagne_active.id, onglet='combats') }}" class="site-nav__link">Combats</a>
+                        {% endif %}
+                        <span class="site-nav__group-label">Consulter</span>
+                        <a href="{{ url_for('main.spell_library') }}" class="site-nav__link">Bibliothèque de sorts</a>
+                        {% if session.user_id %}
+                            <a href="{{ url_for('main.favorite_spells') }}" class="site-nav__link">Mes sorts</a>
+                            <a href="{{ url_for('notification.index') }}" class="site-nav__link">Notifications</a>
+                        {% endif %}
+                        {% if session.user_id and current_user and current_user.role == 'Admin' %}
+                            <a href="{{ url_for('admin.dashboard') }}" class="site-nav__link">Back office</a>
                         {% endif %}
                     </div>
 
+                    {% if session.user_id %}
+                    <div class="site-nav__campaign-selector">
+                        <details>
+                            <summary aria-label="Choisir la campagne active">
+                                {% if campagne_active %}Campagne active : <strong>{{ campagne_active.name }}</strong>{% else %}Choisir une campagne{% endif %}
+                            </summary>
+                            {% if nav_campaigns %}
+                                <ul>
+                                    {% for nav_campaign in nav_campaigns %}
+                                        <li>
+                                            <form method="POST" action="{{ url_for('campaign.activer_contexte_campagne', campaign_id=nav_campaign.id) }}">
+                                                <input type="hidden" name="next" value="{{ request.path }}">
+                                                <button type="submit" class="site-nav__link"{% if campagne_active and campagne_active.id == nav_campaign.id %} aria-current="true"{% endif %}>{{ nav_campaign.name }}{% if campagne_active and campagne_active.id == nav_campaign.id %} (active){% endif %}</button>
+                                            </form>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p>Aucune campagne pour le moment.</p>
+                            {% endif %}
+                        </details>
+                    </div>
+                    {% endif %}
+
                     <div class="site-nav__user">
+                        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Basculer vers le thème clair"><span data-theme-icon aria-hidden="true">☀</span></button>
+                        <button type="button" class="theme-toggle" data-density-toggle aria-pressed="false" aria-label="Basculer vers la densité compacte (session)">Densité</button>
                         {% if session.user_id %}
                             <span class="site-nav__welcome">{{ current_user.username if current_user else 'Utilisateur' }}</span>
                             <div class="site-notification" data-notification-center>
@@ -98,6 +130,9 @@
                                 <div class="site-notification__panel" data-notification-panel>
                                     <div class="site-notification__account-links">
                                         <a href="{{ url_for('auth.profile') }}" class="site-notification__account-link">Profil</a>
+                                        {% if current_user and current_user.role == 'Admin' %}
+                                            <a href="{{ url_for('admin.dashboard') }}" class="site-notification__account-link">Back office</a>
+                                        {% endif %}
                                         <a href="{{ url_for('auth.logout') }}" class="site-notification__account-link">Deconnexion</a>
                                     </div>
                                     <div class="site-notification__panel-header">
@@ -139,6 +174,8 @@
                 </nav>
             </div>
         </header>
+
+        {% block breadcrumb %}{% endblock %}
 
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
@@ -189,9 +226,23 @@
             </div>
         </footer>
     </div>
+    {% if session.user_id %}
+    <nav class="site-nav__link--mobile-only" aria-label="Barre de navigation mobile" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; justify-content: space-around; align-items: center; background: var(--color-surface, #1a1a2e); border-top: 1px solid var(--color-border, #333); padding: 0.25rem 0;">
+        <a href="{{ url_for('main.index') }}" class="site-nav__link" aria-label="Accueil">Accueil</a>
+        <a href="{{ url_for('campaign.list_campaigns') }}" class="site-nav__link" aria-label="Campagnes">Campagnes</a>
+        {% if campagne_active %}
+            <a href="{{ url_for('campaign.view_campaign', campaign_id=campagne_active.id) }}" class="site-nav__link" aria-label="Jouer : ouvrir la campagne active">Jouer</a>
+        {% else %}
+            <a href="{{ url_for('main.index') }}" class="site-nav__link" aria-label="Jouer">Jouer</a>
+        {% endif %}
+        <a href="{{ url_for('template.manage_templates') }}" class="site-nav__link" aria-label="Personnages">Personnages</a>
+        <a href="{{ url_for('auth.profile') }}" class="site-nav__link" aria-label="Compte">Compte</a>
+    </nav>
+    {% endif %}
     <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
     <script src="{{ url_for('static', filename='js/mobile_nav.js') }}"></script>
     <script src="{{ url_for('static', filename='js/notification_center.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const tokenMeta = document.querySelector('meta[name="csrf-token"]');

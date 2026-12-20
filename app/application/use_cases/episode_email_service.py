@@ -4,6 +4,8 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
+import logging
+
 from flask import current_app
 from flask_mail import Message
 
@@ -12,6 +14,11 @@ from app.extensions import db
 from app.models.campaign import Campaign, CampaignMember
 from app.models.episode import Episode
 from app.models.user import User
+
+
+logger = logging.getLogger(__name__)
+
+GENERIC_EMAIL_ERROR = "L'envoi de l'e-mail a échoué. Réessayez plus tard."
 
 
 class EpisodeEmailServiceError(RuntimeError):
@@ -133,10 +140,11 @@ class EpisodeEmailService:
         try:
             send_result = EmailService._send_message(msg, 'email resume episode')
             if send_result.get('error'):
+                logger.error("Echec d'envoi de l'email de resume: %s", send_result['error'])
                 episode.summary_email_status = 'failed'
-                episode.summary_email_error = send_result['error']
+                episode.summary_email_error = GENERIC_EMAIL_ERROR
                 db.session.commit()
-                raise EpisodeEmailServiceError(send_result['error'])
+                raise EpisodeEmailServiceError(GENERIC_EMAIL_ERROR)
 
             episode.summary_email_status = 'sent'
             episode.summary_email_error = None
@@ -154,7 +162,8 @@ class EpisodeEmailService:
         except EpisodeEmailServiceError:
             raise
         except Exception as exc:  # noqa: BLE001 - persistance de statut en echec inattendu
+            logger.exception("Echec inattendu d'envoi de l'email de resume")
             episode.summary_email_status = 'failed'
-            episode.summary_email_error = str(exc)
+            episode.summary_email_error = GENERIC_EMAIL_ERROR
             db.session.commit()
-            raise EpisodeEmailServiceError(str(exc)) from exc
+            raise EpisodeEmailServiceError(GENERIC_EMAIL_ERROR) from exc

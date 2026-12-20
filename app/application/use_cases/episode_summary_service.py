@@ -9,6 +9,18 @@ from typing import Any
 
 from flask import current_app
 
+import logging
+
+logger = logging.getLogger(__name__)
+
+# Messages destinés aux utilisateurs : jamais de détail technique (URL interne,
+# exception brute) — le détail part dans les journaux serveur (refonte lot 1).
+GENERIC_GENERATION_ERROR = (
+    "La génération du résumé a échoué. Réessayez plus tard ; "
+    "si le problème persiste, prévenez l'administrateur."
+)
+GENERIC_EMAIL_ERROR = "L'envoi de l'e-mail a échoué. Réessayez plus tard."
+
 from app.application.use_cases.episode_email_service import EpisodeEmailService, EpisodeEmailServiceError
 from app.application.use_cases.notification_service import NotificationService
 from app.application.use_cases.ollama_service import OllamaService
@@ -125,11 +137,12 @@ class EpisodeSummaryService:
 
         except Exception as exc:  # noqa: BLE001 - handling status transition and persistence
             episode.summary_status = 'failed'
-            episode.summary_generation_error = str(exc)
+            episode.summary_generation_error = GENERIC_GENERATION_ERROR
             db.session.commit()
+            logger.exception("Echec de generation du resume de l'episode %s", episode.id)
             if isinstance(exc, EpisodeSummaryError):
                 raise
-            raise EpisodeSummaryGenerationError(str(exc)) from exc
+            raise EpisodeSummaryGenerationError(GENERIC_GENERATION_ERROR) from exc
 
         result = {
             'summary': summary_text,
@@ -149,8 +162,9 @@ class EpisodeSummaryService:
                 )
                 result['email'] = email_result
             except EpisodeEmailServiceError as exc:
-                result['email'] = {'sent': False, 'error': str(exc)}
-                result['email_error'] = str(exc)
+                logger.warning("Envoi email du resume en echec: %s", exc)
+                result['email'] = {'sent': False, 'error': GENERIC_EMAIL_ERROR}
+                result['email_error'] = GENERIC_EMAIL_ERROR
 
         return result
 
@@ -220,7 +234,7 @@ class EpisodeSummaryService:
                         "Résumé d'épisode généré",
                         (
                             f'Le résumé de l\'épisode "{episode.title}" est disponible, '
-                            f"mais l'envoi email a échoué : {result.get('email_error')}."
+                            "mais l'envoi de l'e-mail a échoué."
                         ),
                         kind=f'episode_summary:{episode.id}',
                         campaign_id=episode.story_arc.campaign_id,
@@ -235,9 +249,10 @@ class EpisodeSummaryService:
                     )
             except Exception as exc:  # noqa: BLE001 - background job failure must always notify
                 episode = Episode.query.get(episode_id)
+                logger.exception("Echec du job de generation de resume (episode %s)", episode_id)
                 if episode:
                     episode.summary_status = 'failed'
-                    episode.summary_generation_error = str(exc)
+                    episode.summary_generation_error = GENERIC_GENERATION_ERROR
                     db.session.commit()
                     campaign_id = episode.story_arc.campaign_id
                     episode_title = episode.title
@@ -248,7 +263,8 @@ class EpisodeSummaryService:
                 NotificationService.create_notification(
                     triggered_by_user_id,
                     "Échec de génération du résumé",
-                    f'La génération du résumé de l\'épisode "{episode_title}" a échoué : {exc}',
+                    f'La génération du résumé de l\'épisode "{episode_title}" a échoué. '
+                    'Réessayez plus tard.',
                     kind=f'episode_summary:{episode_id}',
                     campaign_id=campaign_id,
                 )

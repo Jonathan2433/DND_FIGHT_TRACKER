@@ -6,9 +6,23 @@
     background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 34%),
         var(--surface-a95);
-    padding: 24px;
+    padding: var(--pad-card, 24px);
     margin-bottom: 24px;
     border-radius: 28px;
+    /* Fusion LOT 1 : propriétés auparavant définies dans base.css (cascade actuelle conservée) */
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--overlay-white-05);
+    box-shadow: 0 20px 40px var(--overlay-black-30);
+    min-width: 0;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 38%);
+    pointer-events: none;
 }
 
 /* ===================== */
@@ -35,6 +49,8 @@
     line-height: 1.1;
     text-align: center;
     text-decoration: none;
+    overflow-wrap: normal;
+    word-break: normal;
     transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
 }
 
@@ -72,8 +88,10 @@
 
 .btn-large {
     min-height: 50px;
-    padding: 14px 24px;
-    font-size: 15px;
+    /* Valeurs canoniques LOT 1 : celles de campaign.css, qui gagnaient la cascade */
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 .btn-stop-capture {
@@ -403,4 +421,288 @@ textarea:focus {
 
 .notifications-page__empty {
     color: var(--color-text-secondary);
+}
+
+/* ===================== */
+/* LOT 1 — composants d'accueil (ex dashboard.css) */
+/* ===================== */
+
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+    gap: 24px;
+    padding: 34px;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at top right, rgba(254, 44, 155, 0.14), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(88, 83, 255, 0.18), transparent 45%),
+        var(--surface-a95);
+}
+
+.home-hero__content,
+.home-hero__panel {
+    position: relative;
+    z-index: 1;
+}
+
+.home-hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.home-hero__actions,
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.home-hero__panel {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+}
+
+.hero-panel-card {
+    padding: 18px;
+    border-radius: 24px;
+    background: rgba(11, 13, 29, 0.42);
+    border: 1px solid var(--overlay-white-10);
+}
+
+.hero-panel-card strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.hero-panel-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+}
+
+.home-quick-access__progression {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.campaign-quick-access {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.campaign-quick-access__title {
+    margin: 0;
+    color: var(--color-text-secondary);
+}
+
+.campaign-quick-access__title strong {
+    color: var(--color-text);
+}
+
+.home-quick-access__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border-radius: 20px;
+    background: var(--surface-alt-a80);
+    border: 1px solid var(--overlay-white-10);
+}
+
+.home-quick-access__step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 32px;
+    right: -10px;
+    width: 18px;
+    height: 18px;
+    border-right: 2px solid var(--color-primary);
+    border-top: 2px solid var(--color-primary);
+    transform: rotate(45deg);
+    opacity: 0.7;
+}
+
+.home-quick-access__step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-quick-access__step-index {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: var(--overlay-white-10);
+    border: 1px solid var(--overlay-white-20);
+}
+
+.home-quick-access__label {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.home-quick-access__hint {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.home-quick-access__step strong {
+    min-height: 44px;
+}
+
+.home-quick-access__empty {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+/* ===================== */
+/* LOT 1 — nouveaux composants (plan §2.3 / §7.1) */
+/* ===================== */
+
+/* Onglets */
+.tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--gap-section);
+}
+
+.tabs__tab,
+.tabs [role="tab"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--pad-row);
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tabs__tab:hover,
+.tabs [role="tab"]:hover {
+    color: var(--color-text-primary);
+    background: var(--overlay-white-05);
+    text-decoration: none;
+}
+
+.tabs__tab[aria-selected="true"],
+.tabs [role="tab"][aria-selected="true"],
+.tabs__tab.is-active {
+    color: var(--accent-texte);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+/* Dialogue */
+.dialog {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    padding: var(--pad-card);
+    max-width: min(560px, 92vw);
+}
+
+.dialog::backdrop {
+    background: var(--overlay-black-60);
+}
+
+.dialog__actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* Toast */
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: var(--pad-row);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-alt);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    font-size: var(--font-size-sm);
+}
+
+.toast--success { border-color: var(--color-success); }
+.toast--error { border-color: var(--color-danger); }
+.toast--warning { border-color: var(--color-warning); }
+
+.toast-stack {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: grid;
+    gap: 10px;
+    z-index: 200;
+}
+
+/* État vide */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: var(--pad-card);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-2xl);
+    color: var(--color-text-secondary);
+}
+
+.empty-state__title {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}
+
+/* Bascule de thème / densité (header) */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--overlay-white-10);
+    background: var(--overlay-white-05);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary-a30);
+}
+
+.theme-toggle[aria-pressed="true"] {
+    border-color: var(--color-primary);
 }

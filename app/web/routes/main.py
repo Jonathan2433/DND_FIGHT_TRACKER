@@ -49,13 +49,67 @@ def _build_campaign_summary(campaign):
 
 @bp.route('/')
 def index():
-    """Page d'accueil."""
-    combats = Combat.query.order_by(Combat.created_at.desc()).all()
+    """Page d'accueil.
 
-    total_combats = Combat.query.count()
-    total_campaigns = Campaign.query.count()
-    total_pj = CharacterTemplate.query.filter_by(character_type='PJ', is_active=True).count()
-    total_users = User.query.count()
+    Refonte lot 1 : les compteurs et les cartes affichés à un utilisateur
+    connecté ne portent que sur SON périmètre (ses campagnes, ses PJ, les
+    combats de ses campagnes). Les totaux de la plateforme ne sont montrés
+    qu'aux visiteurs non connectés, et ils sont libellés comme tels dans le
+    template. Avant ce correctif, l'accueil d'un utilisateur affichait les
+    totaux de toute la plateforme et les combats de tous les utilisateurs.
+    """
+    user_is_connected = 'user_id' in session and g.get('current_user') is not None
+    user_campaigns = []
+    user_characters = []
+    featured_campaign_summary = None
+    mj_campaign_summaries = []
+
+    if user_is_connected:
+        user_campaigns = g.current_user.get_campaigns()
+        # « Mes personnages » = les PJ de l'utilisateur (les PNJ vivent dans
+        # leurs campagnes), plus récents d'abord.
+        user_characters = (
+            CharacterTemplate.query.filter_by(
+                owner_id=g.current_user.id, is_active=True, character_type='PJ'
+            )
+            .order_by(CharacterTemplate.created_at.desc())
+            .limit(8)
+            .all()
+        )
+
+        campaign_ids = [campaign.id for campaign in user_campaigns]
+        combats = (
+            Combat.query.filter(Combat.campaign_id.in_(campaign_ids))
+            .order_by(Combat.created_at.desc())
+            .limit(6)
+            .all()
+            if campaign_ids else []
+        )
+
+        total_campaigns = len(user_campaigns)
+        total_pj = (
+            CharacterTemplate.query.filter_by(
+                owner_id=g.current_user.id, is_active=True, character_type='PJ'
+            ).count()
+        )
+        total_combats = (
+            Combat.query.filter(Combat.campaign_id.in_(campaign_ids)).count()
+            if campaign_ids else 0
+        )
+        # « Joueurs » = les personnes présentes aux tables de l'utilisateur
+        # (MJ + membres de ses campagnes), pas les comptes de la plateforme.
+        member_ids = {g.current_user.id}
+        for campaign in user_campaigns:
+            member_ids.add(campaign.mj_id)
+            for membership in campaign.members:
+                member_ids.add(membership.user_id)
+        total_users = len(member_ids)
+    else:
+        combats = Combat.query.order_by(Combat.created_at.desc()).limit(6).all()
+        total_combats = Combat.query.count()
+        total_campaigns = Campaign.query.count()
+        total_pj = CharacterTemplate.query.filter_by(character_type='PJ', is_active=True).count()
+        total_users = User.query.count()
 
     combat_cards = []
     for combat in combats:
@@ -73,20 +127,7 @@ def index():
             "deaths": len([c for c in combat.combatants if c.is_dead]),
         })
 
-    user_is_connected = 'user_id' in session and g.get('current_user') is not None
-    user_campaigns = []
-    user_characters = []
-    featured_campaign_summary = None
-    mj_campaign_summaries = []
-
     if user_is_connected:
-        user_campaigns = g.current_user.get_campaigns()
-        user_characters = (
-            CharacterTemplate.query.filter_by(owner_id=g.current_user.id, is_active=True)
-            .order_by(CharacterTemplate.created_at.desc())
-            .limit(8)
-            .all()
-        )
 
         if user_campaigns:
             featured_campaign = sorted(
@@ -285,3 +326,96 @@ def spell_detail(spell_slug):
         return_to=return_to,
         return_label=return_label,
     )
+
+
+# ---------------------------------------------------------------------------
+# Lot 5 — PWA : manifeste, service worker et page hors-ligne.
+# L'intégration dans le <head> de base.html (lien manifeste, meta
+# theme-color, script pwa_register.js) est faite séparément.
+# ---------------------------------------------------------------------------
+
+
+@bp.route('/manifest.webmanifest')
+def pwa_manifest():
+    """Manifeste d'installation PWA, servi en JSON avec le type MIME dédié."""
+    from flask import jsonify
+
+    manifest = {
+        'name': 'ExalQuest',
+        'short_name': 'ExalQuest',
+        'lang': 'fr',
+        'description': 'Aide de jeu Donjons & Dragons 2024 : campagnes, personnages, combats et bibliothèque de sorts.',
+        'start_url': '/',
+        'scope': '/',
+        'display': 'standalone',
+        'background_color': '#0f1127',
+        'theme_color': '#fe2c9b',
+        'icons': [
+            {
+                'src': '/icons/icon-192.png',
+                'sizes': '192x192',
+                'type': 'image/png',
+            },
+            {
+                'src': '/icons/icon-512.png',
+                'sizes': '512x512',
+                'type': 'image/png',
+            },
+            {
+                'src': '/icons/icon-maskable-512.png',
+                'sizes': '512x512',
+                'type': 'image/png',
+                'purpose': 'maskable',
+            },
+        ],
+    }
+    response = jsonify(manifest)
+    response.mimetype = 'application/manifest+json'
+    return response
+
+
+@bp.route('/sw.js')
+def pwa_service_worker():
+    """Servir le service worker à la racine pour qu'il contrôle tout le site."""
+    from flask import current_app, send_from_directory
+
+    response = send_from_directory(
+        current_app.static_folder,
+        'js/exalquest-sw.js',
+        mimetype='application/javascript',
+    )
+    response.headers['Service-Worker-Allowed'] = '/'
+    response.headers['Cache-Control'] = 'no-cache'
+    return response
+
+
+@bp.route('/offline')
+def offline_page():
+    """Page de repli affichée par le service worker quand le réseau est absent."""
+    return render_template('offline.html')
+
+
+@bp.route('/icons/icon-<int:size>.png')
+def pwa_icon(size):
+    """Icônes PWA générées par Pillow (aucun binaire dans le dépôt)."""
+    from flask import Response
+
+    if size not in (192, 512):
+        abort(404)
+    from app.utils.pwa_icons import render_icon
+
+    response = Response(render_icon(size), mimetype='image/png')
+    response.headers['Cache-Control'] = 'public, max-age=604800'
+    return response
+
+
+@bp.route('/icons/icon-maskable-512.png')
+def pwa_icon_maskable():
+    """Variante maskable (zone de sécurité) de l'icône 512."""
+    from flask import Response
+
+    from app.utils.pwa_icons import render_icon
+
+    response = Response(render_icon(512, maskable=True), mimetype='image/png')
+    response.headers['Cache-Control'] = 'public, max-age=604800'
+    return response
