@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block extra_styles %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/combat.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-combat.css') }}">
 {% endblock %}
+
 {% block content %}
 
 <div class="combat-layout">
@@ -171,7 +172,7 @@
                 <a href="{{ url_for('combat.view_combat_player', combat_id=combat.id) }}"
                    class="btn-secondary"
                    target="_blank">
-                   👥 Vue Joueurs
+                   👥 Vue joueurs
                 </a>
 
             <!-- ✅ BOUTON CLÔTURER -->
@@ -212,6 +213,8 @@
                     🡼 Quitter le plein écran
                 </button>
                 <div id="battlemap-board" class="battlemap-board">
+                <!-- Ancien rendu DOM : conservé comme REPLI (masqué par CSS quand le canvas prend le relais, et rendu actif tel quel pour les vidéos). -->
+                <div class="battlemap-legacy">
                 {% if combat.battlemap_media_filename %}
                     {% if combat.battlemap_media_type == 'video' %}
                         <video class="battlemap-media" autoplay muted loop playsinline>
@@ -234,7 +237,9 @@
                         {% endif %}
                     </div>
                 {% endfor %}
+                </div><!-- /battlemap-legacy -->
                 </div>
+                <div class="battlemap-toolbar" id="battlemap-toolbar" hidden></div>
 
                 <aside class="battlemap-fullscreen-initiative">
                     <h4>🎯 Initiative</h4>
@@ -365,10 +370,12 @@
         <!-- ========================= -->
         <div id="combatants-list">
             {% for c in singles %}
-            <div class="combatant
+            <!-- UN SEUL rendu par combattant (refonte lot 3) : cette carte responsive est la source unique ; l'ancienne ligne d'initiative latérale a été supprimée. -->
+            <article class="combatant combatant-card
                 {% if loop.index0 == combat.current_turn %}active-turn{% endif %}
                 {{ c.type|lower }}
                 {% if c.is_dead or c.has_fled %}combatant-inactive{% endif %}"
+                data-combatant-id="{{ c.id }}"
                 {% if loop.index0 == combat.current_turn %}id="current-turn"{% endif %}>
 
                 <div class="combatant-header">
@@ -414,37 +421,8 @@
                     </div>
                 </div>
 
-                <div class="combatant-adjust-row">
-                    <form method="POST"
-                          action="{{ url_for('combatant.modify_ac', id=c.id) }}"
-                          class="damage-form damage-form-compact">
-                        <input type="number" name="amount" placeholder="+/- CA">
-                        <button type="submit" class="btn-secondary">CA</button>
-                    </form>
-
-                    <form method="POST"
-                          action="{{ url_for('combatant.modify_temp_hp', id=c.id) }}"
-                          class="damage-form damage-form-compact">
-                        <input type="number" name="amount" placeholder="PV Temp">
-                        <button type="submit" class="btn-primary">Temp</button>
-                    </form>
-                </div>
-
-                <!-- CONDITIONS -->
-                <div class="conditions">
-                    {% set active_conditions = c.conditions.split(",") if c.conditions else [] %}
-                    {% for condition in conditions_list %}
-                        <a href="{{ url_for('combatant.toggle_condition', id=c.id, condition=condition) }}"
-                           class="condition-badge
-                           {% if condition in active_conditions %}active-condition{% endif %}"
-                           title="{{ conditions_descriptions[condition] }}">
-                            {{ condition }}
-                        </a>
-                    {% endfor %}
-                </div>
-
-                <!-- ACTIONS COMBAT -->
-                <div class="combat-actions combat-actions-inline">
+                <!-- ACTIONS PRIMAIRES : dégâts / soins (les plus utilisées) -->
+                <div class="combat-actions combat-actions-inline combatant-card__primary-actions">
                     <form method="POST"
                           action="{{ url_for('combatant.damage', id=c.id) }}"
                           class="damage-form">
@@ -460,60 +438,96 @@
                     </form>
                 </div>
 
+                <!-- CONDITIONS 2024 (15 états officiels) + marqueur Concentration -->
+                <div class="conditions">
+                    {% set active_conditions = c.conditions.split(",") if c.conditions else [] %}
+                    {% for condition in conditions_list %}
+                        <a href="{{ url_for('combatant.toggle_condition', id=c.id, condition=condition) }}"
+                           class="condition-badge
+                           {% if condition in active_conditions %}active-condition{% endif %}"
+                           title="{{ conditions_descriptions[condition] }}">
+                            {{ condition }}
+                        </a>
+                    {% endfor %}
+                    {# « Concentration » n'est pas une condition officielle : marqueur de suivi séparé (CONCENTRATION_MARKER), basculé via le même endpoint. #}
+                    <a href="{{ url_for('combatant.toggle_condition', id=c.id, condition=concentration_marker) }}"
+                       class="condition-badge condition-badge--concentration
+                       {% if concentration_marker in active_conditions %}active-condition{% endif %}"
+                       title="{{ concentration_description }}">
+                        🎯 {{ concentration_marker }}
+                    </a>
+                </div>
 
-                <!-- ACTIONS ADMINISTRATIVES -->
-                <div class="admin-actions admin-actions-inline">
-                    {% if c.is_dead %}
-                    <a href="{{ url_for('combatant.toggle_visibility', id=c.id) }}"
-                       class="btn-secondary">👁 Masquer</a>
-                    {% endif %}
+                {% if c.type == 'PJ' and c.hp_current == 0 %}
+                <!-- JETS CONTRE LA MORT : suivi côté client uniquement (aucune route ni colonne n'existe pour les persister ; compteurs remis à zéro au rechargement). -->
+                <div class="death-saves" data-death-saves>
+                    <strong>💀 Jets contre la mort</strong>
+                    <div class="death-saves__row">
+                        <span>Réussites :</span>
+                        <button type="button" class="death-saves__pip death-saves__pip--success" data-death-save="success" aria-label="Réussite de jet contre la mort"></button>
+                        <button type="button" class="death-saves__pip death-saves__pip--success" data-death-save="success" aria-label="Réussite de jet contre la mort"></button>
+                        <button type="button" class="death-saves__pip death-saves__pip--success" data-death-save="success" aria-label="Réussite de jet contre la mort"></button>
+                    </div>
+                    <div class="death-saves__row">
+                        <span>Échecs :</span>
+                        <button type="button" class="death-saves__pip death-saves__pip--failure" data-death-save="failure" aria-label="Échec de jet contre la mort"></button>
+                        <button type="button" class="death-saves__pip death-saves__pip--failure" data-death-save="failure" aria-label="Échec de jet contre la mort"></button>
+                        <button type="button" class="death-saves__pip death-saves__pip--failure" data-death-save="failure" aria-label="Échec de jet contre la mort"></button>
+                    </div>
+                </div>
+                {% endif %}
 
-                    <form method="GET" action="{{ url_for('combatant.toggle_fled', id=c.id) }}" class="inl-combat-001">
-                        {% if c.has_fled %}
-                            <button type="submit" class="btn-secondary">🔄 Revient</button>
-                        {% else %}
-                            <button type="submit" class="btn-warning">🏃 Fuite</button>
+                <!-- ACTIONS SECONDAIRES regroupées -->
+                <details class="combatant-card__more">
+                    <summary>Plus d'actions</summary>
+
+                    <div class="combatant-adjust-row">
+                        <form method="POST"
+                              action="{{ url_for('combatant.modify_ac', id=c.id) }}"
+                              class="damage-form damage-form-compact">
+                            <input type="number" name="amount" placeholder="+/- CA">
+                            <button type="submit" class="btn-secondary">CA</button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('combatant.modify_temp_hp', id=c.id) }}"
+                              class="damage-form damage-form-compact">
+                            <input type="number" name="amount" placeholder="PV Temp">
+                            <button type="submit" class="btn-primary">Temp</button>
+                        </form>
+                    </div>
+
+                    <div class="admin-actions admin-actions-inline">
+                        {% if c.is_dead %}
+                        <a href="{{ url_for('combatant.toggle_visibility', id=c.id) }}"
+                           class="btn-secondary">👁 Masquer</a>
                         {% endif %}
-                    </form>
 
-                    <form method="POST" action="{{ url_for('combatant.delete_combatant', id=c.id) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer {{ c.name }} ?');" class="inl-combat-001">
-                        <button type="submit" class="btn-danger">🗑 Supprimer</button>
-                    </form>
+                        <form method="GET" action="{{ url_for('combatant.toggle_fled', id=c.id) }}" class="inl-combat-001">
+                            {% if c.has_fled %}
+                                <button type="submit" class="btn-secondary">🔄 Revient</button>
+                            {% else %}
+                                <button type="submit" class="btn-warning">🏃 Fuite</button>
+                            {% endif %}
+                        </form>
 
-                </div>
-
-            </div>
+                        <form method="POST" action="{{ url_for('combatant.delete_combatant', id=c.id) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer {{ c.name }} ?');" class="inl-combat-001">
+                            <button type="submit" class="btn-danger">🗑 Supprimer</button>
+                        </form>
+                    </div>
+                </details>
+            </article>
             {% endfor %}
         </div>
     </div>
 
-    <!-- ========================= -->
-    <!-- SIDEBAR INITIATIVE -->
-    <!-- ========================= -->
-    <div class="initiative-panel">
-        <h3>🎯 Initiative</h3>
-
-        <div class="initiative-list">
-            {% for p in initiative_order %}
-                <div class="initiative-card
-                    {% if loop.index0 == combat.current_turn %}active-init{% endif %}
-                    {% if p.is_dead %}dead-init{% endif %}
-                    {% if p.has_fled %}fled-init{% endif %}">
-
-                    <div>{{ p.name }}</div>
-                    <div>Init {{ p.initiative }}</div>
-
-                </div>
-            {% endfor %}
-        </div>
-    </div>
-
-</div>
 
 <!-- ========================= -->
 <!-- SCRIPTS -->
 <!-- ========================= -->
 
+<script src="{{ url_for('static', filename='js/battlemap_canvas.js') }}"></script>
+<script src="{{ url_for('static', filename='js/combat_offline_queue.js') }}"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     const combatId = {{ combat.id }};
@@ -563,6 +577,22 @@ document.addEventListener("DOMContentLoaded", function() {
             }, 1400);
         });
     }
+
+    /* JETS CONTRE LA MORT (suivi côté client, non persisté) */
+    document.querySelectorAll('[data-death-saves]').forEach((block) => {
+        const kinds = ['success', 'failure'];
+        kinds.forEach((kind) => {
+            const pips = Array.from(block.querySelectorAll(`[data-death-save="${kind}"]`));
+            pips.forEach((pip, index) => {
+                pip.addEventListener('click', () => {
+                    const turnOff = pip.classList.contains('is-on') && (index === pips.length - 1 || !pips[index + 1].classList.contains('is-on'));
+                    pips.forEach((other, otherIndex) => {
+                        other.classList.toggle('is-on', turnOff ? otherIndex < index : otherIndex <= index);
+                    });
+                });
+            });
+        });
+    });
 
     /* AUTO SCROLL TOUR ACTIF */
     const active = document.getElementById("current-turn");
@@ -621,7 +651,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 await battlemapFullscreenTarget.requestFullscreen();
             }
         } catch (error) {
-            console.error('Impossible de basculer le plein ecran de la battle map', error);
+            console.error('Impossible de basculer le plein ecran de la battle map');
         }
     };
 
@@ -645,8 +675,96 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (board) {
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-        const tokens = Array.from(board.querySelectorAll('.battlemap-token'));
+
+        /* ===== REFONTE LOT 4 — Battle map canvas =====
+           Format des tokens (inchangé) : {"<id>": {"x": %, "y": %}}.
+           Le canvas ne prend le relais que pour un média IMAGE ; pour
+           une vidéo (ou si le canvas est indisponible), l'ancien rendu
+           DOM ci-dessous reste actif tel quel. */
+        const battlemapMediaType = {{ (combat.battlemap_media_type or '')|tojson }};
+        const battlemapMediaUrl = {% if combat.battlemap_media_filename %}{{ url_for('static', filename='uploads/' + combat.battlemap_media_filename)|tojson }}{% else %}null{% endif %};
+        const battlemapInitialTokens = {{ battlemap_tokens|tojson }};
+        const battlemapCombatants = [
+            {% for c in initiative_order %}
+            {
+                id: {{ c.id }},
+                label: {{ c.token_label|tojson }},
+                name: {{ c.name|tojson }},
+                type: {{ c.type|tojson }},
+                dead: {{ 'true' if c.is_dead else 'false' }},
+                fled: {{ 'true' if c.has_fled else 'false' }},
+                portraitUrl: {% if c.notes %}{{ (c.notes if c.notes.startswith('http') else url_for('static', filename='uploads/' + c.notes))|tojson }}{% else %}null{% endif %}
+            }{{ ',' if not loop.last }}
+            {% endfor %}
+        ];
+
         let isDraggingToken = false;
+        let bmEngine = null;
+
+        const saveAllPositionsFallback = async () => {
+            // Repli historique (pas de Socket.IO) : POST de l'état complet
+            // sur l'endpoint existant. Avec Socket.IO, seul le DIFF du
+            // token déplacé transite (voir onTokenMoved ci-dessous).
+            const payload = {tokens: {}};
+            board.querySelectorAll('.battlemap-token').forEach((token) => {
+                payload.tokens[token.dataset.tokenId] = {
+                    x: Math.max(0, Math.min(100, parseFloat(token.style.left || '0'))),
+                    y: Math.max(0, Math.min(100, parseFloat(token.style.top || '0')))
+                };
+            });
+            if (bmEngine) {
+                Object.keys(bmEngine.tokens).forEach((id) => { payload.tokens[id] = bmEngine.tokens[id]; });
+            }
+            const headers = {'Content-Type': 'application/json'};
+            if (csrfToken) {
+                headers['X-CSRFToken'] = csrfToken;
+            }
+            const response = await fetch("{{ url_for('combat.save_battlemap_tokens', combat_id=combat.id) }}", {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(payload)
+            });
+            if (!response.ok) {
+                console.error('Impossible de sauvegarder la position des tokens');
+            }
+        };
+
+        if (window.BattlemapCanvas && battlemapMediaType === 'image' && battlemapMediaUrl) {
+            bmEngine = window.BattlemapCanvas.create({
+                board: board,
+                tokens: battlemapInitialTokens,
+                combatants: battlemapCombatants,
+                activeId: {{ current_actor.id if current_actor else 'null' }},
+                mediaUrl: battlemapMediaUrl,
+                canDrag: () => true,
+                onTokenMoved: (tokenId, x, y) => {
+                    isDraggingToken = false;
+                    if (socket) {
+                        // DIFF du seul token déplacé ; le serveur persiste
+                        // et relaie aux autres clients de la room.
+                        socket.emit('battlemap_token_moved', {
+                            combat_id: combatId,
+                            token_id: tokenId,
+                            x: x,
+                            y: y
+                        });
+                    } else {
+                        saveAllPositionsFallback();
+                    }
+                }
+            });
+            if (bmEngine) {
+                const toolbar = document.getElementById('battlemap-toolbar');
+                if (toolbar) {
+                    toolbar.hidden = false;
+                    bmEngine.buildToolbar(toolbar);
+                }
+                // Pendant un glisser canvas, la synchro d'état ne doit pas
+                // écraser la position en cours de déplacement.
+                board.addEventListener('pointerdown', () => { isDraggingToken = true; });
+                document.addEventListener('pointerup', () => { isDraggingToken = false; });
+            }
+        }
 
         const syncBattlemapFromState = async () => {
             if (isDraggingToken) {
@@ -655,25 +773,43 @@ document.addEventListener("DOMContentLoaded", function() {
 
             const response = await fetch(`/combat/${combatId}/state`);
             if (!response.ok) {
-                console.error('Impossible de recuperer l\'etat du combat', response.status);
+                console.error('Impossible de recuperer l\'etat du combat');
                 return;
             }
 
             const combatState = await response.json();
-            tokens.forEach((token, index) => {
-                const tokenId = token.dataset.tokenId;
-                const defaultX = 8 + index * 6;
-                const defaultY = 10 + (index % 5) * 15;
-                const position = combatState.battlemap_tokens[tokenId] || {x: defaultX, y: defaultY};
-                const x = Math.max(0, Math.min(100, Number(position.x) || 0));
-                const y = Math.max(0, Math.min(100, Number(position.y) || 0));
-                token.style.left = `${x}%`;
-                token.style.top = `${y}%`;
 
-                const combatantState = (combatState.combatants || []).find((combatant) => String(combatant.id) === tokenId);
-                token.classList.toggle('battlemap-token--active', combatState.current_actor_id === Number(tokenId));
-                token.classList.toggle('battlemap-token--inactive', !!combatantState && (combatantState.is_dead || combatantState.has_fled));
-            });
+            if (bmEngine) {
+                // Canvas : positions + états mis à jour sans toucher au DOM des tokens.
+                bmEngine.setTokens(combatState.battlemap_tokens || {});
+                bmEngine.setCombatants((combatState.combatants || []).map((combatant) => ({
+                    id: combatant.id,
+                    label: combatant.token_label,
+                    name: combatant.name,
+                    type: combatant.type,
+                    dead: !!combatant.is_dead,
+                    fled: !!combatant.has_fled,
+                    portraitUrl: combatant.notes
+                        ? (combatant.notes.startsWith('http') ? combatant.notes : `/static/uploads/${combatant.notes}`)
+                        : null
+                })), combatState.current_actor_id);
+            } else {
+                const tokens = Array.from(board.querySelectorAll('.battlemap-token'));
+                tokens.forEach((token, index) => {
+                    const tokenId = token.dataset.tokenId;
+                    const defaultX = 8 + index * 6;
+                    const defaultY = 10 + (index % 5) * 15;
+                    const position = combatState.battlemap_tokens[tokenId] || {x: defaultX, y: defaultY};
+                    const x = Math.max(0, Math.min(100, Number(position.x) || 0));
+                    const y = Math.max(0, Math.min(100, Number(position.y) || 0));
+                    token.style.left = `${x}%`;
+                    token.style.top = `${y}%`;
+
+                    const combatantState = (combatState.combatants || []).find((combatant) => String(combatant.id) === tokenId);
+                    token.classList.toggle('battlemap-token--active', combatState.current_actor_id === Number(tokenId));
+                    token.classList.toggle('battlemap-token--inactive', !!combatantState && (combatantState.is_dead || combatantState.has_fled));
+                });
+            }
 
             const fullscreenInitCards = Array.from(document.querySelectorAll('[data-fullscreen-init-id]'));
             fullscreenInitCards.forEach((card) => {
@@ -702,77 +838,6 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         };
 
-        const savePositions = async () => {
-            const payload = {tokens: {}};
-            tokens.forEach((token) => {
-                const left = parseFloat(token.style.left || '0');
-                const top = parseFloat(token.style.top || '0');
-                payload.tokens[token.dataset.tokenId] = {x: Math.max(0, Math.min(100, left)), y: Math.max(0, Math.min(100, top))};
-            });
-            const headers = {'Content-Type': 'application/json'};
-            if (csrfToken) {
-                headers['X-CSRFToken'] = csrfToken;
-            }
-
-            const response = await fetch("{{ url_for('combat.save_battlemap_tokens', combat_id=combat.id) }}", {
-                method: 'POST',
-                headers,
-                body: JSON.stringify(payload)
-            });
-
-            if (!response.ok) {
-                console.error('Impossible de sauvegarder la position des tokens', response.status);
-            }
-        };
-
-        let dragState = null;
-
-        const updateDragPosition = (clientX, clientY) => {
-            if (!dragState) return;
-            const rect = board.getBoundingClientRect();
-            const x = ((clientX - rect.left) / rect.width) * 100;
-            const y = ((clientY - rect.top) / rect.height) * 100;
-            dragState.token.style.left = `${Math.max(0, Math.min(100, x))}%`;
-            dragState.token.style.top = `${Math.max(0, Math.min(100, y))}%`;
-        };
-
-        const finishDrag = async () => {
-            if (!dragState) return;
-            dragState = null;
-            isDraggingToken = false;
-            await savePositions();
-        };
-
-        tokens.forEach((token) => {
-            const startDrag = (event, clientX, clientY) => {
-                event.preventDefault();
-                dragState = {token};
-                isDraggingToken = true;
-                updateDragPosition(clientX, clientY);
-            };
-
-            token.addEventListener('mousedown', (event) => {
-                startDrag(event, event.clientX, event.clientY);
-            });
-
-            token.addEventListener('touchstart', (event) => {
-                if (!event.touches[0]) return;
-                startDrag(event, event.touches[0].clientX, event.touches[0].clientY);
-            }, {passive: false});
-        });
-
-        board.addEventListener('mousemove', (event) => updateDragPosition(event.clientX, event.clientY));
-        board.addEventListener('touchmove', (event) => {
-            if (!dragState || !event.touches[0]) return;
-            event.preventDefault();
-            updateDragPosition(event.touches[0].clientX, event.touches[0].clientY);
-        }, {passive: false});
-
-        document.addEventListener('mouseup', finishDrag);
-        board.addEventListener('mouseleave', finishDrag);
-        document.addEventListener('touchend', finishDrag);
-        document.addEventListener('touchcancel', finishDrag);
-
         if (socket) {
             socket.emit('join_combat', { combat_id: combatId });
             socket.on('combat_update', (data) => {
@@ -780,6 +845,64 @@ document.addEventListener("DOMContentLoaded", function() {
                     syncBattlemapFromState();
                 }
             });
+            // DIFF distant : un seul token à repositionner sur le canvas.
+            socket.on('battlemap_token_moved', (data) => {
+                if (bmEngine && data.combat_id === combatId) {
+                    bmEngine.setTokenPosition(data.token_id, data.x, data.y);
+                }
+            });
+        }
+
+        if (!bmEngine) {
+            /* ===== Ancien rendu DOM (vidéo ou repli canvas) : glisser des tokens inchangé ===== */
+            const tokens = Array.from(board.querySelectorAll('.battlemap-token'));
+            let dragState = null;
+
+            const updateDragPosition = (clientX, clientY) => {
+                if (!dragState) return;
+                const rect = board.getBoundingClientRect();
+                const x = ((clientX - rect.left) / rect.width) * 100;
+                const y = ((clientY - rect.top) / rect.height) * 100;
+                dragState.token.style.left = `${Math.max(0, Math.min(100, x))}%`;
+                dragState.token.style.top = `${Math.max(0, Math.min(100, y))}%`;
+            };
+
+            const finishDrag = async () => {
+                if (!dragState) return;
+                dragState = null;
+                isDraggingToken = false;
+                await saveAllPositionsFallback();
+            };
+
+            tokens.forEach((token) => {
+                const startDrag = (event, clientX, clientY) => {
+                    event.preventDefault();
+                    dragState = {token};
+                    isDraggingToken = true;
+                    updateDragPosition(clientX, clientY);
+                };
+
+                token.addEventListener('mousedown', (event) => {
+                    startDrag(event, event.clientX, event.clientY);
+                });
+
+                token.addEventListener('touchstart', (event) => {
+                    if (!event.touches[0]) return;
+                    startDrag(event, event.touches[0].clientX, event.touches[0].clientY);
+                }, {passive: false});
+            });
+
+            board.addEventListener('mousemove', (event) => updateDragPosition(event.clientX, event.clientY));
+            board.addEventListener('touchmove', (event) => {
+                if (!dragState || !event.touches[0]) return;
+                event.preventDefault();
+                updateDragPosition(event.touches[0].clientX, event.touches[0].clientY);
+            }, {passive: false});
+
+            document.addEventListener('mouseup', finishDrag);
+            board.addEventListener('mouseleave', finishDrag);
+            document.addEventListener('touchend', finishDrag);
+            document.addEventListener('touchcancel', finishDrag);
         }
     }
 

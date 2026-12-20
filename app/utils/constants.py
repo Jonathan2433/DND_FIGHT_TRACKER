@@ -88,15 +88,24 @@ MONSTER_TEMPLATES = {
 }
 
 # =====================
-# CONDITIONS D&D 5E
+# CONDITIONS D&D 2024 (SRD 5.2.1)
 # =====================
 
+# Les 15 conditions officielles du SRD 5.2.1 (D&D 2024).
+# « Concentration » n'est PAS une condition officielle : c'est un marqueur
+# de suivi, conservé séparément dans CONCENTRATION_MARKER ci-dessous.
+# Les combattants existants stockent leurs conditions dans
+# Combatant.conditions (chaîne séparée par des virgules) : les anciennes
+# valeurs — y compris « Concentration » — restent donc lisibles telles
+# quelles, elles ne sont simplement plus proposées comme conditions.
 CONDITIONS_LIST = [
     "Aveuglé",
     "Charmé",
     "Assourdi",
     "Effrayé",
     "Agrippé",
+    "Incapacité",
+    "Invisible",
     "Paralysé",
     "Pétrifié",
     "Empoisonné",
@@ -104,8 +113,7 @@ CONDITIONS_LIST = [
     "Entravé",
     "Étourdi",
     "Inconscient",
-    "Épuisement",
-    "Concentration"
+    "Épuisement"
 ]
 
 CONDITIONS_DESCRIPTIONS = {
@@ -114,6 +122,8 @@ CONDITIONS_DESCRIPTIONS = {
     "Assourdi": "N'entend rien. Échoue automatiquement aux tests basés sur l'ouïe.",
     "Effrayé": "Désavantage aux tests et attaques tant que la source est visible. Ne peut pas se rapprocher volontairement de la source.",
     "Agrippé": "Vitesse = 0. Fin si l'agrippeur est neutralisé ou éloigné.",
+    "Incapacité": "Ne peut entreprendre ni action, ni action bonus, ni réaction.",
+    "Invisible": "Impossible à voir sans magie ou sens spécial. Jets d'attaque contre lui avec désavantage ; ses jets d'attaque avec avantage.",
     "Paralysé": "Incapable d'agir. Échoue aux sauvegardes FOR/DEX. Attaques contre lui avec avantage. Coup critique automatique au contact.",
     "Pétrifié": "Transformé en pierre. Incapable d'agir. Résistance à tous les dégâts. Immunisé poison/maladie.",
     "Empoisonné": "Désavantage aux jets d'attaque et tests de caractéristique.",
@@ -121,9 +131,18 @@ CONDITIONS_DESCRIPTIONS = {
     "Entravé": "Vitesse = 0. Désavantage aux attaques et sauvegardes DEX. Attaques contre lui avec avantage.",
     "Étourdi": "Incapable d'agir. Échoue aux sauvegardes FOR/DEX. Attaques contre lui avec avantage.",
     "Inconscient": "Incapable d'agir, tombe à terre. Échoue FOR/DEX. Attaques contre lui avec avantage. Critique auto au contact.",
-    "Épuisement": "Applique des pénalités cumulatives selon le niveau d'épuisement.",
-    "Concentration": "Si vous subissez des dégâts, vous devez réussir un jet de sauvegarde de Constitution pour maintenir le sort."
+    "Épuisement": "Applique des pénalités cumulatives selon le niveau d'épuisement."
 }
+
+# Marqueur de suivi (PAS une condition officielle) : avant la refonte,
+# « Concentration » figurait dans CONDITIONS_LIST et pouvait donc être
+# stockée dans Combatant.conditions. Aucun code ne la référençait
+# nommément (vérifié par grep dans les templates combat, le service de
+# combat et les routes) : elle n'était utilisée qu'en itérant
+# CONDITIONS_LIST. La constante est conservée pour les usages de suivi
+# actuels/futurs et pour documenter les anciennes données stockées.
+CONCENTRATION_MARKER = "Concentration"
+CONCENTRATION_DESCRIPTION = "Si vous subissez des dégâts, vous devez réussir un jet de sauvegarde de Constitution pour maintenir le sort."
 
 # =====================
 # TYPES DE COMBATTANTS
