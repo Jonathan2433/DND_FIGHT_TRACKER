@@ -195,6 +195,7 @@ def view_combat(combat_id):
         start_time=combat_data['combat'].start_time,
         round_start=combat_data['combat'].current_round_start,
         turn_start=combat_data['combat'].current_turn_start,
+        end_time=combat_data['combat'].end_time,
         initiative_order=combat_data['initiative_order'],
         battlemap_tokens=_parse_battlemap_tokens(combat_data['combat'].battlemap_tokens_json),
         campaign_players=_campaign_players(combat_data['combat'])
@@ -226,6 +227,7 @@ def view_combat_player(combat_id):
         start_time=combat.start_time,
         round_start=combat.current_round_start,
         turn_start=combat.current_turn_start,
+        end_time=combat.end_time,
         groups=combat_data['groups'],
         singles=combat_data['singles'],
         group_condition_states=combat_data['group_condition_states'],

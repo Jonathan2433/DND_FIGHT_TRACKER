@@ -2081,3 +2081,13 @@ body.battlemap-mobile-expanded #battlemap-fullscreen-target .battlemap-fullscree
    ce fichier) l'affiche dès que le conteneur est en :fullscreen ; le
    canvas ne change rien à ce comportement, et l'événement
    fullscreenchange + la touche Échap gèrent la sortie. */
+
+/* Correctif 2026-12-20 : mention visible sur la page d'un combat clos. */
+.combat-closed-banner {
+    margin: 0 0 1rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    color: var(--accent-texte);
+    font-weight: 600;
+}

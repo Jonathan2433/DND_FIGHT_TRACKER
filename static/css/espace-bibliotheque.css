@@ -245,3 +245,31 @@
         padding: 0.95rem 1rem;
     }
 }
+
+/* Fusion Sorts / Mes sorts (2026-12-20) : bascule Tous | Favoris. */
+.spell-library__tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin-top: 0.75rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border, rgba(148, 163, 184, 0.25));
+    border-radius: 999px;
+}
+
+.spell-library__tab {
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    color: var(--texte-secondaire);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.spell-library__tab:hover,
+.spell-library__tab:focus-visible {
+    color: var(--texte);
+}
+
+.spell-library__tab.is-active {
+    background: var(--accent);
+    color: #fff;
+}

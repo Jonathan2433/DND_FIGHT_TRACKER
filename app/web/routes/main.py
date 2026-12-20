@@ -3,7 +3,7 @@
 import re
 import unicodedata
 
-from flask import Blueprint, abort, render_template, session, g, request, url_for
+from flask import Blueprint, abort, redirect, render_template, session, g, request, url_for
 
 from app.application.use_cases.campaign_service import CampaignService
 from app.models import Combat, CharacterTemplate, Campaign, User
@@ -252,8 +252,20 @@ def _spell_filter_options(spells):
 
 @bp.route('/bibliotheque-des-sorts')
 def spell_library():
-    """Bibliothèque publique de sorts : filtres en query string appliqués avant la pagination serveur."""
+    """Bibliothèque publique de sorts : filtres en query string appliqués avant la pagination serveur.
+
+    Mode favoris (?favoris=1) : les favoris vivent dans le localStorage du
+    navigateur, le serveur ne peut pas les filtrer ; la page reçoit alors le
+    catalogue complet et le filtrage se fait côté client (clé localStorage
+    « spell_library_favorites », inchangée).
+    """
     spells = sorted(load_spell_catalog(), key=lambda spell: spell.get('name', '').lower())
+
+    if request.args.get('favoris') == '1':
+        for spell in spells:
+            spell['slug'] = _slugify_spell_name(spell.get('name', ''))
+        return render_template('spell_library.html', spells=spells, page_mode='favorites')
+
     filters = {
         key: (request.args.get(key) or '').strip()
         for key in SPELL_FILTER_KEYS
@@ -293,17 +305,13 @@ def spell_library():
 @bp.route('/mes-sorts')
 @login_required
 def favorite_spells():
-    """Vue dédiée aux sorts favoris (stockage local navigateur).
+    """Ancienne page « Mes sorts » : redirige vers la bibliothèque filtrée favoris.
 
-    Les favoris vivent dans le localStorage du navigateur : le serveur ne
-    peut pas les filtrer. Cette page conserve donc le rendu complet et le
-    filtrage client, inchangés ; seule la bibliothèque est paginée côté
-    serveur.
+    Conservée pour ne casser aucun lien existant (favoris navigateur,
+    liens partagés) ; la fusion Sorts / Mes sorts du 2026-12-20 fait vivre
+    les favoris dans la bibliothèque via ?favoris=1.
     """
-    spells = sorted(load_spell_catalog(), key=lambda spell: spell.get('name', '').lower())
-    for spell in spells:
-        spell['slug'] = _slugify_spell_name(spell.get('name', ''))
-    return render_template('spell_library.html', spells=spells, page_mode='favorites')
+    return redirect(url_for('main.spell_library', favoris=1))
 
 
 @bp.route('/bibliotheque-des-sorts/<spell_slug>')
