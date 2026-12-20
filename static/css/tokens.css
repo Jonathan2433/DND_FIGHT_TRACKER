@@ -245,15 +245,9 @@ body {
     --gap-section: 24px;
 }
 
-/* Densité compacte (« session ») */
-[data-density="compact"] {
-    --pad-card: 14px;
-    --pad-panel: 10px;
-    --pad-row: 6px 10px;
-    --gap-section: 14px;
-}
-
-/* Densité lecture (aérée) — explicite, identique au défaut */
+/* Densité unique « lecture » (aérée) — le mode compact a été retiré
+   le 2026-12-20 : plus aucune règle de densité compacte, et
+   data-density est forcé à "lecture" par base.html et theme.js. */
 [data-density="lecture"] {
     --pad-card: 24px;
     --pad-panel: 18px;

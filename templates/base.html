@@ -15,13 +15,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script>
-        /* LOT 1 : applique thème et densité avant le CSS (anti-clignotement). */
+        /* LOT 1 : applique le thème avant le CSS (anti-clignotement).
+           Mode « lecture » uniquement depuis le 2026-12-20 (retrait du
+           mode compact demandé par Jonathan) — l'attribut est forcé, toute
+           ancienne préférence 'exalquest-density' est ignorée. */
         (function () {
             try {
                 var theme = localStorage.getItem('exalquest-theme');
-                var density = localStorage.getItem('exalquest-density');
                 document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
-                document.documentElement.setAttribute('data-density', density === 'compact' ? 'compact' : 'lecture');
+                document.documentElement.setAttribute('data-density', 'lecture');
             } catch (e) {
                 document.documentElement.setAttribute('data-theme', 'dark');
                 document.documentElement.setAttribute('data-density', 'lecture');
@@ -110,7 +112,6 @@
 
                     <div class="site-nav__user">
                         <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Basculer vers le thème clair"><span data-theme-icon aria-hidden="true">☀</span></button>
-                        <button type="button" class="theme-toggle" data-density-toggle aria-pressed="false" aria-label="Basculer vers la densité compacte (session)">Densité</button>
                         {% if session.user_id %}
                             <span class="site-nav__welcome">{{ current_user.username if current_user else 'Utilisateur' }}</span>
                             <div class="site-notification" data-notification-center>
