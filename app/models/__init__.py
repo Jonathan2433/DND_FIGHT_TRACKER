@@ -17,7 +17,7 @@ from .campaign import (
 from .story_arc import StoryArc
 from .notification import Notification
 from .activity import SiteActivityLog
-from .episode import Episode, EpisodeUserNote
+from .episode import Episode, EpisodeUserNote, EpisodeVoiceDebrief
 
 # Exposition des modèles
 __all__ = [
@@ -40,5 +40,6 @@ __all__ = [
     'Notification',
     'SiteActivityLog',
     'Episode',
-    'EpisodeUserNote'
+    'EpisodeUserNote',
+    'EpisodeVoiceDebrief'
 ]

@@ -29,6 +29,38 @@ class Episode(db.Model):
     summary_generated_by_user = db.relationship('User', foreign_keys=[summary_generated_by_user_id])
 
 
+class EpisodeVoiceDebrief(db.Model):
+    """Debrief vocal post-session rattache a un episode.
+
+    Pipeline : audio depose -> transcription (faster-whisper) ->
+    structuration (Ollama) -> brouillon editable. Le brouillon ne devient
+    le resume de l'episode qu'apres validation explicite du MJ
+    (saved_at renseigne a ce moment-la). L'audio brut est supprime des
+    que la transcription a reussi (audio_deleted_at), seule la
+    transcription est conservee.
+    """
+
+    id = db.Column(db.Integer, primary_key=True)
+    episode_id = db.Column(db.Integer, db.ForeignKey('episode.id'), nullable=False, index=True)
+    created_by_user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    audio_filename = db.Column(db.String(255))
+    audio_deleted_at = db.Column(db.DateTime)
+    # pending -> transcribing -> structuring -> done | failed ; puis saved | discarded
+    status = db.Column(db.String(32), nullable=False, default='pending')
+    error = db.Column(db.Text)
+    transcript = db.Column(db.Text)
+    draft_summary = db.Column(db.Text)
+    combat_section = db.Column(db.Text)
+    stt_model_name = db.Column(db.String(120))
+    llm_model_name = db.Column(db.String(120))
+    saved_at = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    episode = db.relationship('Episode', backref=db.backref('voice_debriefs', lazy=True, cascade='all, delete-orphan', order_by='EpisodeVoiceDebrief.created_at.desc()'))
+    created_by = db.relationship('User', foreign_keys=[created_by_user_id])
+
+
 class EpisodeUserNote(db.Model):
     """Notes personnelles par episode et par utilisateur."""
 

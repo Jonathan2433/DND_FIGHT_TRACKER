@@ -10,7 +10,15 @@ from app.application.use_cases.episode_summary_service import (
     EpisodeSummaryGenerationError,
     EpisodeSummaryService,
 )
-from app.models.episode import Episode
+from flask import current_app, jsonify
+
+from app.application.use_cases.voice_debrief_service import (
+    VoiceDebriefAccessError,
+    VoiceDebriefAlreadyRunningError,
+    VoiceDebriefError,
+    VoiceDebriefService,
+)
+from app.models.episode import Episode, EpisodeVoiceDebrief
 from app.utils.decorators import login_required
 
 
@@ -55,6 +63,8 @@ def view_episode(episode_id):
 
     my_note = EpisodeService.get_or_create_user_note(episode.id, g.current_user.id)
     shared_notes = EpisodeService.list_shared_notes(episode.id)
+    is_mj = g.current_user.is_mj_of(campaign)
+    voice_debriefs = episode.voice_debriefs if is_mj else []
 
     return render_template(
         'episode/view_episode.html',
@@ -63,7 +73,9 @@ def view_episode(episode_id):
         campaign=campaign,
         my_note=my_note,
         shared_notes=shared_notes,
-        is_mj=g.current_user.is_mj_of(campaign),
+        is_mj=is_mj,
+        voice_debriefs=voice_debriefs,
+        stt_enabled=bool(current_app.config.get('STT_BASE_URL')),
     )
 
 
@@ -209,4 +221,109 @@ def send_episode_summary_email(episode_id):
     except EpisodeEmailServiceError as exc:
         flash(str(exc), 'error')
 
+    return redirect(url_for('episode.view_episode', episode_id=episode_id))
+
+
+def _get_debrief_for_mj(episode_id, debrief_id):
+    """Charger un debrief en verifiant l'acces MJ a l'episode."""
+    episode = Episode.query.get_or_404(episode_id)
+    campaign = CampaignService.get_campaign_with_access_check(episode.story_arc.campaign_id, g.current_user.id)
+    if not campaign:
+        return None, None, None
+    debrief = EpisodeVoiceDebrief.query.filter_by(id=debrief_id, episode_id=episode.id).first_or_404()
+    return episode, campaign, debrief
+
+
+@bp.route('/<int:episode_id>/debrief/upload', methods=['POST'])
+@login_required
+def upload_voice_debrief(episode_id):
+    """Deposer un audio de debrief (fichier ou enregistrement navigateur), MJ uniquement."""
+    episode = Episode.query.get_or_404(episode_id)
+    campaign = CampaignService.get_campaign_with_access_check(episode.story_arc.campaign_id, g.current_user.id)
+    if not campaign:
+        flash('Acces interdit a cet episode.', 'error')
+        return redirect(url_for('main.index'))
+
+    file_storage = request.files.get('audio')
+    if not file_storage or not file_storage.filename:
+        flash('Aucun fichier audio recu.', 'error')
+        return redirect(url_for('episode.view_episode', episode_id=episode_id))
+
+    try:
+        debrief = VoiceDebriefService.create_debrief(episode, g.current_user, file_storage)
+        VoiceDebriefService.enqueue_processing(debrief.id)
+        flash('Debrief recu : transcription et structuration en cours. Vous serez notifie quand le brouillon sera pret.', 'info')
+    except VoiceDebriefAlreadyRunningError as exc:
+        flash(str(exc), 'warning')
+    except (VoiceDebriefAccessError, VoiceDebriefError) as exc:
+        flash(str(exc), 'error')
+
+    return redirect(url_for('episode.view_episode', episode_id=episode_id))
+
+
+@bp.route('/<int:episode_id>/debrief/<int:debrief_id>/status')
+@login_required
+def voice_debrief_status(episode_id, debrief_id):
+    """Statut JSON d'un debrief (utilise par le rafraichissement de la page)."""
+    episode, campaign, debrief = _get_debrief_for_mj(episode_id, debrief_id)
+    if not campaign:
+        return jsonify({'error': 'forbidden'}), 403
+    try:
+        VoiceDebriefService.assert_can_manage(g.current_user, campaign)
+    except VoiceDebriefAccessError:
+        return jsonify({'error': 'forbidden'}), 403
+    return jsonify({
+        'id': debrief.id,
+        'status': debrief.status,
+        'error': debrief.error,
+        'has_draft': bool(debrief.draft_summary),
+    })
+
+
+@bp.route('/<int:episode_id>/debrief/<int:debrief_id>/retry', methods=['POST'])
+@login_required
+def retry_voice_debrief(episode_id, debrief_id):
+    """Relancer le traitement d'un debrief en echec (audio conserve)."""
+    episode, campaign, debrief = _get_debrief_for_mj(episode_id, debrief_id)
+    if not campaign:
+        flash('Acces interdit a cet episode.', 'error')
+        return redirect(url_for('main.index'))
+    try:
+        VoiceDebriefService.retry_processing(debrief, g.current_user)
+        VoiceDebriefService.enqueue_processing(debrief.id)
+        flash('Traitement du debrief relance.', 'info')
+    except (VoiceDebriefAccessError, VoiceDebriefError) as exc:
+        flash(str(exc), 'error')
+    return redirect(url_for('episode.view_episode', episode_id=episode_id))
+
+
+@bp.route('/<int:episode_id>/debrief/<int:debrief_id>/save', methods=['POST'])
+@login_required
+def save_voice_debrief(episode_id, debrief_id):
+    """Valider le brouillon : il devient le resume partage de l'episode."""
+    episode, campaign, debrief = _get_debrief_for_mj(episode_id, debrief_id)
+    if not campaign:
+        flash('Acces interdit a cet episode.', 'error')
+        return redirect(url_for('main.index'))
+    try:
+        VoiceDebriefService.save_as_episode_summary(debrief, g.current_user, request.form.get('final_text', ''))
+        flash('Brouillon valide : il est devenu le resume partage de l\'episode.', 'success')
+    except (VoiceDebriefAccessError, VoiceDebriefError) as exc:
+        flash(str(exc), 'error')
+    return redirect(url_for('episode.view_episode', episode_id=episode_id))
+
+
+@bp.route('/<int:episode_id>/debrief/<int:debrief_id>/discard', methods=['POST'])
+@login_required
+def discard_voice_debrief(episode_id, debrief_id):
+    """Supprimer un debrief et son audio restant eventuel."""
+    episode, campaign, debrief = _get_debrief_for_mj(episode_id, debrief_id)
+    if not campaign:
+        flash('Acces interdit a cet episode.', 'error')
+        return redirect(url_for('main.index'))
+    try:
+        VoiceDebriefService.discard(debrief, g.current_user)
+        flash('Debrief supprime.', 'info')
+    except (VoiceDebriefAccessError, VoiceDebriefError) as exc:
+        flash(str(exc), 'error')
     return redirect(url_for('episode.view_episode', episode_id=episode_id))

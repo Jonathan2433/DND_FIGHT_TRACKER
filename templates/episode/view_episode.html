@@ -121,6 +121,117 @@
         {% endif %}
     </section>
 
+    {% if is_mj %}
+    <section class="card" id="debrief-vocal">
+        <div class="section-head">
+            <div class="section-head__content">
+                <h2 class="section-head__title">Débrief vocal</h2>
+                <p class="section-head__copy">
+                    Dictez votre débrief de session (3 à 5 minutes) : transcription locale,
+                    brouillon structuré et combats de l'épisode calculés depuis le journal.
+                    Rien n'est publié sans votre validation.
+                </p>
+            </div>
+        </div>
+        {% if not stt_enabled %}
+            <div class="status-banner info">
+                Le service de transcription n'est pas configuré sur ce serveur (STT_BASE_URL absent) :
+                le dépôt d'un débrief échouera au traitement.
+            </div>
+        {% endif %}
+        <form method="POST" enctype="multipart/form-data" action="{{ url_for('episode.upload_voice_debrief', episode_id=episode.id) }}">
+            <label for="debrief-audio-file">Fichier audio (m4a, mp3, wav, webm, ogg, opus — 16 Mo max)</label>
+            <input id="debrief-audio-file" type="file" name="audio" accept="audio/*,.m4a" class="form-control">
+            <div class="campaign-actions" style="margin-top: 0.75rem;">
+                <button type="submit" class="btn btn-primary">Envoyer le débrief</button>
+                <button type="button" id="debrief-record-btn" class="btn btn-secondary">🎙️ Enregistrer ici</button>
+                <span id="debrief-record-status" class="section-head__copy" aria-live="polite"></span>
+            </div>
+        </form>
+
+        {% for debrief in voice_debriefs %}
+            <article class="public-campaign-card" style="margin-top: 1rem;" data-debrief-id="{{ debrief.id }}" data-debrief-status="{{ debrief.status }}">
+                <div class="campaign-header">
+                    <h3>Débrief du {{ debrief.created_at.strftime('%d/%m/%Y %H:%M') if debrief.created_at }}</h3>
+                    <div class="campaign-badge">{{ debrief.status }}</div>
+                </div>
+                {% if debrief.status in ['pending', 'transcribing', 'structuring'] %}
+                    <p class="section-head__copy">Traitement en cours ({{ debrief.status }})… Cette page se mettra à jour automatiquement.</p>
+                {% elif debrief.status == 'failed' %}
+                    <p class="section-head__copy" style="color: var(--color-danger, #dc2626);">{{ debrief.error or 'Le traitement a échoué.' }}</p>
+                    {% if not debrief.audio_deleted_at %}
+                        <form method="POST" action="{{ url_for('episode.retry_voice_debrief', episode_id=episode.id, debrief_id=debrief.id) }}">
+                            <button type="submit" class="btn btn-secondary">Relancer le traitement</button>
+                        </form>
+                    {% endif %}
+                {% elif debrief.status in ['done', 'saved'] %}
+                    {% if debrief.status == 'saved' %}
+                        <p class="section-head__copy">✅ Validé comme résumé de l'épisode{% if debrief.saved_at %} le {{ debrief.saved_at.strftime('%d/%m/%Y %H:%M') }}{% endif %}.</p>
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('episode.save_voice_debrief', episode_id=episode.id, debrief_id=debrief.id) }}">
+                        <textarea name="final_text" class="form-control" rows="16">{{ (debrief.draft_summary or '') }}{% if debrief.combat_section %}{{ '\n\n' + debrief.combat_section }}{% endif %}</textarea>
+                        <div class="campaign-actions" style="margin-top: 0.75rem;">
+                            <button type="submit" class="btn btn-primary">Valider comme résumé de l'épisode</button>
+                        </div>
+                    </form>
+                    {% if debrief.transcript %}
+                        <details style="margin-top: 0.75rem;">
+                            <summary>Transcription brute</summary>
+                            <p class="section-head__copy" style="white-space: pre-line;">{{ debrief.transcript }}</p>
+                        </details>
+                    {% endif %}
+                {% endif %}
+                <form method="POST" action="{{ url_for('episode.discard_voice_debrief', episode_id=episode.id, debrief_id=debrief.id) }}" style="margin-top: 0.5rem;">
+                    <button type="submit" class="btn btn-secondary">Supprimer ce débrief</button>
+                </form>
+            </article>
+        {% endfor %}
+    </section>
+    <script>
+    (function () {
+        // Enregistrement navigateur (MediaRecorder) -> envoi au meme endpoint que le fichier.
+        var btn = document.getElementById('debrief-record-btn');
+        var status = document.getElementById('debrief-record-status');
+        var uploadUrl = "{{ url_for('episode.upload_voice_debrief', episode_id=episode.id) }}";
+        var csrf = document.querySelector('meta[name="csrf-token"]');
+        var recorder = null, chunks = [], stream = null;
+        if (btn && navigator.mediaDevices && window.MediaRecorder) {
+            btn.addEventListener('click', function () {
+                if (recorder && recorder.state === 'recording') {
+                    recorder.stop();
+                    btn.textContent = '🎙️ Enregistrer ici';
+                    status.textContent = 'Envoi en cours…';
+                    return;
+                }
+                navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+                    stream = s; chunks = [];
+                    recorder = new MediaRecorder(s);
+                    recorder.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+                    recorder.onstop = function () {
+                        stream.getTracks().forEach(function (t) { t.stop(); });
+                        var blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+                        var form = new FormData();
+                        form.append('audio', blob, 'debrief.webm');
+                        fetch(uploadUrl, { method: 'POST', body: form, headers: { 'X-CSRFToken': csrf ? csrf.content : '' } })
+                            .then(function () { window.location.reload(); })
+                            .catch(function () { status.textContent = "Échec de l'envoi, réessayez."; });
+                    };
+                    recorder.start();
+                    btn.textContent = '⏹️ Arrêter et envoyer';
+                    status.textContent = 'Enregistrement en cours…';
+                }).catch(function () { status.textContent = "Micro refusé : utilisez le dépôt de fichier."; });
+            });
+        } else if (btn) {
+            btn.disabled = true;
+            status.textContent = "Enregistrement non pris en charge par ce navigateur : utilisez le dépôt de fichier.";
+        }
+        // Rafraichissement automatique tant qu'un traitement est en cours.
+        var active = document.querySelector('[data-debrief-status="pending"], [data-debrief-status="transcribing"], [data-debrief-status="structuring"]');
+        if (active) { setTimeout(function () { window.location.reload(); }, 20000); }
+    })();
+    </script>
+    {% endif %}
+
     <section class="card">
         <h2 class="section-head__title">Ma note partagee</h2>
         <form method="POST" action="{{ url_for('episode.update_my_notes', episode_id=episode.id) }}">
