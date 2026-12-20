@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Assistant personnage 2024 — ExalQuest{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Nouvel assistant 2024 — création de personnage</h1>
+    <p>Assistant strict D&amp;D 2024 : chaque étape est validée avant de passer à la suivante, et la fiche finale est calculée par le moteur de règles.</p>
+    <nav aria-label="Progression de l'assistant">
+        <ol>
+            {% for n, label in [(1, 'Classe'), (2, 'Origine'), (3, 'Caractéristiques'), (4, 'Alignement'), (5, 'Détails')] %}
+            <li>
+                {% if n == step %}<strong aria-current="step">Étape {{ n }} — {{ label }}</strong>
+                {% else %}<a href="{{ url_for('character2024.step' ~ n) }}">Étape {{ n }} — {{ label }}</a>{% endif %}
+            </li>
+            {% endfor %}
+            <li>
+                {% if step == 6 %}<strong aria-current="step">Récapitulatif</strong>
+                {% else %}<a href="{{ url_for('character2024.recap') }}">Récapitulatif</a>{% endif %}
+            </li>
+        </ol>
+    </nav>
+    {% if errors %}
+    <div role="alert">
+        <h2>Certains champs sont à corriger</h2>
+        <ul>
+            {% for field, message in errors.items() %}
+            <li><a href="#field-{{ field }}">{{ message }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    {% block wizard_content %}{% endblock %}
+</section>
+{% endblock %}

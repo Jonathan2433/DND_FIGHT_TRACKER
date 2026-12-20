@@ -1,0 +1,482 @@
+[
+  {
+    "id": "barbarian_berserker",
+    "classe_id": "barbarian",
+    "nom_en": "Berserker",
+    "nom_fr": "Berserker",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "barbarian_wild_heart",
+    "classe_id": "barbarian",
+    "nom_en": "Wild Heart",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "barbarian_world_tree",
+    "classe_id": "barbarian",
+    "nom_en": "World Tree",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "barbarian_zealot",
+    "classe_id": "barbarian",
+    "nom_en": "Zealot",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "bard_lore",
+    "classe_id": "bard",
+    "nom_en": "Lore",
+    "nom_fr": "Collège du Savoir",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "bard_dance",
+    "classe_id": "bard",
+    "nom_en": "Dance",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "bard_glamour",
+    "classe_id": "bard",
+    "nom_en": "Glamour",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "bard_valor",
+    "classe_id": "bard",
+    "nom_en": "Valor",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "cleric_life",
+    "classe_id": "cleric",
+    "nom_en": "Life",
+    "nom_fr": "Domaine de la Vie",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "cleric_light",
+    "classe_id": "cleric",
+    "nom_en": "Light",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "cleric_trickery",
+    "classe_id": "cleric",
+    "nom_en": "Trickery",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "cleric_war",
+    "classe_id": "cleric",
+    "nom_en": "War",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "druid_land",
+    "classe_id": "druid",
+    "nom_en": "Land",
+    "nom_fr": "Cercle de la Terre",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "druid_moon",
+    "classe_id": "druid",
+    "nom_en": "Moon",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "druid_sea",
+    "classe_id": "druid",
+    "nom_en": "Sea",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "druid_stars",
+    "classe_id": "druid",
+    "nom_en": "Stars",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "fighter_champion",
+    "classe_id": "fighter",
+    "nom_en": "Champion",
+    "nom_fr": "Champion",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "fighter_battle_master",
+    "classe_id": "fighter",
+    "nom_en": "Battle Master",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "fighter_eldritch_knight",
+    "classe_id": "fighter",
+    "nom_en": "Eldritch Knight",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "fighter_psi_warrior",
+    "classe_id": "fighter",
+    "nom_en": "Psi Warrior",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "monk_open_hand",
+    "classe_id": "monk",
+    "nom_en": "Open Hand",
+    "nom_fr": "Main ouverte",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "monk_mercy",
+    "classe_id": "monk",
+    "nom_en": "Mercy",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "monk_shadow",
+    "classe_id": "monk",
+    "nom_en": "Shadow",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "monk_elements",
+    "classe_id": "monk",
+    "nom_en": "Elements",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "paladin_devotion",
+    "classe_id": "paladin",
+    "nom_en": "Devotion",
+    "nom_fr": "Serment de Dévotion",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "paladin_glory",
+    "classe_id": "paladin",
+    "nom_en": "Glory",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "paladin_ancients",
+    "classe_id": "paladin",
+    "nom_en": "Ancients",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "paladin_vengeance",
+    "classe_id": "paladin",
+    "nom_en": "Vengeance",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "ranger_hunter",
+    "classe_id": "ranger",
+    "nom_en": "Hunter",
+    "nom_fr": "Chasseur",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "ranger_beast_master",
+    "classe_id": "ranger",
+    "nom_en": "Beast Master",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "ranger_fey_wanderer",
+    "classe_id": "ranger",
+    "nom_en": "Fey Wanderer",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "ranger_gloom_stalker",
+    "classe_id": "ranger",
+    "nom_en": "Gloom Stalker",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "rogue_thief",
+    "classe_id": "rogue",
+    "nom_en": "Thief",
+    "nom_fr": "Voleur",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "rogue_arcane_trickster",
+    "classe_id": "rogue",
+    "nom_en": "Arcane Trickster",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "rogue_assassin",
+    "classe_id": "rogue",
+    "nom_en": "Assassin",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "rogue_soulknife",
+    "classe_id": "rogue",
+    "nom_en": "Soulknife",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "sorcerer_draconic",
+    "classe_id": "sorcerer",
+    "nom_en": "Draconic",
+    "nom_fr": "Draconique",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "sorcerer_aberrant",
+    "classe_id": "sorcerer",
+    "nom_en": "Aberrant",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "sorcerer_clockwork",
+    "classe_id": "sorcerer",
+    "nom_en": "Clockwork",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "sorcerer_wild_magic",
+    "classe_id": "sorcerer",
+    "nom_en": "Wild Magic",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "warlock_fiend",
+    "classe_id": "warlock",
+    "nom_en": "Fiend",
+    "nom_fr": "Fiélon",
+    "niveau": 3,
+    "source": "srd_5.2.1",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "warlock_archfey",
+    "classe_id": "warlock",
+    "nom_en": "Archfey",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "warlock_celestial",
+    "classe_id": "warlock",
+    "nom_en": "Celestial",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "warlock_great_old_one",
+    "classe_id": "warlock",
+    "nom_en": "Great Old One",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "wizard_abjurer",
+    "classe_id": "wizard",
+    "nom_en": "Abjurer",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "wizard_diviner",
+    "classe_id": "wizard",
+    "nom_en": "Diviner",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "wizard_evoker",
+    "classe_id": "wizard",
+    "nom_en": "Evoker",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  },
+  {
+    "id": "wizard_illusionist",
+    "classe_id": "wizard",
+    "nom_en": "Illusionist",
+    "nom_fr": null,
+    "niveau": 3,
+    "source": "phb_2024",
+    "capacites": null,
+    "todo": "Capacités non reproduites — PHB 2024 fermé (seules les métadonnées de la sous-classe sont tracées)."
+  }
+]

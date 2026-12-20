@@ -1,4 +1,8 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-personnage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-compte.css') }}">
+{% endblock %}
 {% block content %}
 
 <div class="templates-container">
@@ -10,6 +14,9 @@
         <div class="templates-header-actions">
             <a class="btn btn-primary" href="{{ url_for('template.create_character_template_guided') }}">
                 Nouveau PJ
+            </a>
+            <a class="btn btn-secondary" href="{{ url_for('character2024.index') }}">
+                Nouvel assistant 2024
             </a>
             <form
                 id="import-character-json-form"

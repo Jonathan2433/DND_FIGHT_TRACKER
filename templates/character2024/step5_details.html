@@ -1,0 +1,98 @@
+{% extends "character2024/step_base.html" %}
+{% block wizard_content %}
+<h2>Étape 5 — Compléter les détails</h2>
+{% set class_entry = classes[draft['step1']['class_id']] %}
+<form method="post" action="{{ url_for('character2024.step5') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div id="field-name">
+        <label for="name">Nom du personnage (obligatoire)</label>
+        <input type="text" id="name" name="name" required value="{{ draft.get('step5', {}).get('name', '') }}">
+        {% if errors.get('name') %}<p role="alert">{{ errors['name'] }}</p>{% endif %}
+    </div>
+    <div>
+        <label for="appearance">Apparence (optionnel)</label>
+        <textarea id="appearance" name="appearance">{{ draft.get('step5', {}).get('appearance', '') }}</textarea>
+    </div>
+    <div>
+        <label for="story">Histoire (optionnel)</label>
+        <textarea id="story" name="story">{{ draft.get('step5', {}).get('story', '') }}</textarea>
+    </div>
+
+    <fieldset id="field-equip_class">
+        <legend>Équipement de classe (choix indépendant n°1)</legend>
+        {% if errors.get('equip_class') %}<p role="alert">{{ errors['equip_class'] }}</p>{% endif %}
+        <div>
+            <input type="radio" id="equip-class-pack" name="equip_class" value="paquetage"
+                   {% if draft.get('step5', {}).get('equip_class') == 'paquetage' %}checked{% endif %}>
+            <label for="equip-class-pack">Paquetage de classe</label>
+        </div>
+        <div>
+            <input type="radio" id="equip-class-gold" name="equip_class" value="or"
+                   {% if draft.get('step5', {}).get('equip_class') == 'or' %}checked{% endif %}>
+            <label for="equip-class-gold">Or de départ : {{ class_entry.or_depart_po }} po</label>
+        </div>
+    </fieldset>
+
+    <fieldset id="field-equip_background">
+        <legend>Équipement d'historique (choix indépendant n°2, cumulatif)</legend>
+        {% if errors.get('equip_background') %}<p role="alert">{{ errors['equip_background'] }}</p>{% endif %}
+        <div>
+            <input type="radio" id="equip-bg-pack" name="equip_background" value="paquetage"
+                   {% if draft.get('step5', {}).get('equip_background') == 'paquetage' %}checked{% endif %}>
+            <label for="equip-bg-pack">Paquetage d'historique</label>
+        </div>
+        <div>
+            <input type="radio" id="equip-bg-gold" name="equip_background" value="or"
+                   {% if draft.get('step5', {}).get('equip_background') == 'or' %}checked{% endif %}>
+            <label for="equip-bg-gold">Or de départ : 50 po</label>
+        </div>
+    </fieldset>
+
+    {% if spell_block %}
+    <fieldset id="field-cantrips">
+        <legend>Sorts mineurs — {{ spell_block.sorts_mineurs_niv1 }} à renseigner</legend>
+        {% if errors.get('cantrips') %}<p role="alert">{{ errors['cantrips'] }}</p>{% endif %}
+        {% for i in range(1, spell_block.sorts_mineurs_niv1 + 1) %}
+        <div>
+            <label for="cantrip-{{ i }}">Sort mineur {{ i }} (nom libre)</label>
+            <input type="text" id="cantrip-{{ i }}" name="cantrip_{{ i }}" value="{{ draft.get('step5', {}).get('cantrips', [''])[i - 1] if draft.get('step5', {}).get('cantrips') and draft.get('step5', {}).get('cantrips')|length >= i else '' }}">
+        </div>
+        {% endfor %}
+    </fieldset>
+
+    {% if spell_block.grimoire_taille %}
+    <fieldset id="field-spellbook">
+        <legend>Grimoire du Magicien — {{ spell_block.grimoire_taille }} sorts à inscrire</legend>
+        {% if errors.get('spellbook') %}<p role="alert">{{ errors['spellbook'] }}</p>{% endif %}
+        {% for i in range(1, spell_block.grimoire_taille + 1) %}
+        <div>
+            <label for="spellbook-{{ i }}">Sort du grimoire {{ i }}</label>
+            <input type="text" id="spellbook-{{ i }}" name="spellbook_{{ i }}" value="{{ draft.get('step5', {}).get('spellbook', [''])[i - 1] if draft.get('step5', {}).get('spellbook') and draft.get('step5', {}).get('spellbook')|length >= i else '' }}">
+        </div>
+        {% endfor %}
+    </fieldset>
+    {% endif %}
+
+    <fieldset id="field-prepared">
+        <legend>Sorts préparés — {{ spell_block.sorts_prepares_niv1 }} à renseigner{% if spell_block.grimoire_taille %} (à choisir parmi le grimoire){% endif %}</legend>
+        {% if errors.get('prepared') %}<p role="alert">{{ errors['prepared'] }}</p>{% endif %}
+        {% if spell_block.sorts_toujours_prepares %}<p>Toujours préparés, hors quota : {{ spell_block.sorts_toujours_prepares|join(', ') }}.</p>{% endif %}
+        <p>Emplacements au niveau 1 : {{ spell_block.emplacements_niv1 }}{% if spell_block.type_emplacements == 'pacte' %} (Magie de pacte, récupérés au Repos court){% endif %}.</p>
+        {% for i in range(1, spell_block.sorts_prepares_niv1 + 1) %}
+        <div>
+            <label for="prepared-{{ i }}">Sort préparé {{ i }} (nom libre)</label>
+            <input type="text" id="prepared-{{ i }}" name="prepared_{{ i }}" value="{{ draft.get('step5', {}).get('prepared', [''])[i - 1] if draft.get('step5', {}).get('prepared') and draft.get('step5', {}).get('prepared')|length >= i else '' }}">
+        </div>
+        {% endfor %}
+    </fieldset>
+    {% endif %}
+
+    <div>
+        <input type="checkbox" id="trinket" name="trinket" {% if draft.get('step5', {}).get('trinket') %}checked{% endif %}>
+        <label for="trinket">Ajouter 1 babiole gratuite (optionnel)</label>
+    </div>
+
+    <button type="submit">Voir le récapitulatif</button>
+</form>
+{% endblock %}

@@ -1,0 +1,623 @@
+[
+  {
+    "id": "barbarian",
+    "nom_fr": "Barbare",
+    "nom_en": "Barbarian",
+    "de_de_vie": 12,
+    "caracteristiques_principales": [
+      "for"
+    ],
+    "sauvegardes": [
+      "for",
+      "con"
+    ],
+    "maitrises": {
+      "armures": [
+        "Armures légères",
+        "Armures intermédiaires",
+        "Boucliers"
+      ],
+      "armes": [
+        "Armes courantes",
+        "Armes de guerre"
+      ],
+      "outils": []
+    },
+    "competences": {
+      "nombre": 2,
+      "liste": [
+        "Dressage",
+        "Athlétisme",
+        "Intimidation",
+        "Nature",
+        "Perception",
+        "Survie"
+      ]
+    },
+    "or_depart_po": 75,
+    "maitrise_armes_niv1": 2,
+    "defense_sans_armure": "barbare",
+    "incantation": null,
+    "sous_classe_srd": {
+      "nom_fr": "Berserker",
+      "nom_en": "Path of the Berserker"
+    },
+    "source": "srd_5.2.1",
+    "a_verifier": true,
+    "a_verifier_note": "Nombre de maîtrises d'armes au niveau 1 rapporté par des synthèses du SRD 5.2.1, à revérifier classe par classe dans le PDF officiel."
+  },
+  {
+    "id": "bard",
+    "nom_fr": "Barde",
+    "nom_en": "Bard",
+    "de_de_vie": 8,
+    "caracteristiques_principales": [
+      "cha"
+    ],
+    "sauvegardes": [
+      "dex",
+      "cha"
+    ],
+    "maitrises": {
+      "armures": [
+        "Armures légères"
+      ],
+      "armes": [
+        "Armes courantes"
+      ],
+      "outils": [
+        "Instrument de musique (3 au choix)"
+      ]
+    },
+    "competences": {
+      "nombre": 3,
+      "liste": [
+        "Acrobaties",
+        "Dressage",
+        "Arcanes",
+        "Athlétisme",
+        "Tromperie",
+        "Histoire",
+        "Perspicacité",
+        "Intimidation",
+        "Investigation",
+        "Médecine",
+        "Nature",
+        "Perception",
+        "Représentation",
+        "Persuasion",
+        "Religion",
+        "Escamotage",
+        "Discrétion",
+        "Survie"
+      ]
+    },
+    "or_depart_po": 90,
+    "maitrise_armes_niv1": 0,
+    "defense_sans_armure": "standard",
+    "incantation": {
+      "caracteristique": "cha",
+      "sorts_mineurs_niv1": 2,
+      "sorts_prepares_niv1": 4,
+      "emplacements_niv1": 2,
+      "type_emplacements": "standard",
+      "regime_echange": "un_par_niveau"
+    },
+    "sous_classe_srd": {
+      "nom_fr": "Collège du Savoir",
+      "nom_en": "College of Lore"
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "cleric",
+    "nom_fr": "Clerc",
+    "nom_en": "Cleric",
+    "de_de_vie": 8,
+    "caracteristiques_principales": [
+      "sag"
+    ],
+    "sauvegardes": [
+      "sag",
+      "cha"
+    ],
+    "maitrises": {
+      "armures": [
+        "Armures légères",
+        "Armures intermédiaires",
+        "Boucliers"
+      ],
+      "armes": [
+        "Armes courantes"
+      ],
+      "outils": []
+    },
+    "competences": {
+      "nombre": 2,
+      "liste": [
+        "Histoire",
+        "Perspicacité",
+        "Médecine",
+        "Persuasion",
+        "Religion"
+      ]
+    },
+    "or_depart_po": 110,
+    "maitrise_armes_niv1": 0,
+    "defense_sans_armure": "standard",
+    "incantation": {
+      "caracteristique": "sag",
+      "sorts_mineurs_niv1": 3,
+      "sorts_prepares_niv1": 4,
+      "emplacements_niv1": 2,
+      "type_emplacements": "standard",
+      "regime_echange": "tous_repos_long"
+    },
+    "sous_classe_srd": {
+      "nom_fr": "Domaine de la Vie",
+      "nom_en": "Life Domain"
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "druid",
+    "nom_fr": "Druide",
+    "nom_en": "Druid",
+    "de_de_vie": 8,
+    "caracteristiques_principales": [
+      "sag"
+    ],
+    "sauvegardes": [
+      "int",
+      "sag"
+    ],
+    "maitrises": {
+      "armures": [
+        "Armures légères",
+        "Boucliers"
+      ],
+      "armes": [
+        "Armes courantes"
+      ],
+      "outils": [
+        "Kit d'herboriste"
+      ]
+    },
+    "competences": {
+      "nombre": 2,
+      "liste": [
+        "Dressage",
+        "Arcanes",
+        "Perspicacité",
+        "Médecine",
+        "Nature",
+        "Perception",
+        "Religion",
+        "Survie"
+      ]
+    },
+    "or_depart_po": 50,
+    "maitrise_armes_niv1": 0,
+    "defense_sans_armure": "standard",
+    "incantation": {
+      "caracteristique": "sag",
+      "sorts_mineurs_niv1": 2,
+      "sorts_prepares_niv1": 4,
+      "emplacements_niv1": 2,
+      "type_emplacements": "standard",
+      "regime_echange": "tous_repos_long"
+    },
+    "sous_classe_srd": {
+      "nom_fr": "Cercle de la Terre",
+      "nom_en": "Circle of the Land"
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "fighter",
+    "nom_fr": "Guerrier",
+    "nom_en": "Fighter",
+    "de_de_vie": 10,
+    "caracteristiques_principales": [
+      "for",
+      "dex"
+    ],
+    "sauvegardes": [
+      "for",
+      "con"
+    ],
+    "maitrises": {
+      "armures": [
+        "Armures légères",
+        "Armures intermédiaires",
+        "Armures lourdes",
+        "Boucliers"
+      ],
+      "armes": [
+        "Armes courantes",
+        "Armes de guerre"
+      ],
+      "outils": []
+    },
+    "competences": {
+      "nombre": 2,
+      "liste": [
+        "Acrobaties",
+        "Dressage",
+        "Athlétisme",
+        "Histoire",
+        "Perspicacité",
+        "Intimidation",
+        "Persuasion",
+        "Perception",
+        "Survie"
+      ]
+    },
+    "or_depart_po": 155,
+    "maitrise_armes_niv1": 3,
+    "defense_sans_armure": "standard",
+    "incantation": null,
+    "sous_classe_srd": {
+      "nom_fr": "Champion",
+      "nom_en": "Champion"
+    },
+    "source": "srd_5.2.1",
+    "a_verifier": true,
+    "a_verifier_note": "Nombre de maîtrises d'armes au niveau 1 rapporté par des synthèses du SRD 5.2.1, à revérifier classe par classe dans le PDF officiel."
+  },
+  {
+    "id": "monk",
+    "nom_fr": "Moine",
+    "nom_en": "Monk",
+    "de_de_vie": 8,
+    "caracteristiques_principales": [
+      "dex",
+      "sag"
+    ],
+    "sauvegardes": [
+      "for",
+      "dex"
+    ],
+    "maitrises": {
+      "armures": [],
+      "armes": [
+        "Armes courantes",
+        "Armes de guerre légères"
+      ],
+      "outils": [
+        "Outil d'artisan ou instrument de musique (1 au choix)"
+      ]
+    },
+    "competences": {
+      "nombre": 2,
+      "liste": [
+        "Acrobaties",
+        "Athlétisme",
+        "Histoire",
+        "Perspicacité",
+        "Religion",
+        "Discrétion"
+      ]
+    },
+    "or_depart_po": 50,
+    "maitrise_armes_niv1": 0,
+    "defense_sans_armure": "moine",
+    "incantation": null,
+    "sous_classe_srd": {
+      "nom_fr": "Main ouverte",
+      "nom_en": "Warrior of the Open Hand"
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "paladin",
+    "nom_fr": "Paladin",
+    "nom_en": "Paladin",
+    "de_de_vie": 10,
+    "caracteristiques_principales": [
+      "for",
+      "cha"
+    ],
+    "sauvegardes": [
+      "sag",
+      "cha"
+    ],
+    "maitrises": {
+      "armures": [
+        "Armures légères",
+        "Armures intermédiaires",
+        "Armures lourdes",
+        "Boucliers"
+      ],
+      "armes": [
+        "Armes courantes",
+        "Armes de guerre"
+      ],
+      "outils": []
+    },
+    "competences": {
+      "nombre": 2,
+      "liste": [
+        "Athlétisme",
+        "Perspicacité",
+        "Intimidation",
+        "Médecine",
+        "Persuasion",
+        "Religion"
+      ]
+    },
+    "or_depart_po": 150,
+    "maitrise_armes_niv1": 2,
+    "defense_sans_armure": "standard",
+    "incantation": {
+      "caracteristique": "cha",
+      "sorts_mineurs_niv1": 0,
+      "sorts_prepares_niv1": 2,
+      "emplacements_niv1": 2,
+      "type_emplacements": "standard",
+      "regime_echange": "un_repos_long"
+    },
+    "sous_classe_srd": {
+      "nom_fr": "Serment de Dévotion",
+      "nom_en": "Oath of Devotion"
+    },
+    "source": "srd_5.2.1",
+    "a_verifier": true,
+    "a_verifier_note": "Nombre de maîtrises d'armes au niveau 1 rapporté par des synthèses du SRD 5.2.1, à revérifier classe par classe dans le PDF officiel."
+  },
+  {
+    "id": "ranger",
+    "nom_fr": "Rôdeur",
+    "nom_en": "Ranger",
+    "de_de_vie": 10,
+    "caracteristiques_principales": [
+      "dex",
+      "sag"
+    ],
+    "sauvegardes": [
+      "for",
+      "dex"
+    ],
+    "maitrises": {
+      "armures": [
+        "Armures légères",
+        "Armures intermédiaires",
+        "Boucliers"
+      ],
+      "armes": [
+        "Armes courantes",
+        "Armes de guerre"
+      ],
+      "outils": []
+    },
+    "competences": {
+      "nombre": 3,
+      "liste": [
+        "Dressage",
+        "Athlétisme",
+        "Perspicacité",
+        "Investigation",
+        "Nature",
+        "Perception",
+        "Discrétion",
+        "Survie"
+      ]
+    },
+    "or_depart_po": 150,
+    "maitrise_armes_niv1": 2,
+    "defense_sans_armure": "standard",
+    "incantation": {
+      "caracteristique": "sag",
+      "sorts_mineurs_niv1": 0,
+      "sorts_prepares_niv1": 2,
+      "emplacements_niv1": 2,
+      "type_emplacements": "standard",
+      "regime_echange": "un_repos_long",
+      "sorts_toujours_prepares": [
+        "Marque du chasseur"
+      ]
+    },
+    "sous_classe_srd": {
+      "nom_fr": "Chasseur",
+      "nom_en": "Hunter"
+    },
+    "source": "srd_5.2.1",
+    "a_verifier": true,
+    "a_verifier_note": "Nombre de maîtrises d'armes au niveau 1 rapporté par des synthèses du SRD 5.2.1, à revérifier classe par classe dans le PDF officiel."
+  },
+  {
+    "id": "rogue",
+    "nom_fr": "Roublard",
+    "nom_en": "Rogue",
+    "de_de_vie": 8,
+    "caracteristiques_principales": [
+      "dex"
+    ],
+    "sauvegardes": [
+      "dex",
+      "int"
+    ],
+    "maitrises": {
+      "armures": [
+        "Armures légères"
+      ],
+      "armes": [
+        "Armes courantes",
+        "Armes de guerre avec la propriété Finesse ou Légère"
+      ],
+      "outils": [
+        "Outils de voleur"
+      ]
+    },
+    "competences": {
+      "nombre": 4,
+      "liste": [
+        "Acrobaties",
+        "Athlétisme",
+        "Tromperie",
+        "Perspicacité",
+        "Intimidation",
+        "Investigation",
+        "Perception",
+        "Persuasion",
+        "Escamotage",
+        "Discrétion"
+      ]
+    },
+    "or_depart_po": 100,
+    "maitrise_armes_niv1": 2,
+    "defense_sans_armure": "standard",
+    "incantation": null,
+    "sous_classe_srd": {
+      "nom_fr": "Voleur",
+      "nom_en": "Thief"
+    },
+    "source": "srd_5.2.1",
+    "a_verifier": true,
+    "a_verifier_note": "Nombre de maîtrises d'armes au niveau 1 rapporté par des synthèses du SRD 5.2.1, à revérifier classe par classe dans le PDF officiel."
+  },
+  {
+    "id": "sorcerer",
+    "nom_fr": "Ensorceleur",
+    "nom_en": "Sorcerer",
+    "de_de_vie": 6,
+    "caracteristiques_principales": [
+      "cha"
+    ],
+    "sauvegardes": [
+      "con",
+      "cha"
+    ],
+    "maitrises": {
+      "armures": [],
+      "armes": [
+        "Armes courantes"
+      ],
+      "outils": []
+    },
+    "competences": {
+      "nombre": 2,
+      "liste": [
+        "Arcanes",
+        "Tromperie",
+        "Perspicacité",
+        "Intimidation",
+        "Persuasion",
+        "Religion"
+      ]
+    },
+    "or_depart_po": 50,
+    "maitrise_armes_niv1": 0,
+    "defense_sans_armure": "standard",
+    "incantation": {
+      "caracteristique": "cha",
+      "sorts_mineurs_niv1": 4,
+      "sorts_prepares_niv1": 2,
+      "emplacements_niv1": 2,
+      "type_emplacements": "standard",
+      "regime_echange": "un_par_niveau"
+    },
+    "sous_classe_srd": {
+      "nom_fr": "Draconique",
+      "nom_en": "Draconic Sorcery"
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "warlock",
+    "nom_fr": "Occultiste",
+    "nom_en": "Warlock",
+    "de_de_vie": 8,
+    "caracteristiques_principales": [
+      "cha"
+    ],
+    "sauvegardes": [
+      "sag",
+      "cha"
+    ],
+    "maitrises": {
+      "armures": [
+        "Armures légères"
+      ],
+      "armes": [
+        "Armes courantes"
+      ],
+      "outils": []
+    },
+    "competences": {
+      "nombre": 2,
+      "liste": [
+        "Arcanes",
+        "Tromperie",
+        "Histoire",
+        "Intimidation",
+        "Investigation",
+        "Nature",
+        "Religion"
+      ]
+    },
+    "or_depart_po": 100,
+    "maitrise_armes_niv1": 0,
+    "defense_sans_armure": "standard",
+    "incantation": {
+      "caracteristique": "cha",
+      "sorts_mineurs_niv1": 2,
+      "sorts_prepares_niv1": 2,
+      "emplacements_niv1": 1,
+      "type_emplacements": "pacte",
+      "regime_echange": "un_par_niveau"
+    },
+    "sous_classe_srd": {
+      "nom_fr": "Fiélon",
+      "nom_en": "Fiend Patron"
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "wizard",
+    "nom_fr": "Magicien",
+    "nom_en": "Wizard",
+    "de_de_vie": 6,
+    "caracteristiques_principales": [
+      "int"
+    ],
+    "sauvegardes": [
+      "int",
+      "sag"
+    ],
+    "maitrises": {
+      "armures": [],
+      "armes": [
+        "Armes courantes"
+      ],
+      "outils": []
+    },
+    "competences": {
+      "nombre": 2,
+      "liste": [
+        "Arcanes",
+        "Histoire",
+        "Perspicacité",
+        "Investigation",
+        "Médecine",
+        "Nature",
+        "Religion"
+      ]
+    },
+    "or_depart_po": 55,
+    "maitrise_armes_niv1": 0,
+    "defense_sans_armure": "standard",
+    "incantation": {
+      "caracteristique": "int",
+      "sorts_mineurs_niv1": 3,
+      "sorts_prepares_niv1": 4,
+      "emplacements_niv1": 2,
+      "type_emplacements": "standard",
+      "regime_echange": "grimoire",
+      "grimoire_taille": 6
+    },
+    "sous_classe_srd": null,
+    "source": "srd_5.2.1",
+    "todo": "Sous-classe SRD du Magicien à confirmer dans le PDF officiel du SRD 5.2.1 (les synthèses divergent)."
+  }
+]

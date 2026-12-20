@@ -1,0 +1,302 @@
+[
+  {
+    "id": "aasimar",
+    "nom_fr": "Aasimar",
+    "nom_en": "Aasimar",
+    "taille": "P ou M",
+    "vitesse_pi": 30,
+    "vision_dans_le_noir_pi": 60,
+    "traits": [
+      {
+        "nom_fr": "Résistance céleste",
+        "description_fr": "Résistance aux dégâts nécrotiques et radiants."
+      },
+      {
+        "nom_fr": "Mains guérisseuses",
+        "description_fr": "Soigne une créature touchée (1d4 PV), utilisations égales au bonus de maîtrise par Repos long."
+      },
+      {
+        "nom_fr": "Porteur de lumière",
+        "description_fr": "Connaît le sort mineur Lumière."
+      },
+      {
+        "nom_fr": "Révélation céleste",
+        "description_fr": "Transformation céleste à partir du niveau 3."
+      }
+    ],
+    "lignee": null,
+    "source": "phb_2024"
+  },
+  {
+    "id": "dragonborn",
+    "nom_fr": "Drakéide",
+    "nom_en": "Dragonborn",
+    "taille": "M",
+    "vitesse_pi": 30,
+    "vision_dans_le_noir_pi": 60,
+    "traits": [
+      {
+        "nom_fr": "Ancêtre draconique",
+        "description_fr": "Type de dragon déterminant le souffle et la résistance."
+      },
+      {
+        "nom_fr": "Souffle draconique",
+        "description_fr": "Attaque de souffle du type de l'ancêtre."
+      },
+      {
+        "nom_fr": "Résistance draconique",
+        "description_fr": "Résistance au type de dégâts de l'ancêtre."
+      },
+      {
+        "nom_fr": "Vol draconique",
+        "description_fr": "Ailes spectrales à partir du niveau 5."
+      }
+    ],
+    "lignee": {
+      "type": "Type de dragon",
+      "options": [
+        "Noir",
+        "Bleu",
+        "Airain",
+        "Bronze",
+        "Cuivre",
+        "Or",
+        "Vert",
+        "Rouge",
+        "Argent",
+        "Blanc"
+      ]
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "dwarf",
+    "nom_fr": "Nain",
+    "nom_en": "Dwarf",
+    "taille": "M",
+    "vitesse_pi": 30,
+    "vision_dans_le_noir_pi": 120,
+    "traits": [
+      {
+        "nom_fr": "Résistance au poison",
+        "description_fr": "Résistance aux dégâts de poison et avantage aux sauvegardes contre l'état Empoisonné."
+      },
+      {
+        "nom_fr": "Robustesse naine",
+        "description_fr": "+1 PV maximum par niveau."
+      },
+      {
+        "nom_fr": "Connaissance de la pierre",
+        "description_fr": "Sens des vibrations (Tremorsense) sur la pierre, en action Bonus."
+      }
+    ],
+    "lignee": null,
+    "source": "srd_5.2.1",
+    "pv_bonus_par_niveau": 1
+  },
+  {
+    "id": "elf",
+    "nom_fr": "Elfe",
+    "nom_en": "Elf",
+    "taille": "M",
+    "vitesse_pi": 30,
+    "vision_dans_le_noir_pi": 60,
+    "traits": [
+      {
+        "nom_fr": "Ascendance féerique",
+        "description_fr": "Avantage aux sauvegardes contre l'état Charmé."
+      },
+      {
+        "nom_fr": "Sens aiguisés",
+        "description_fr": "Maîtrise d'une compétence au choix : Perspicacité, Perception ou Survie (voir PHB)."
+      },
+      {
+        "nom_fr": "Transe",
+        "description_fr": "Repos long terminé en 4 heures."
+      },
+      {
+        "nom_fr": "Lignée elfique",
+        "description_fr": "Sorts innés selon la lignée choisie."
+      }
+    ],
+    "lignee": {
+      "type": "Lignée elfique",
+      "options": [
+        {
+          "nom": "Drow",
+          "vision_dans_le_noir_pi": 120
+        },
+        {
+          "nom": "Haut-Elfe"
+        },
+        {
+          "nom": "Elfe des bois",
+          "vitesse_pi": 35
+        }
+      ]
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "gnome",
+    "nom_fr": "Gnome",
+    "nom_en": "Gnome",
+    "taille": "P",
+    "vitesse_pi": 30,
+    "vision_dans_le_noir_pi": 60,
+    "traits": [
+      {
+        "nom_fr": "Ruse gnome",
+        "description_fr": "Avantage aux sauvegardes d'Intelligence, de Sagesse et de Charisme."
+      },
+      {
+        "nom_fr": "Lignée gnome",
+        "description_fr": "Traits et sorts innés selon la lignée choisie."
+      }
+    ],
+    "lignee": {
+      "type": "Lignée gnome",
+      "options": [
+        "Gnome des forêts",
+        "Gnome des roches"
+      ]
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "goliath",
+    "nom_fr": "Goliath",
+    "nom_en": "Goliath",
+    "taille": "M",
+    "vitesse_pi": 35,
+    "vision_dans_le_noir_pi": 0,
+    "traits": [
+      {
+        "nom_fr": "Ascendance de géant",
+        "description_fr": "Don selon le type de géant, utilisations égales au bonus de maîtrise par Repos long."
+      },
+      {
+        "nom_fr": "Constitution puissante",
+        "description_fr": "Avantage pour mettre fin à l'état Agrippé ; compte comme une taille au-dessus pour porter et agripper."
+      },
+      {
+        "nom_fr": "Grande forme",
+        "description_fr": "Vitesse +10 pi pendant 10 minutes, à partir du niveau 5."
+      }
+    ],
+    "lignee": {
+      "type": "Type de géant",
+      "options": [
+        "Géant des nuages",
+        "Géant du feu",
+        "Géant du givre",
+        "Géant des collines",
+        "Géant des pierres",
+        "Géant des tempêtes"
+      ]
+    },
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "halfling",
+    "nom_fr": "Halfelin",
+    "nom_en": "Halfling",
+    "taille": "P",
+    "vitesse_pi": 30,
+    "vision_dans_le_noir_pi": 0,
+    "traits": [
+      {
+        "nom_fr": "Chance",
+        "description_fr": "Relancer un 1 naturel à un Test d20 et garder le nouveau résultat."
+      },
+      {
+        "nom_fr": "Bravoure",
+        "description_fr": "Avantage aux sauvegardes contre l'état Effrayé."
+      },
+      {
+        "nom_fr": "Agilité halfeline",
+        "description_fr": "Peut traverser l'espace d'une créature plus grande."
+      },
+      {
+        "nom_fr": "Discrétion naturelle",
+        "description_fr": "Peut se cacher derrière une créature plus grande."
+      }
+    ],
+    "lignee": null,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "human",
+    "nom_fr": "Humain",
+    "nom_en": "Human",
+    "taille": "P ou M",
+    "vitesse_pi": 30,
+    "vision_dans_le_noir_pi": 0,
+    "traits": [
+      {
+        "nom_fr": "Ingénieux",
+        "description_fr": "Inspiration héroïque récupérée à chaque Repos long."
+      },
+      {
+        "nom_fr": "Compétent",
+        "description_fr": "Maîtrise d'une compétence supplémentaire au choix."
+      },
+      {
+        "nom_fr": "Polyvalent",
+        "description_fr": "Un don d'origine supplémentaire au choix."
+      }
+    ],
+    "lignee": null,
+    "source": "srd_5.2.1",
+    "competence_bonus": true,
+    "don_origine_supplementaire": true,
+    "inspiration_heroique_repos_long": true
+  },
+  {
+    "id": "orc",
+    "nom_fr": "Orque",
+    "nom_en": "Orc",
+    "taille": "M",
+    "vitesse_pi": 30,
+    "vision_dans_le_noir_pi": 120,
+    "traits": [
+      {
+        "nom_fr": "Ruée d'adrénaline",
+        "description_fr": "Sprint en action Bonus avec PV temporaires, utilisations égales au bonus de maîtrise."
+      },
+      {
+        "nom_fr": "Endurance implacable",
+        "description_fr": "Tomber à 1 PV au lieu de 0, une fois par Repos long."
+      }
+    ],
+    "lignee": null,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "tiefling",
+    "nom_fr": "Tieffelin",
+    "nom_en": "Tiefling",
+    "taille": "P ou M",
+    "vitesse_pi": 30,
+    "vision_dans_le_noir_pi": 60,
+    "traits": [
+      {
+        "nom_fr": "Héritage fiélon",
+        "description_fr": "Résistance et sorts innés selon la lignée choisie."
+      },
+      {
+        "nom_fr": "Présence surnaturelle",
+        "description_fr": "Connaît le sort mineur Thaumaturgie."
+      }
+    ],
+    "lignee": {
+      "type": "Lignée fiélonne",
+      "options": [
+        "Abyssale",
+        "Chthonienne",
+        "Infernale"
+      ]
+    },
+    "source": "srd_5.2.1"
+  }
+]

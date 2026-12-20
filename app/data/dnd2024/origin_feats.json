@@ -1,0 +1,81 @@
+[
+  {
+    "id": "alert",
+    "nom_en": "Alert",
+    "nom_fr": "Vigilant",
+    "description_fr": "Ajoute le bonus de maîtrise à l'initiative ; après le jet, échange d'initiative possible avec un allié consentant.",
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "crafter",
+    "nom_en": "Crafter",
+    "nom_fr": "Façonneur",
+    "description_fr": null,
+    "source": "srd_5.2.1",
+    "todo": "Description non reproduite : effet non attesté par les sources lues (rapport de recherche), à vérifier dans le SRD 5.2.1 / PHB 2024 avant saisie."
+  },
+  {
+    "id": "skilled",
+    "nom_en": "Skilled",
+    "nom_fr": "Talentueux",
+    "description_fr": null,
+    "source": "srd_5.2.1",
+    "todo": "Description non reproduite : effet non attesté par les sources lues (rapport de recherche), à vérifier dans le SRD 5.2.1 / PHB 2024 avant saisie."
+  },
+  {
+    "id": "magic_initiate",
+    "nom_en": "Magic Initiate",
+    "nom_fr": "Initié à la magie",
+    "description_fr": null,
+    "source": "srd_5.2.1",
+    "todo": "Description non reproduite : effet non attesté par les sources lues (rapport de recherche), à vérifier dans le SRD 5.2.1 / PHB 2024 avant saisie."
+  },
+  {
+    "id": "musician",
+    "nom_en": "Musician",
+    "nom_fr": "Musicien",
+    "description_fr": null,
+    "source": "srd_5.2.1",
+    "todo": "Description non reproduite : effet non attesté par les sources lues (rapport de recherche), à vérifier dans le SRD 5.2.1 / PHB 2024 avant saisie."
+  },
+  {
+    "id": "tough",
+    "nom_en": "Tough",
+    "nom_fr": "Robuste",
+    "description_fr": null,
+    "source": "srd_5.2.1",
+    "todo": "Description non reproduite : effet non attesté par les sources lues (rapport de recherche), à vérifier dans le SRD 5.2.1 / PHB 2024 avant saisie."
+  },
+  {
+    "id": "healer",
+    "nom_en": "Healer",
+    "nom_fr": "Guérisseur",
+    "description_fr": null,
+    "source": "srd_5.2.1",
+    "todo": "Description non reproduite : effet non attesté par les sources lues (rapport de recherche), à vérifier dans le SRD 5.2.1 / PHB 2024 avant saisie."
+  },
+  {
+    "id": "lucky",
+    "nom_en": "Lucky",
+    "nom_fr": "Chanceux",
+    "description_fr": null,
+    "source": "srd_5.2.1",
+    "todo": "Description non reproduite : effet non attesté par les sources lues (rapport de recherche), à vérifier dans le SRD 5.2.1 / PHB 2024 avant saisie."
+  },
+  {
+    "id": "savage_attacker",
+    "nom_en": "Savage Attacker",
+    "nom_fr": "Attaquant sauvage",
+    "description_fr": null,
+    "source": "srd_5.2.1",
+    "todo": "Description non reproduite : effet non attesté par les sources lues (rapport de recherche), à vérifier dans le SRD 5.2.1 / PHB 2024 avant saisie."
+  },
+  {
+    "id": "tavern_brawler",
+    "nom_en": "Tavern Brawler",
+    "nom_fr": "Bagarreur de taverne",
+    "description_fr": null,
+    "source": "srd_5.2.1",
+    "todo": "Description non reproduite : effet non attesté par les sources lues (rapport de recherche), à vérifier dans le SRD 5.2.1 / PHB 2024 avant saisie."
+  }
+]
