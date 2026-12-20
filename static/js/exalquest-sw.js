@@ -1,5 +1,14 @@
 /* ExalQuest — service worker (lot 5, PWA).
  *
+ * IMPORTANT (incident header du 2026-12-20) : incrémenter
+ * CACHE_VERSION à CHAQUE changement de fichier statique, en même
+ * temps que la variable asset_v de templates/base.html (URLs des
+ * CSS/JS globaux versionnées par ?v=). Sans cela, la stratégie
+ * cache-first ci-dessous resservait indéfiniment l'ancien base.css
+ * avec le nouveau HTML : menus du header affichés ouverts, dédoublés
+ * et désalignés chez les clients déjà venus. L'incrément purge les
+ * anciens caches à l'activation (handler 'activate' ci-dessous).
+ *
  * Stratégies :
  * - ressources statiques (/static/…) : cache-first, avec mise à jour en
  *   arrière-plan (stale-while-revalidate) ;
@@ -9,7 +18,7 @@
  *   cache, et les pages /combat/ sont exclues du cache de pages (état de
  *   combat partagé, toujours servi par le réseau).
  */
-const CACHE_VERSION = 'exalquest-v1';
+const CACHE_VERSION = 'exalquest-v2';
 const OFFLINE_URL = '/offline';
 
 self.addEventListener('install', (event) => {
