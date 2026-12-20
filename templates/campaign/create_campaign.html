@@ -1,5 +1,8 @@
 <!-- templates/campaign/create_campaign.html - AJOUT CHECKBOX -->
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-campagne.css') }}">
+{% endblock %}
 {% block content %}
 
 <div class="container">

@@ -398,11 +398,6 @@
     border-top: 1px solid var(--primary-a20);
 }
 
-.btn-large {
-    padding: 15px 30px;
-    font-size: 16px;
-    font-weight: bold;
-}
 
 /* ===================== */
 /* RESPONSIVE */

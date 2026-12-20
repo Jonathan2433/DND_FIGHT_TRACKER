@@ -1,4 +1,8 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-combat.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-campagne.css') }}">
+{% endblock %}
 {% block content %}
 <div class="card">
     <h1>

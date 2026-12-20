@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-combat.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-campagne.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-personnage.css') }}">
+{% endblock %}
 {% block content %}
 
 <div class="summary-container">
