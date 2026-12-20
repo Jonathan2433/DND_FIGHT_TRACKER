@@ -46,6 +46,12 @@ class Config:
     OLLAMA_MODEL = os.environ.get('OLLAMA_MODEL', 'llama3.2:1b')
     OLLAMA_TIMEOUT_SECONDS = int(os.environ.get('OLLAMA_TIMEOUT_SECONDS', 600))
 
+    # Debrief vocal : service de transcription faster-whisper du Beelink
+    # (conteneur exalquest-stt, voir stt-service/). Vide = fonction desactivee.
+    STT_BASE_URL = os.environ.get('STT_BASE_URL', '')
+    STT_TIMEOUT_SECONDS = int(os.environ.get('STT_TIMEOUT_SECONDS', 900))
+    STT_MODEL_NAME = os.environ.get('STT_MODEL_NAME', 'large-v3-turbo')
+
     # Security
     WTF_CSRF_ENABLED = True
     SESSION_COOKIE_SECURE = os.environ.get("SESSION_COOKIE_SECURE", "true").lower() == "true"

@@ -61,3 +61,30 @@ une fois le site vérifié.
 Un runner GitHub **self-hosted** sur le Beelink (comme pour Ticket Master)
 permettrait de redéclencher un déploiement automatique sur push `master`,
 sans exposer de SSH public. Non mis en place pour l'instant.
+
+## Débrief vocal : service de transcription (depuis le 2026-12-21)
+
+La fonctionnalité « Débrief vocal » des épisodes s'appuie sur un service
+HTTP de transcription faster-whisper, déployé comme conteneur autonome
+sur le Beelink (code : `stt-service/` à la racine du dépôt) :
+
+```bash
+docker build -t exalquest-stt /chemin/vers/stt-service
+docker run -d --name exalquest-stt --restart unless-stopped \
+  -p 100.89.236.1:8899:8899 \
+  -v /home/bulle/stt/cache:/root/.cache/huggingface \
+  exalquest-stt
+curl http://100.89.236.1:8899/health   # {"status": "ok", "model": "large-v3-turbo"}
+```
+
+Publication uniquement sur l'IP Tailscale du Beelink (jamais en public).
+L'app y accède via `STT_BASE_URL=http://100.89.236.1:8899` dans le `.env`
+(même principe qu'Ollama). Le modèle reste chargé en mémoire dans le
+conteneur (~1,6 Go de cache HF dans `/home/bulle/stt/cache`).
+Sans `STT_BASE_URL`, la section Débrief vocal signale le service non
+configuré et le traitement échoue proprement (audio conservé).
+
+Retour arrière de la fonctionnalité : retirer `STT_BASE_URL` du `.env`
+et recréer le conteneur web ; la migration `c1d2e3f4a5b6` (table
+`episode_voice_debrief`) peut rester en place sans effet, ou être
+annulée par `flask db downgrade`.
