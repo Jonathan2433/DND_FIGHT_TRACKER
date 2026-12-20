@@ -18,17 +18,6 @@
 }
 
 @media (max-width: 1000px) {
-    .site-header__inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 14px;
-    }
-
-    .site-nav {
-        width: 100%;
-        justify-content: flex-start;
-    }
-
     .site-footer__inner {
         grid-template-columns: 1fr;
     }
@@ -45,24 +34,51 @@
     .mobile-hidden {
         display: none !important;
     }
+    /* Header v2 mobile : logo + cloche + burger sur la première ligne
+       (placements explicites, l'ordre DOM diffère), panneau burger
+       en dessous. Dans la barre, seules la cloche reste visible :
+       pilule campagne et avatar vivent dans le panneau. */
     .site-header__inner {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto auto;
         align-items: center;
         gap: 12px;
     }
 
     .site-brand {
+        grid-column: 1;
+        grid-row: 1;
         min-width: 0;
     }
 
+    .site-header__actions {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    .site-header__actions--guest {
+        display: none;
+    }
+
+    .campaign-pill--in-actions {
+        display: none;
+    }
+
+    .site-usermenu {
+        display: none;
+    }
+
     .site-nav-toggle {
+        grid-column: 3;
+        grid-row: 1;
         display: inline-flex;
         justify-self: end;
     }
 
     .site-nav {
         grid-column: 1 / -1;
+        grid-row: 2;
         display: none;
         flex-direction: column;
         align-items: stretch;
@@ -80,40 +96,42 @@
     }
 
     .site-nav__links,
-    .site-nav__user {
+    .site-nav__account {
         width: 100%;
         flex-direction: column;
         align-items: stretch;
     }
 
-    .site-nav__user {
-        border-left: 0;
+    .site-nav__links {
+        display: flex;
+    }
+
+    .site-nav__account {
+        display: flex;
         border-top: 1px solid var(--overlay-white-10);
-        padding-left: 0;
         padding-top: 12px;
     }
 
-    .site-nav__link,
-    .site-nav__welcome {
+    .site-nav__link {
         width: 100%;
         justify-content: flex-start;
         text-align: left;
     }
 
-    .site-nav__link--mobile-only {
-        display: inline-flex;
+    .campaign-pill--in-panel {
+        display: block;
     }
 
-    .site-notification__menu-icon {
-        display: none;
+    .campaign-pill--in-panel .campaign-pill__toggle {
+        width: 100%;
+        max-width: none;
+        justify-content: space-between;
     }
 
-    .site-notification__icon {
-        display: inline;
-    }
-
-    .site-notification__account-links {
-        display: none;
+    .campaign-pill--in-panel .campaign-pill__panel {
+        left: 0;
+        right: 0;
+        width: auto;
     }
 
     .home-hero,
@@ -275,10 +293,6 @@
         font-size: 24px;
     }
 
-    .site-brand__subtitle {
-        font-size: 11px;
-    }
-
     .section-head {
         flex-direction: column;
         align-items: flex-start;
@@ -423,27 +437,11 @@
         padding: 12px 0;
     }
 
-    .site-brand__copy {
-        min-width: 0;
-    }
-
-    .site-brand__mark {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        font-size: 15px;
-    }
-
     .site-brand__title {
         font-size: 19px;
     }
 
-    .site-brand__subtitle {
-        font-size: 10px;
-    }
-
-    .site-nav__link,
-    .site-nav__welcome {
+    .site-nav__link {
         width: 100%;
     }
 

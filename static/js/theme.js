@@ -28,9 +28,10 @@
     }
 
     function syncButtons(theme) {
-        var themeBtn = document.querySelector('[data-theme-toggle]');
-        if (themeBtn) {
-            var isLight = theme === 'light';
+        /* Header v2 : plusieurs boutons de bascule peuvent coexister
+           (menu avatar bureau + panneau mobile) — tous sont synchronisés. */
+        var isLight = theme === 'light';
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (themeBtn) {
             themeBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
             themeBtn.setAttribute('aria-label', isLight
                 ? 'Basculer vers le thème sombre'
@@ -39,7 +40,7 @@
             if (icon) {
                 icon.textContent = isLight ? '☾' : '☀';
             }
-        }
+        });
     }
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -51,11 +52,10 @@
         }
         syncButtons(getTheme());
 
-        var themeBtn = document.querySelector('[data-theme-toggle]');
-        if (themeBtn) {
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (themeBtn) {
             themeBtn.addEventListener('click', function () {
                 apply(getTheme() === 'light' ? 'dark' : 'light');
             });
-        }
+        });
     });
 })();

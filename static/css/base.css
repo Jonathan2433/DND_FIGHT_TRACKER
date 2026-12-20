@@ -68,22 +68,6 @@ body {
     text-decoration: none;
 }
 
-.site-brand__mark {
-    width: 48px;
-    height: 48px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 16px;
-    background:
-        linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
-    color: var(--color-white);
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    box-shadow: 0 12px 24px var(--primary-a20);
-}
-
 .site-brand__logo {
     width: 48px;
     height: 48px;
@@ -92,23 +76,10 @@ body {
     box-shadow: 0 12px 24px var(--primary-a20);
 }
 
-.site-brand__copy {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
 .site-brand__title {
     font-size: 31px;
     font-weight: 800;
     line-height: 1;
-}
-
-.site-brand__subtitle {
-    color: var(--color-text-secondary);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
 }
 
 .site-nav {
@@ -119,8 +90,7 @@ body {
     flex-wrap: nowrap;
 }
 
-.site-nav__links,
-.site-nav__user {
+.site-nav__links {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -136,34 +106,11 @@ body {
         font-size: 28px;
     }
 
-    .site-brand__subtitle {
-        display: none;
-    }
-
     .site-nav__link {
         min-height: 36px;
         padding: 8px 12px;
         font-size: 13px;
     }
-
-    .site-nav__welcome {
-        padding: 8px 10px;
-        font-size: 12px;
-    }
-}
-
-.site-nav__user {
-    padding-left: 14px;
-    border-left: 1px solid var(--overlay-white-10);
-}
-
-.site-nav__welcome {
-    padding: 10px 14px;
-    border-radius: var(--radius-pill);
-    background: var(--overlay-white-05);
-    color: var(--color-text-secondary);
-    font-size: 13px;
-    font-weight: 600;
 }
 
 .site-nav__link {
@@ -181,10 +128,6 @@ body {
     transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
 }
 
-.site-nav__link--mobile-only {
-    display: none;
-}
-
 .site-nav__link:hover {
     text-decoration: none;
     transform: translateY(-1px);
@@ -200,6 +143,255 @@ body {
 .site-nav__link--accent:hover {
     background: linear-gradient(135deg, var(--color-primary-hover), var(--color-accent-purple-dark));
     border-color: transparent;
+}
+
+/* Header v2 : lien de navigation de la section courante.
+   Rose de marque --accent (#fe2c9b) ; le texte passe par
+   --accent-texte, déclinaison de --accent dont le contraste est
+   validé sur les deux thèmes (cf. tokens.css, thème clair). */
+.site-nav__link.is-active {
+    color: var(--accent-texte);
+    border-color: var(--primary-a30);
+    background: var(--primary-a10);
+}
+
+/* ===================== */
+/* HEADER V2 (2026-12-20) */
+/* ===================== */
+
+/* Groupe de droite du header : pilule campagne, cloche, avatar
+   (ou Connexion / Inscription pour les visiteurs). */
+.site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+/* --- Sélecteur de campagne en pilule --- */
+.campaign-pill {
+    position: relative;
+}
+
+/* La copie du panneau mobile est masquée hors vue étroite
+   (affichée par responsive.css ≤ 900 px). */
+.campaign-pill--in-panel {
+    display: none;
+}
+
+.campaign-pill__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 280px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--overlay-white-10);
+    border-radius: var(--radius-pill);
+    background: var(--overlay-white-05);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.campaign-pill__toggle:hover {
+    border-color: var(--primary-a30);
+    background: var(--overlay-white-10);
+}
+
+.campaign-pill__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.campaign-pill__chevron {
+    flex: none;
+    transition: transform var(--transition-fast);
+}
+
+.campaign-pill.is-open .campaign-pill__chevron {
+    transform: rotate(180deg);
+}
+
+.campaign-pill__panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(320px, 90vw);
+    max-height: 420px;
+    overflow: auto;
+    border-radius: 18px;
+    padding: 10px;
+    background: var(--surface-a95);
+    border: 1px solid var(--overlay-white-10);
+    box-shadow: 0 16px 36px var(--overlay-black-30);
+    display: none;
+    z-index: 130;
+}
+
+.campaign-pill.is-open .campaign-pill__panel {
+    display: block;
+}
+
+.campaign-pill__panel form {
+    margin: 0;
+}
+
+.campaign-pill__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.campaign-pill__item:hover {
+    background: var(--overlay-white-05);
+}
+
+.campaign-pill__active-tag {
+    flex: none;
+    color: var(--accent-texte);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.campaign-pill__empty {
+    padding: 9px 12px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.campaign-pill__create {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-top: 1px solid var(--overlay-white-10);
+    color: var(--accent-texte);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.campaign-pill__create:hover {
+    text-decoration: none;
+    background: var(--overlay-white-05);
+    border-radius: 0 0 10px 10px;
+}
+
+/* --- Menu avatar --- */
+.site-usermenu {
+    position: relative;
+}
+
+.site-usermenu__toggle {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--overlay-white-10);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
+    color: var(--color-white);
+    cursor: pointer;
+    box-shadow: 0 8px 18px var(--primary-a20);
+}
+
+.site-usermenu__avatar {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.site-usermenu__panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(260px, 90vw);
+    border-radius: 18px;
+    padding: 10px;
+    background: var(--surface-a95);
+    border: 1px solid var(--overlay-white-10);
+    box-shadow: 0 16px 36px var(--overlay-black-30);
+    display: none;
+    z-index: 130;
+}
+
+.site-usermenu.is-open .site-usermenu__panel {
+    display: block;
+}
+
+.site-usermenu__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.site-usermenu__item:hover {
+    background: var(--overlay-white-05);
+    text-decoration: none;
+}
+
+/* Section compte du panneau mobile (affichée par responsive.css
+   ≤ 900 px uniquement ; sur bureau le compte passe par l'avatar). */
+.site-nav__account {
+    display: none;
+}
+
+.site-nav__account-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.site-nav__account-item:hover {
+    text-decoration: none;
+    border-color: var(--primary-a30);
+    background: var(--overlay-white-05);
 }
 
 .site-nav-toggle {
@@ -296,8 +488,7 @@ li {
 
 a,
 button,
-.site-nav__link,
-.site-nav__welcome {
+.site-nav__link {
     overflow-wrap: normal;
     word-break: normal;
 }
@@ -433,15 +624,6 @@ hr {
     cursor: pointer;
 }
 
-.site-notification__menu-icon {
-    font-size: 18px;
-    line-height: 1;
-}
-
-.site-notification__icon {
-    display: none;
-}
-
 .site-notification__badge {
     position: absolute;
     top: -6px;
@@ -484,33 +666,6 @@ hr {
     align-items: center;
     justify-content: space-between;
     margin-bottom: 10px;
-}
-
-.site-notification__account-links {
-    display: grid;
-    gap: 8px;
-    margin-bottom: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--overlay-white-10);
-}
-
-.site-notification__account-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 8px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--overlay-white-10);
-    background: var(--overlay-white-03);
-    color: var(--color-text-primary);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.site-notification__account-link:hover {
-    text-decoration: none;
-    border-color: var(--primary-a30);
-    background: var(--overlay-white-05);
 }
 
 .site-notification__all {
