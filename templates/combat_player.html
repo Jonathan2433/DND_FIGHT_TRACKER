@@ -609,9 +609,12 @@ function initializeChronos() {
     const startTime = new Date('{{ combat.start_time.isoformat() }}Z');
     const roundStart = new Date('{{ combat.current_round_start.isoformat() }}Z');
     const turnStart = new Date('{{ combat.current_turn_start.isoformat() }}Z');
+    {% if combat.is_closed and end_time %}
+    const endTime = new Date('{{ end_time.isoformat() }}Z');
+    {% endif %}
 
     function updateChronos() {
-        const now = new Date();
+        const now = {% if combat.is_closed and end_time %}endTime{% else %}new Date(){% endif %};
 
         // Combat time
         const combatSeconds = Math.floor((now - startTime) / 1000);
@@ -635,9 +638,11 @@ function initializeChronos() {
         }
     }
 
-    // ✅ Mettre à jour immédiatement puis toutes les secondes
+    // ✅ Mettre à jour immédiatement puis toutes les secondes (figé si combat clos)
     updateChronos();
+    {% if not (combat.is_closed and end_time) %}
     setInterval(updateChronos, 1000);
+    {% endif %}
     {% endif %}
 }
 
@@ -647,9 +652,12 @@ function initializeHudChronos() {
     const startTime = new Date('{{ combat.start_time.isoformat() }}Z');
     const roundStart = new Date('{{ combat.current_round_start.isoformat() }}Z');
     const turnStart = new Date('{{ combat.current_turn_start.isoformat() }}Z');
+    {% if combat.is_closed and end_time %}
+    const endTime = new Date('{{ end_time.isoformat() }}Z');
+    {% endif %}
 
     function updateHudChronos() {
-        const now = new Date();
+        const now = {% if combat.is_closed and end_time %}endTime{% else %}new Date(){% endif %};
 
         const combatSeconds = Math.floor((now - startTime) / 1000);
         const hudCombatTime = document.getElementById('hud-combat-time');
@@ -670,7 +678,9 @@ function initializeHudChronos() {
         }
     }
 
+    {% if not (combat.is_closed and end_time) %}
     setInterval(updateHudChronos, 1000);
+    {% endif %}
     updateHudChronos();
     {% endif %}
 }

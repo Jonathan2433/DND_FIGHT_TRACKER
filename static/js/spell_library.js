@@ -11,11 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const FAVORITES_STORAGE_KEY = 'spell_library_favorites';
     const pageMode = section.dataset.pageMode || 'library';
-    // Lot 0 : sur la bibliothèque, filtres et pagination sont gérés par le
-    // serveur (query string). Le JS ne s'occupe alors que des favoris et de
-    // la soumission automatique du formulaire. La page « Mes sorts » garde
-    // l'ancien comportement 100 % client (les favoris sont en localStorage,
-    // le serveur ne peut pas les filtrer).
+    // Bibliothèque : filtres et pagination sont gérés par le serveur
+    // (query string). Le JS ne s'occupe alors que des favoris et de la
+    // soumission automatique du formulaire. Le mode favoris (?favoris=1,
+    // fusion du 2026-12-20) garde le comportement 100 % client : les
+    // favoris sont en localStorage, le serveur ne peut pas les filtrer.
     const serverPaginated = section.dataset.serverPaginated === 'true';
     const cards = Array.from(grid.querySelectorAll('.spell-card'));
     const filterIds = ['school', 'casting_time', 'class', 'duration', 'level'];
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    // --- Mode client historique (page « Mes sorts ») ---
+    // --- Mode client (vue favoris de la bibliothèque) ---
     const datasetKeyByFilter = {
         casting_time: 'castingTime',
         class: 'classes',

@@ -14,6 +14,10 @@
 
         <h2>{{ combat.name }} — Round {{ combat.round }}</h2>
 
+        {% if combat.is_closed %}
+        <p class="combat-closed-banner" role="status">🏁 Combat terminé — les chronomètres sont figés à la clôture.</p>
+        {% endif %}
+
         <section class="card combat-top-menu">
             <details class="combat-top-menu__dropdown">
                 <summary class="combat-top-menu__summary">⚡ Actions rapides MJ</summary>
@@ -619,7 +623,13 @@ document.addEventListener("DOMContentLoaded", function() {
     const combatStart = new Date("{{ start_time.isoformat() }}Z");
     const roundStart  = new Date("{{ round_start.isoformat() }}Z");
     const turnStart   = new Date("{{ turn_start.isoformat() }}Z");
-
+    {% if combat.is_closed and end_time %}
+    /* Combat clos : durées figées à end_time, aucun setInterval. */
+    const combatEnd = new Date("{{ end_time.isoformat() }}Z");
+    document.getElementById("combat-timer").textContent = formatTime((combatEnd - combatStart) / 1000);
+    document.getElementById("round-timer").textContent  = formatTime((combatEnd - roundStart) / 1000);
+    document.getElementById("turn-timer").textContent   = formatTime((combatEnd - turnStart) / 1000);
+    {% else %}
     setInterval(() => {
         const now = new Date();
 
@@ -632,6 +642,7 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById("turn-timer").textContent   = formatTime(turnSeconds);
 
     }, 1000);
+    {% endif %}
 
     {% endif %}
 
