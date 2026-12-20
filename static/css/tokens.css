@@ -58,6 +58,16 @@
     --dark-surface-soft: #30377a;
     --dark-border: #3f468f;
 
+    /* Fonds des barres de navigation (header desktop + panneau burger
+       mobile). THÉMATISÉS, jamais codés en dur dans base.css /
+       responsive.css : le texte du header suit --color-text-primary,
+       qui s'inverse en thème clair — un fond sombre figé y rendait
+       le header illisible (constat du 2026-12-20). */
+    --header-bg:
+        linear-gradient(180deg, rgba(11, 13, 29, 0.96), rgba(11, 13, 29, 0.9)),
+        radial-gradient(circle at top left, var(--info-a20), transparent 50%);
+    --nav-panel-bg: rgba(12, 14, 34, 0.95);
+
     /* Global background */
     --app-body-bg:
         radial-gradient(1200px circle at 10% -10%, rgba(88, 83, 255, 0.22), transparent 55%),
@@ -264,6 +274,11 @@ body {
    n'est donc JAMAIS utilisé comme couleur de texte en thème clair. */
 /* ===================== */
 [data-theme="light"] {
+    --header-bg:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.9)),
+        radial-gradient(circle at top left, var(--info-a20), transparent 50%);
+    --nav-panel-bg: rgba(255, 255, 255, 0.97);
+
     --app-body-bg:
         radial-gradient(1200px circle at 10% -10%, rgba(88, 83, 255, 0.10), transparent 55%),
         radial-gradient(900px circle at 100% 0%, rgba(254, 44, 155, 0.08), transparent 48%),
