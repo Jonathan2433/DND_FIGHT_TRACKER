@@ -682,27 +682,7 @@ textarea:focus {
     font-weight: 700;
 }
 
-/* Bascule de thème / densité (header) */
-.theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 40px;
-    min-height: 40px;
-    padding: 8px 10px;
-    border-radius: 12px;
-    border: 1px solid var(--overlay-white-10);
-    background: var(--overlay-white-05);
-    color: var(--color-text-primary);
-    cursor: pointer;
-    font-size: 15px;
-    line-height: 1;
-}
-
-.theme-toggle:hover {
-    border-color: var(--primary-a30);
-}
-
-.theme-toggle[aria-pressed="true"] {
-    border-color: var(--color-primary);
-}
+/* Bascule de thème : le bouton du header v2 passe par
+   .site-usermenu__item / .site-nav__account-item (base.css) avec les
+   attributs [data-theme-toggle] / [data-theme-icon] gérés par theme.js.
+   L'ancien bloc .theme-toggle a été retiré le 2026-12-20 (header v2). */

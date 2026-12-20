@@ -42,11 +42,166 @@
             <div class="shell-container site-header__inner">
                 <a href="{{ url_for('main.index') }}" class="site-brand" aria-label="ExalQuest">
                     <img class="site-brand__logo" src="{{ url_for('static', filename='img/logo/exalquest-logo-192.png') }}" alt="" width="42" height="42">
-                    <span class="site-brand__copy">
-                        <span class="site-brand__title">ExalQuest</span>
-                        <span class="site-brand__subtitle">Suivi de campagnes et combats pour JDR</span>
-                    </span>
+                    <span class="site-brand__title">ExalQuest</span>
                 </a>
+
+                <nav class="site-nav" id="site-navigation" aria-label="Navigation principale">
+                    <div class="site-nav__links">
+                        <a href="{{ url_for('main.index') }}" class="site-nav__link{% if request.endpoint == 'main.index' %} is-active{% endif %}"{% if request.endpoint == 'main.index' %} aria-current="page"{% endif %}>Accueil</a>
+                        <a href="{{ url_for('campaign.list_campaigns') }}" class="site-nav__link{% if request.endpoint and request.endpoint.startswith('campaign.') %} is-active{% endif %}"{% if request.endpoint and request.endpoint.startswith('campaign.') %} aria-current="page"{% endif %}>Campagnes</a>
+                        {% if session.user_id %}
+                            <a href="{{ url_for('template.manage_templates') }}" class="site-nav__link{% if request.endpoint and request.endpoint.startswith('template.') %} is-active{% endif %}"{% if request.endpoint and request.endpoint.startswith('template.') %} aria-current="page"{% endif %}>Personnages</a>
+                        {% endif %}
+                        <a href="{{ url_for('main.spell_library') }}" class="site-nav__link{% if request.endpoint in ('main.spell_library', 'main.spell_detail', 'main.favorite_spells') %} is-active{% endif %}"{% if request.endpoint in ('main.spell_library', 'main.spell_detail', 'main.favorite_spells') %} aria-current="page"{% endif %}>Sorts</a>
+                    </div>
+
+                    {% if session.user_id %}
+                    {# Sélecteur de campagne — copie du panneau mobile (visible
+                       uniquement ≤ 900 px ; la copie bureau est dans
+                       .site-header__actions). Même route POST, aucun
+                       changement backend. #}
+                    <div class="campaign-pill campaign-pill--in-panel" data-dropdown>
+                        <button type="button" class="campaign-pill__toggle" data-dropdown-toggle aria-haspopup="true" aria-expanded="false" aria-label="Choisir la campagne active">
+                            <span class="campaign-pill__name">{{ campagne_active.name if campagne_active else 'Choisir une campagne' }}</span>
+                            <svg class="campaign-pill__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="campaign-pill__panel" data-dropdown-panel>
+                            {% if nav_campaigns %}
+                                {% for nav_campaign in nav_campaigns %}
+                                    <form method="POST" action="{{ url_for('campaign.activer_contexte_campagne', campaign_id=nav_campaign.id) }}">
+                                        <input type="hidden" name="next" value="{{ request.path }}">
+                                        <button type="submit" class="campaign-pill__item"{% if campagne_active and campagne_active.id == nav_campaign.id %} aria-current="true"{% endif %}>
+                                            <span>{{ nav_campaign.name }}</span>
+                                            {% if campagne_active and campagne_active.id == nav_campaign.id %}<span class="campaign-pill__active-tag">Active</span>{% endif %}
+                                        </button>
+                                    </form>
+                                {% endfor %}
+                            {% else %}
+                                <p class="campaign-pill__empty">Aucune campagne pour le moment.</p>
+                            {% endif %}
+                            <a class="campaign-pill__create" href="{{ url_for('campaign.create_campaign') }}">+ Nouvelle campagne</a>
+                        </div>
+                    </div>
+
+                    <div class="site-nav__account">
+                        <button type="button" class="site-nav__account-item" data-theme-toggle aria-pressed="false" aria-label="Basculer vers le thème clair">
+                            <span>Thème</span>
+                            <span data-theme-icon aria-hidden="true">☀</span>
+                        </button>
+                        <a href="{{ url_for('auth.profile') }}" class="site-nav__account-item">Profil</a>
+                        {% if current_user and current_user.role == 'Admin' %}
+                            <a href="{{ url_for('admin.dashboard') }}" class="site-nav__account-item">Back office</a>
+                        {% endif %}
+                        <a href="{{ url_for('auth.logout') }}" class="site-nav__account-item">Déconnexion</a>
+                    </div>
+                    {% else %}
+                    <div class="site-nav__account">
+                        <a href="{{ url_for('auth.login') }}" class="site-nav__account-item">Connexion</a>
+                        <a href="{{ url_for('auth.register') }}" class="site-nav__account-item">Inscription</a>
+                    </div>
+                    {% endif %}
+                </nav>
+
+                {% if session.user_id %}
+                <div class="site-header__actions">
+                    <div class="campaign-pill campaign-pill--in-actions" data-dropdown>
+                        <button type="button" class="campaign-pill__toggle" data-dropdown-toggle aria-haspopup="true" aria-expanded="false" aria-label="Choisir la campagne active">
+                            <span class="campaign-pill__name">{{ campagne_active.name if campagne_active else 'Choisir une campagne' }}</span>
+                            <svg class="campaign-pill__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="campaign-pill__panel" data-dropdown-panel>
+                            {% if nav_campaigns %}
+                                {% for nav_campaign in nav_campaigns %}
+                                    <form method="POST" action="{{ url_for('campaign.activer_contexte_campagne', campaign_id=nav_campaign.id) }}">
+                                        <input type="hidden" name="next" value="{{ request.path }}">
+                                        <button type="submit" class="campaign-pill__item"{% if campagne_active and campagne_active.id == nav_campaign.id %} aria-current="true"{% endif %}>
+                                            <span>{{ nav_campaign.name }}</span>
+                                            {% if campagne_active and campagne_active.id == nav_campaign.id %}<span class="campaign-pill__active-tag">Active</span>{% endif %}
+                                        </button>
+                                    </form>
+                                {% endfor %}
+                            {% else %}
+                                <p class="campaign-pill__empty">Aucune campagne pour le moment.</p>
+                            {% endif %}
+                            <a class="campaign-pill__create" href="{{ url_for('campaign.create_campaign') }}">+ Nouvelle campagne</a>
+                        </div>
+                    </div>
+
+                    <div class="site-notification" data-notification-center>
+                        <button
+                            type="button"
+                            class="site-notification__toggle"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            aria-label="Ouvrir les notifications"
+                            data-notification-toggle
+                        >
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            {% if unread_notifications_count %}
+                                <span class="site-notification__badge" data-notification-badge>{{ unread_notifications_count }}</span>
+                            {% endif %}
+                        </button>
+                        <div class="site-notification__panel" data-notification-panel>
+                            <div class="site-notification__panel-header">
+                                <strong>Notifications</strong>
+                                <a href="{{ url_for('notification.index') }}" class="site-notification__all">Voir tout</a>
+                            </div>
+
+                            <div class="site-notification__list" data-notification-list>
+                                {% for notif in header_notifications %}
+                                    <form method="POST" action="{{ url_for('notification.open_notification', notification_id=notif.id) }}" class="site-notification__item-form">
+                                        <button type="submit" class="site-notification__item {% if not notif.is_read %}is-unread{% endif %}">
+                                            <span class="site-notification__item-title">{{ notif.title }}</span>
+                                            <span class="site-notification__item-message">{{ notif.message }}</span>
+                                            <span class="site-notification__item-date">{{ notif.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
+                                        </button>
+                                    </form>
+                                {% endfor %}
+                            </div>
+
+                            <p class="site-notification__empty {% if header_notifications %}is-hidden{% endif %}" data-notification-empty>Aucune notification pour le moment.</p>
+
+                            <div class="site-notification__bulk-actions {% if not header_notifications %}is-hidden{% endif %}" data-notification-bulk-actions>
+                                <form method="POST" action="{{ url_for('notification.mark_all_read') }}" class="site-notification__mark-all" data-notification-mark-all>
+                                    <button type="submit" class="btn btn-secondary">Tout marquer comme lu</button>
+                                </form>
+                                <form method="POST" action="{{ url_for('notification.clear_all') }}" class="site-notification__clear-all" data-notification-clear-all>
+                                    <button type="submit" class="btn btn-danger">Tout effacer</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="site-usermenu" data-dropdown>
+                        <button
+                            type="button"
+                            class="site-usermenu__toggle"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            aria-label="Ouvrir le menu du compte"
+                            data-dropdown-toggle
+                        >
+                            <span class="site-usermenu__avatar" aria-hidden="true">{{ current_user.username[:1]|upper if current_user else '?' }}</span>
+                        </button>
+                        <div class="site-usermenu__panel" data-dropdown-panel>
+                            <button type="button" class="site-usermenu__item" data-theme-toggle aria-pressed="false" aria-label="Basculer vers le thème clair">
+                                <span>Thème</span>
+                                <span data-theme-icon aria-hidden="true">☀</span>
+                            </button>
+                            <a href="{{ url_for('auth.profile') }}" class="site-usermenu__item">Profil</a>
+                            {% if current_user and current_user.role == 'Admin' %}
+                                <a href="{{ url_for('admin.dashboard') }}" class="site-usermenu__item">Back office</a>
+                            {% endif %}
+                            <a href="{{ url_for('auth.logout') }}" class="site-usermenu__item">Déconnexion</a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="site-header__actions site-header__actions--guest">
+                    <a href="{{ url_for('auth.login') }}" class="site-nav__link">Connexion</a>
+                    <a href="{{ url_for('auth.register') }}" class="site-nav__link site-nav__link--accent">Inscription</a>
+                </div>
+                {% endif %}
 
                 <button
                     class="site-nav-toggle"
@@ -59,121 +214,6 @@
                     <span></span>
                     <span></span>
                 </button>
-
-                <nav class="site-nav" id="site-navigation" aria-label="Navigation principale">
-                    <div class="site-nav__links">
-                        <span class="site-nav__group-label">Préparer</span>
-                        <a href="{{ url_for('campaign.list_campaigns') }}" class="site-nav__link">Campagnes</a>
-                        {% if session.user_id %}
-                            <a href="{{ url_for('template.manage_templates') }}" class="site-nav__link">Personnages</a>
-                            {% if current_user and current_user.has_mj_capability() %}
-                                <a href="{{ url_for('campaign.create_campaign') }}" class="site-nav__link site-nav__link--accent">Nouvelle campagne</a>
-                            {% endif %}
-                        {% endif %}
-                        <span class="site-nav__group-label">Jouer</span>
-                        <a href="{{ url_for('main.index') }}" class="site-nav__link">Accueil</a>
-                        {% if campagne_active %}
-                            <a href="{{ url_for('campaign.view_campaign', campaign_id=campagne_active.id) }}" class="site-nav__link">Campagne active : {{ campagne_active.name }}</a>
-                            <a href="{{ url_for('campaign.view_campaign', campaign_id=campagne_active.id, onglet='combats') }}" class="site-nav__link">Combats</a>
-                        {% endif %}
-                        <span class="site-nav__group-label">Consulter</span>
-                        <a href="{{ url_for('main.spell_library') }}" class="site-nav__link">Sorts</a>
-                        {% if session.user_id %}
-                            <a href="{{ url_for('notification.index') }}" class="site-nav__link">Notifications</a>
-                        {% endif %}
-                        {% if session.user_id and current_user and current_user.role == 'Admin' %}
-                            <a href="{{ url_for('admin.dashboard') }}" class="site-nav__link">Back office</a>
-                        {% endif %}
-                    </div>
-
-                    {% if session.user_id %}
-                    <div class="site-nav__campaign-selector">
-                        <details>
-                            <summary aria-label="Choisir la campagne active">
-                                {% if campagne_active %}Campagne active : <strong>{{ campagne_active.name }}</strong>{% else %}Choisir une campagne{% endif %}
-                            </summary>
-                            {% if nav_campaigns %}
-                                <ul>
-                                    {% for nav_campaign in nav_campaigns %}
-                                        <li>
-                                            <form method="POST" action="{{ url_for('campaign.activer_contexte_campagne', campaign_id=nav_campaign.id) }}">
-                                                <input type="hidden" name="next" value="{{ request.path }}">
-                                                <button type="submit" class="site-nav__link"{% if campagne_active and campagne_active.id == nav_campaign.id %} aria-current="true"{% endif %}>{{ nav_campaign.name }}{% if campagne_active and campagne_active.id == nav_campaign.id %} (active){% endif %}</button>
-                                            </form>
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            {% else %}
-                                <p>Aucune campagne pour le moment.</p>
-                            {% endif %}
-                        </details>
-                    </div>
-                    {% endif %}
-
-                    <div class="site-nav__user">
-                        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Basculer vers le thème clair"><span data-theme-icon aria-hidden="true">☀</span></button>
-                        {% if session.user_id %}
-                            <span class="site-nav__welcome">{{ current_user.username if current_user else 'Utilisateur' }}</span>
-                            <div class="site-notification" data-notification-center>
-                                <button
-                                    type="button"
-                                    class="site-notification__toggle"
-                                    aria-haspopup="true"
-                                    aria-expanded="false"
-                                    aria-label="Ouvrir le menu utilisateur"
-                                    data-notification-toggle
-                                >
-                                    <span class="site-notification__menu-icon" aria-hidden="true">☰</span>
-                                    <span class="site-notification__icon" aria-hidden="true">🔔</span>
-                                    {% if unread_notifications_count %}
-                                        <span class="site-notification__badge" data-notification-badge>{{ unread_notifications_count }}</span>
-                                    {% endif %}
-                                </button>
-                                <div class="site-notification__panel" data-notification-panel>
-                                    <div class="site-notification__account-links">
-                                        <a href="{{ url_for('auth.profile') }}" class="site-notification__account-link">Profil</a>
-                                        {% if current_user and current_user.role == 'Admin' %}
-                                            <a href="{{ url_for('admin.dashboard') }}" class="site-notification__account-link">Back office</a>
-                                        {% endif %}
-                                        <a href="{{ url_for('auth.logout') }}" class="site-notification__account-link">Deconnexion</a>
-                                    </div>
-                                    <div class="site-notification__panel-header">
-                                        <strong>Notifications</strong>
-                                        <a href="{{ url_for('notification.index') }}" class="site-notification__all">Voir tout</a>
-                                    </div>
-
-                                    <div class="site-notification__list" data-notification-list>
-                                        {% for notif in header_notifications %}
-                                            <form method="POST" action="{{ url_for('notification.open_notification', notification_id=notif.id) }}" class="site-notification__item-form">
-                                                <button type="submit" class="site-notification__item {% if not notif.is_read %}is-unread{% endif %}">
-                                                    <span class="site-notification__item-title">{{ notif.title }}</span>
-                                                    <span class="site-notification__item-message">{{ notif.message }}</span>
-                                                    <span class="site-notification__item-date">{{ notif.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
-                                                </button>
-                                            </form>
-                                        {% endfor %}
-                                    </div>
-
-                                    <p class="site-notification__empty {% if header_notifications %}is-hidden{% endif %}" data-notification-empty>Aucune notification pour le moment.</p>
-
-                                    <div class="site-notification__bulk-actions {% if not header_notifications %}is-hidden{% endif %}" data-notification-bulk-actions>
-                                        <form method="POST" action="{{ url_for('notification.mark_all_read') }}" class="site-notification__mark-all" data-notification-mark-all>
-                                            <button type="submit" class="btn btn-secondary">Tout marquer comme lu</button>
-                                        </form>
-                                        <form method="POST" action="{{ url_for('notification.clear_all') }}" class="site-notification__clear-all" data-notification-clear-all>
-                                            <button type="submit" class="btn btn-danger">Tout effacer</button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="{{ url_for('auth.profile') }}" class="site-nav__link site-nav__link--mobile-only">Profil</a>
-                            <a href="{{ url_for('auth.logout') }}" class="site-nav__link site-nav__link--mobile-only">Deconnexion</a>
-                        {% else %}
-                            <a href="{{ url_for('auth.login') }}" class="site-nav__link">Connexion</a>
-                            <a href="{{ url_for('auth.register') }}" class="site-nav__link site-nav__link--accent">Inscription</a>
-                        {% endif %}
-                    </div>
-                </nav>
             </div>
         </header>
 
@@ -230,8 +270,7 @@
     {% if session.user_id %}
     {# Barre de navigation mobile basse (correctif 2026-12-20) : visible
        uniquement en vue étroite (max-width 900px, cf. base.css), masquée
-       pour les visiteurs non connectés. Remplace une première tentative
-       cassée (classe site-nav__link--mobile-only + styles inline). #}
+       pour les visiteurs non connectés. #}
     <nav class="mobile-tabbar" aria-label="Navigation mobile">
         <a href="{{ url_for('main.index') }}" class="mobile-tabbar__item{% if request.endpoint == 'main.index' %} is-active{% endif %}"{% if request.endpoint == 'main.index' %} aria-current="page"{% endif %}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
@@ -261,6 +300,7 @@
     {% endif %}
     <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
     <script src="{{ url_for('static', filename='js/mobile_nav.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/header_menus.js') }}"></script>
     <script src="{{ url_for('static', filename='js/notification_center.js') }}"></script>
     <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
     <script>
