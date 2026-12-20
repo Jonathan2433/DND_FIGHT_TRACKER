@@ -1,0 +1,319 @@
+[
+  {
+    "id": "acolyte",
+    "nom_fr": "Acolyte",
+    "nom_en": "Acolyte",
+    "caracteristiques": [
+      "int",
+      "sag",
+      "cha"
+    ],
+    "don_origine": {
+      "nom_en": "Magic Initiate (Cleric)",
+      "nom_fr": "Initié à la magie (Clerc)"
+    },
+    "competences": [
+      "Perspicacité",
+      "Religion"
+    ],
+    "outil_fr": "Matériel de calligraphe",
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "artisan",
+    "nom_fr": "Artisan",
+    "nom_en": "Artisan",
+    "caracteristiques": [
+      "for",
+      "dex",
+      "int"
+    ],
+    "don_origine": {
+      "nom_en": "Crafter",
+      "nom_fr": "Façonneur"
+    },
+    "competences": [
+      "Investigation",
+      "Persuasion"
+    ],
+    "outil_fr": "Outils d'artisan (1 au choix)",
+    "source": "phb_2024"
+  },
+  {
+    "id": "charlatan",
+    "nom_fr": "Charlatan",
+    "nom_en": "Charlatan",
+    "caracteristiques": [
+      "dex",
+      "con",
+      "cha"
+    ],
+    "don_origine": {
+      "nom_en": "Skilled",
+      "nom_fr": "Talentueux"
+    },
+    "competences": [
+      "Tromperie",
+      "Escamotage"
+    ],
+    "outil_fr": "Kit de contrefaçon",
+    "source": "phb_2024"
+  },
+  {
+    "id": "criminal",
+    "nom_fr": "Criminel",
+    "nom_en": "Criminal",
+    "caracteristiques": [
+      "dex",
+      "con",
+      "int"
+    ],
+    "don_origine": {
+      "nom_en": "Alert",
+      "nom_fr": "Vigilant"
+    },
+    "competences": [
+      "Escamotage",
+      "Discrétion"
+    ],
+    "outil_fr": "Outils de voleur",
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "entertainer",
+    "nom_fr": "Artiste",
+    "nom_en": "Entertainer",
+    "caracteristiques": [
+      "for",
+      "dex",
+      "cha"
+    ],
+    "don_origine": {
+      "nom_en": "Musician",
+      "nom_fr": "Musicien"
+    },
+    "competences": [
+      "Acrobaties",
+      "Représentation"
+    ],
+    "outil_fr": "Instrument de musique (1 au choix)",
+    "source": "phb_2024"
+  },
+  {
+    "id": "farmer",
+    "nom_fr": "Fermier",
+    "nom_en": "Farmer",
+    "caracteristiques": [
+      "for",
+      "con",
+      "sag"
+    ],
+    "don_origine": {
+      "nom_en": "Tough",
+      "nom_fr": "Robuste"
+    },
+    "competences": [
+      "Dressage",
+      "Nature"
+    ],
+    "outil_fr": "Outils de charpentier",
+    "source": "phb_2024"
+  },
+  {
+    "id": "guard",
+    "nom_fr": "Garde",
+    "nom_en": "Guard",
+    "caracteristiques": [
+      "for",
+      "int",
+      "sag"
+    ],
+    "don_origine": {
+      "nom_en": "Alert",
+      "nom_fr": "Vigilant"
+    },
+    "competences": [],
+    "outil_fr": "Jeu (1 au choix)",
+    "source": "phb_2024",
+    "todo": "Compétences divergentes entre sources secondaires (Athlétisme/Perception vs Histoire/Persuasion) : à trancher sur le PHB 2024, liste laissée vide volontairement."
+  },
+  {
+    "id": "guide",
+    "nom_fr": "Guide",
+    "nom_en": "Guide",
+    "caracteristiques": [
+      "dex",
+      "con",
+      "sag"
+    ],
+    "don_origine": {
+      "nom_en": "Magic Initiate (Druid)",
+      "nom_fr": "Initié à la magie (Druide)"
+    },
+    "competences": [],
+    "outil_fr": "Outils de cartographe",
+    "source": "phb_2024",
+    "todo": "Compétences divergentes entre sources secondaires (Discrétion/Survie vs Arcanes/Histoire) : à trancher sur le PHB 2024, liste laissée vide volontairement."
+  },
+  {
+    "id": "hermit",
+    "nom_fr": "Ermite",
+    "nom_en": "Hermit",
+    "caracteristiques": [
+      "con",
+      "sag",
+      "cha"
+    ],
+    "don_origine": {
+      "nom_en": "Healer",
+      "nom_fr": "Guérisseur"
+    },
+    "competences": [
+      "Médecine",
+      "Religion"
+    ],
+    "outil_fr": "Kit d'herboriste",
+    "source": "phb_2024"
+  },
+  {
+    "id": "merchant",
+    "nom_fr": "Marchand",
+    "nom_en": "Merchant",
+    "caracteristiques": [
+      "con",
+      "int",
+      "cha"
+    ],
+    "don_origine": {
+      "nom_en": "Lucky",
+      "nom_fr": "Chanceux"
+    },
+    "competences": [
+      "Dressage",
+      "Persuasion"
+    ],
+    "outil_fr": "Outils de navigateur",
+    "source": "phb_2024"
+  },
+  {
+    "id": "noble",
+    "nom_fr": "Noble",
+    "nom_en": "Noble",
+    "caracteristiques": [
+      "for",
+      "int",
+      "cha"
+    ],
+    "don_origine": {
+      "nom_en": "Skilled",
+      "nom_fr": "Talentueux"
+    },
+    "competences": [
+      "Histoire",
+      "Persuasion"
+    ],
+    "outil_fr": "Jeu (1 au choix)",
+    "source": "phb_2024"
+  },
+  {
+    "id": "sage",
+    "nom_fr": "Sage",
+    "nom_en": "Sage",
+    "caracteristiques": [
+      "con",
+      "int",
+      "sag"
+    ],
+    "don_origine": {
+      "nom_en": "Magic Initiate (Wizard)",
+      "nom_fr": "Initié à la magie (Magicien)"
+    },
+    "competences": [
+      "Arcanes",
+      "Histoire"
+    ],
+    "outil_fr": "Matériel de calligraphe",
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "sailor",
+    "nom_fr": "Marin",
+    "nom_en": "Sailor",
+    "caracteristiques": [
+      "for",
+      "dex",
+      "sag"
+    ],
+    "don_origine": {
+      "nom_en": "Tavern Brawler",
+      "nom_fr": "Bagarreur de taverne"
+    },
+    "competences": [
+      "Acrobaties",
+      "Perception"
+    ],
+    "outil_fr": null,
+    "source": "phb_2024",
+    "todo": "Outil divergent entre sources secondaires (outils de navigateur vs outils de cartographe) : à trancher sur le PHB 2024, outil laissé à null volontairement."
+  },
+  {
+    "id": "scribe",
+    "nom_fr": "Scribe",
+    "nom_en": "Scribe",
+    "caracteristiques": [
+      "dex",
+      "int",
+      "sag"
+    ],
+    "don_origine": {
+      "nom_en": "Skilled",
+      "nom_fr": "Talentueux"
+    },
+    "competences": [
+      "Investigation",
+      "Perception"
+    ],
+    "outil_fr": "Matériel de calligraphe",
+    "source": "phb_2024"
+  },
+  {
+    "id": "soldier",
+    "nom_fr": "Soldat",
+    "nom_en": "Soldier",
+    "caracteristiques": [
+      "for",
+      "dex",
+      "con"
+    ],
+    "don_origine": {
+      "nom_en": "Savage Attacker",
+      "nom_fr": "Attaquant sauvage"
+    },
+    "competences": [
+      "Athlétisme",
+      "Intimidation"
+    ],
+    "outil_fr": "Jeu (1 au choix)",
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "wayfarer",
+    "nom_fr": "Voyageur",
+    "nom_en": "Wayfarer",
+    "caracteristiques": [
+      "dex",
+      "sag",
+      "cha"
+    ],
+    "don_origine": {
+      "nom_en": "Lucky",
+      "nom_fr": "Chanceux"
+    },
+    "competences": [
+      "Perspicacité",
+      "Discrétion"
+    ],
+    "outil_fr": "Outils de voleur",
+    "source": "phb_2024"
+  }
+]

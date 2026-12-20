@@ -172,7 +172,7 @@ def generate_episode_summary(episode_id):
     except EpisodeSummaryAccessError as exc:
         flash(str(exc), 'error')
     except EpisodeSummaryGenerationError as exc:
-        flash(f'Echec de generation du resume: {exc}', 'error')
+        flash(str(exc), 'error')
 
     return redirect(url_for('episode.view_episode', episode_id=episode_id))
 
@@ -207,6 +207,6 @@ def send_episode_summary_email(episode_id):
     except EpisodeSummaryAccessError as exc:
         flash(str(exc), 'error')
     except EpisodeEmailServiceError as exc:
-        flash(f'Echec de l\'envoi email: {exc}', 'error')
+        flash(str(exc), 'error')
 
     return redirect(url_for('episode.view_episode', episode_id=episode_id))

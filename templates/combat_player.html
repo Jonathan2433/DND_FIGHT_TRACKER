@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block extra_styles %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/combat.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-combat.css') }}">
 {% endblock %}
+
 {% block content %}
 
 <!-- ✅ Mode normal sans barre PJ en bas -->
@@ -28,6 +29,8 @@
             </div>
             <div id="battlemap-fullscreen-target" class="battlemap-fullscreen-target">
                 <div class="battlemap-board battlemap-board--readonly">
+                    <!-- Ancien rendu DOM : conservé comme REPLI (masqué quand le canvas prend le relais pour une image, actif tel quel pour les vidéos). -->
+                    <div class="battlemap-legacy">
                     {% if combat.battlemap_media_filename %}
                         {% if combat.battlemap_media_type == 'video' %}
                             <video class="battlemap-media" autoplay muted loop playsinline>
@@ -52,7 +55,9 @@
                             {% endif %}
                         </div>
                     {% endfor %}
+                    </div><!-- /battlemap-legacy -->
                 </div>
+                <div class="battlemap-toolbar" id="battlemap-toolbar" hidden></div>
 
                 <aside class="battlemap-fullscreen-initiative">
                     <h4>🎯 Initiative</h4>
@@ -372,6 +377,8 @@
         <video id="capture-preview" autoplay muted class="inl-combat-005"></video>
     </div>
 </div>
+<script src="{{ url_for('static', filename='js/battlemap_canvas.js') }}"></script>
+<script src="{{ url_for('static', filename='js/combat_offline_queue.js') }}"></script>
 <script>
 // Initialisation WebSocket
 const socket = window.io ? io() : null;
@@ -382,6 +389,66 @@ if (socket) {
     socket.emit('join_combat', { combat_id: combatId });
 } else {
     console.warn('Socket.IO indisponible, fallback en rafraichissement periodique.');
+}
+
+// ===== REFONTE LOT 4 — Battle map canvas (vue joueur) =====
+// Le canvas ne prend le relais que pour un média IMAGE. Pour une vidéo
+// (ou si le canvas est indisponible / JSON invalide), l'ancien rendu DOM
+// reste actif. Droits INCHANGÉS : un joueur ne déplace que son token et
+// seulement pendant son tour (canControlToken + contrôle serveur sur
+// POST /battlemap/player-token, réutilisé tel quel à la fin du glisser).
+let bmEngine = null;
+let bmLastState = null;
+const bmInitialCurrentActorId = {{ current_actor.id if current_actor else 'null' }};
+
+function bmCombatantsFromState(combatState) {
+    return (combatState.combatants || []).map((combatant) => ({
+        id: combatant.id,
+        label: combatant.token_label,
+        name: combatant.name,
+        type: combatant.type,
+        dead: !!combatant.is_dead,
+        fled: !!combatant.has_fled,
+        portraitUrl: combatant.notes ? getBattlemapMediaUrl(combatant.notes) : null
+    }));
+}
+
+function bmCanDrag(tokenId) {
+    const state = bmLastState || {
+        player_controlled_ids: playerControlledIds,
+        current_actor_id: bmInitialCurrentActorId
+    };
+    return canControlToken(state, tokenId);
+}
+
+function bmEnsureEngine(combatState) {
+    const board = document.querySelector('.battlemap-board');
+    if (!board || !window.BattlemapCanvas) return null;
+    if (bmEngine) return bmEngine;
+
+    bmEngine = window.BattlemapCanvas.create({
+        board: board,
+        tokens: combatState.battlemap_tokens || {},
+        combatants: bmCombatantsFromState(combatState),
+        activeId: combatState.current_actor_id,
+        mediaUrl: getBattlemapMediaUrl(combatState.battlemap_media_filename),
+        canDrag: (tokenId) => bmCanDrag(tokenId),
+        onTokenMoved: (tokenId, x, y) => {
+            // Persistance par l'endpoint joueur existant (droits revérifiés
+            // côté serveur) ; le relais aux autres clients passe ensuite
+            // par le broadcast combat_update existant et, pour le MJ,
+            // par l'événement diff émis par son propre client.
+            savePlayerTokenPosition(tokenId, x, y);
+        }
+    });
+    if (bmEngine) {
+        const toolbar = document.getElementById('battlemap-toolbar');
+        if (toolbar) {
+            toolbar.hidden = false;
+            bmEngine.buildToolbar(toolbar);
+        }
+    }
+    return bmEngine;
 }
 
 // Variables pour gérer la capture
@@ -431,7 +498,7 @@ function startCapture() {
         console.log('Capture d\'écran démarrée avec succès');
     }).catch(err => {
         console.error('Erreur lors du démarrage de la capture:', err);
-        alert('Erreur lors du démarrage de la capture d\'écran: ' + err.message);
+        alert('Le partage d\'écran n\'a pas pu démarrer.');
     });
 }
 
@@ -660,26 +727,49 @@ function updateBattlemap(combatState) {
     const board = document.querySelector('.battlemap-board');
     if (!board) return;
 
+    bmLastState = combatState;
+
+    // REFONTE LOT 4 : média image -> canvas (positions et états mis à
+    // jour en place, aucun rebuild DOM des tokens).
+    if (combatState.battlemap_media_filename && combatState.battlemap_media_type === 'image') {
+        const engine = bmEnsureEngine(combatState);
+        if (engine) {
+            engine.setBackground(getBattlemapMediaUrl(combatState.battlemap_media_filename));
+            engine.setTokens(combatState.battlemap_tokens || {});
+            engine.setCombatants(bmCombatantsFromState(combatState), combatState.current_actor_id);
+            return;
+        }
+    }
+
+    // Média vidéo (ou canvas indisponible) : ancien rendu, canvas retiré.
+    if (bmEngine) {
+        bmEngine.destroy();
+        bmEngine = null;
+        const toolbar = document.getElementById('battlemap-toolbar');
+        if (toolbar) toolbar.hidden = true;
+    }
+    const legacyRoot = board.querySelector('.battlemap-legacy') || board;
+
     const mediaFilename = combatState.battlemap_media_filename;
     const mediaType = combatState.battlemap_media_type;
 
     if (!mediaFilename) {
-        if (!board.querySelector('.battlemap-empty')) {
-            board.innerHTML = '<div class="battlemap-empty">Aucune battle map configurée par le MJ.</div>';
+        if (!legacyRoot.querySelector('.battlemap-empty')) {
+            legacyRoot.innerHTML = '<div class="battlemap-empty">Aucune battle map configurée par le MJ.</div>';
         }
         return;
     }
 
     const mediaUrl = getBattlemapMediaUrl(mediaFilename);
-    const existingMedia = board.querySelector('.battlemap-media');
+    const existingMedia = legacyRoot.querySelector('.battlemap-media');
 
     if (mediaType === 'video') {
         if (!(existingMedia && existingMedia.tagName === 'VIDEO' && existingMedia.querySelector('source')?.getAttribute('src') === mediaUrl)) {
-            board.innerHTML = `<video class="battlemap-media" autoplay muted loop playsinline><source src="${mediaUrl}"></video>`;
+            legacyRoot.innerHTML = `<video class="battlemap-media" autoplay muted loop playsinline><source src="${mediaUrl}"></video>`;
         }
     } else {
         if (!(existingMedia && existingMedia.tagName === 'IMG' && existingMedia.getAttribute('src') === mediaUrl)) {
-            board.innerHTML = `<img class="battlemap-media" src="${mediaUrl}" alt="Battle map">`;
+            legacyRoot.innerHTML = `<img class="battlemap-media" src="${mediaUrl}" alt="Battle map">`;
         }
     }
 
@@ -714,7 +804,7 @@ function updateBattlemap(combatState) {
             token.innerHTML = `<span>${combatant.token_label || combatant.name.substring(0, 2).toUpperCase()}</span>`;
         }
 
-        board.appendChild(token);
+        legacyRoot.appendChild(token);
     });
 
     setupPlayerTokenDragging(combatState);
@@ -1242,6 +1332,13 @@ socket.on('combat_update', (data) => {
     if (data.combat_id === combatId) {
         console.log('🔄 Mise à jour WebSocket reçue pour combat:', data.combat_id);
         updateCombatDisplay();
+    }
+});
+
+// DIFF distant (refonte lot 4) : un seul token à repositionner sur le canvas.
+socket.on('battlemap_token_moved', (data) => {
+    if (bmEngine && data.combat_id === combatId) {
+        bmEngine.setTokenPosition(data.token_id, data.x, data.y);
     }
 });
 

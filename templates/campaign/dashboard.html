@@ -1,5 +1,19 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-campagne.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-personnage.css') }}">
+{% endblock %}
+{% block breadcrumb %}
+<nav aria-label="Fil d'Ariane">
+    <ol>
+        <li><a href="{{ url_for('main.index') }}">Accueil</a></li>
+        <li><a href="{{ url_for('campaign.list_campaigns') }}">Campagnes</a></li>
+        <li aria-current="page">{{ campaign.name }}</li>
+    </ol>
+</nav>
+{% endblock %}
 {% block content %}
+
 <div class="inl-campaign-001">
     
     <div class="inl-campaign-002">
@@ -45,6 +59,17 @@
         </div>
     </div>
 
+
+    <nav class="tabs" aria-label="Onglets de la campagne">
+        <a href="?onglet=apercu" class="tabs__tab{% if active_tab == 'apercu' %} is-active{% endif %}"{% if active_tab == 'apercu' %} aria-current="page"{% endif %}>Vue d'ensemble</a>
+        <a href="?onglet=arcs" class="tabs__tab{% if active_tab == 'arcs' %} is-active{% endif %}"{% if active_tab == 'arcs' %} aria-current="page"{% endif %}>Arcs</a>
+        <a href="?onglet=episodes" class="tabs__tab{% if active_tab == 'episodes' %} is-active{% endif %}"{% if active_tab == 'episodes' %} aria-current="page"{% endif %}>Épisodes</a>
+        <a href="?onglet=combats" class="tabs__tab{% if active_tab == 'combats' %} is-active{% endif %}"{% if active_tab == 'combats' %} aria-current="page"{% endif %}>Combats</a>
+        <a href="?onglet=personnages" class="tabs__tab{% if active_tab == 'personnages' %} is-active{% endif %}"{% if active_tab == 'personnages' %} aria-current="page"{% endif %}>Personnages</a>
+        <a href="?onglet=journal" class="tabs__tab{% if active_tab == 'journal' %} is-active{% endif %}"{% if active_tab == 'journal' %} aria-current="page"{% endif %}>Journal</a>
+    </nav>
+
+    {% if active_tab == 'apercu' %}
     {% if is_mj %}
     <div class="card campaign-inspiration-card">
         <h2>✨ Pot d'inspiration de la campagne</h2>
@@ -141,6 +166,116 @@
         {% endif %}
     </div>
 
+    <!-- Membres de la campagne -->
+    <div class="inl-campaign-012">
+        <h2 class="inl-campaign-033">👥 Membres de la Campagne</h2>
+        
+        <div class="inl-campaign-034">
+            <!-- MJ -->
+            <div class="inl-campaign-035">
+                <div class="inl-campaign-018">
+                    <span class="inl-campaign-036">🎭</span>
+                    <div>
+                        <div class="inl-campaign-037">{{ campaign.mj.username }}</div>
+                        <div class="inl-campaign-038">Maître du Jeu</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Joueurs -->
+            {% for member in members %}
+            <div class="inl-campaign-039">
+                <div class="inl-campaign-018">
+                    <span class="inl-campaign-036">🧙</span>
+                    <div>
+                        <div class="inl-campaign-037">{{ member.user.username }}</div>
+                        <div class="inl-campaign-040">Joueur</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    {% if is_mj %}
+    <!-- Section MJ : Invitations et demandes -->
+    <div class="inl-campaign-041">
+        
+        <!-- Inviter de nouveaux joueurs -->
+        <div class="inl-campaign-042">
+            <h3 class="inl-campaign-033">📧 Inviter un Joueur</h3>
+            
+            <form method="POST" action="{{ url_for('campaign.invite_user', campaign_id=campaign.id) }}">
+                <div class="inl-campaign-043">
+                    <label class="inl-campaign-044">Email ou nom d'utilisateur :</label>
+                    <input type="text" name="email_or_username" required placeholder="email@exemple.com ou username" class="inl-campaign-045">
+                </div>
+                
+                <button type="submit" class="btn btn-primary inl-campaign-046">
+                    📧 Envoyer l'invitation
+                </button>
+            </form>
+        </div>
+        
+        <!-- Demandes en attente -->
+        <div class="inl-campaign-042">
+            <h3 class="inl-campaign-033">🙋 Demandes en Attente</h3>
+            
+            {% if join_requests %}
+                {% for request in join_requests %}
+                <div class="inl-campaign-047">
+                    <div class="inl-campaign-015">
+                        <div>
+                            <div class="inl-campaign-037">{{ request.user.username }}</div>
+                            {% if request.message %}
+                                <div class="inl-campaign-048">{{ request.message }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <form method="POST" action="{{ url_for('campaign.approve_join_request', request_id=request.id) }}" class="inl-campaign-020">
+                            <button type="submit" class="btn btn-primary inl-campaign-049">
+                                ✅ Approuver
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ url_for('campaign.reject_join_request', request_id=request.id) }}" class="inl-campaign-020">
+                            <button type="submit" class="btn btn-secondary inl-campaign-049">
+                                ❌ Refuser
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="inl-campaign-050">Aucune demande en attente</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Actions pour tous -->
+    <div class="inl-campaign-042">
+        <h3 class="inl-campaign-033">🎯 Actions</h3>
+        
+        <div class="inl-campaign-051">
+            <a href="{{ url_for('template.manage_templates') }}" class="btn btn-primary">
+                🧙 Gérer mes Personnages
+            </a>
+            
+            <a href="{{ url_for('campaign.list_campaigns') }}" class="btn btn-secondary">
+                📋 Mes Campagnes
+            </a>
+            
+            {% if not is_mj %}
+            <form method="POST" action="{{ url_for('campaign.leave_campaign', campaign_id=campaign.id) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir quitter cette campagne ?')" class="inl-campaign-020">
+                <button type="submit" class="btn btn-danger">🚪 Quitter la Campagne</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% endif %}
+
+    {% if active_tab == 'arcs' %}
     <div class="inl-campaign-012">
         <div class="inl-campaign-013">
             <h2 class="inl-campaign-003">📖 Arcs Narratifs</h2>
@@ -203,6 +338,61 @@
             </div>
         {% endif %}
     </div>
+    {% endif %}
+
+    {% if active_tab == 'episodes' %}
+    <div class="card">
+        <h2>📚 Épisodes par arc</h2>
+        {% if campaign_episodes %}
+            {% for arc in campaign.story_arcs %}
+                {% set arc_episodes = campaign_episodes|selectattr('story_arc_id', 'equalto', arc.id)|list %}
+                {% if arc_episodes %}
+                    <h3>{{ arc.name }}</h3>
+                    <div class="campaign-calendar__list">
+                        {% for episode in arc_episodes %}
+                            <div class="campaign-calendar__item">
+                                <div>
+                                    <strong>{{ episode.title }}</strong>
+                                    <div>{{ episode.summary_shared or "Aucun résumé partagé pour le moment." }}</div>
+                                </div>
+                                <a href="{{ url_for('episode.view_episode', episode_id=episode.id) }}" class="btn btn-secondary">Ouvrir l'épisode</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <p>Aucun épisode pour cette campagne pour le moment.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if active_tab == 'combats' %}
+    <div class="card">
+        <h2>⚔️ Combats de la campagne</h2>
+        {% if campaign_combats %}
+            <div class="campaign-calendar__list">
+                {% for combat_item in campaign_combats %}
+                    <div class="campaign-calendar__item">
+                        <div>
+                            <strong>{{ combat_item.name or "Combat sans nom" }}</strong>
+                            <div>
+                                {% if combat_item.story_arc %}{{ combat_item.story_arc.name }}{% endif %}
+                                {% if combat_item.episode %} — {{ combat_item.episode.title }}{% endif %}
+                            </div>
+                            <small>Round {{ combat_item.round }} · {% if combat_item.is_closed %}Fermé{% else %}Ouvert{% endif %}{% if combat_item.created_at %} · {{ combat_item.created_at.strftime('%d/%m/%Y %Hh%M') }}{% endif %}</small>
+                        </div>
+                        <a href="{{ url_for('combat.view_combat', combat_id=combat_item.id) if is_mj else url_for('combat.join_combat', combat_id=combat_item.id) }}" class="btn btn-primary">Ouvrir le combat</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Aucun combat pour cette campagne pour le moment.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if active_tab == 'personnages' %}
     {% if is_mj %}
     <!-- ✅ NOUVELLE SECTION : Gestion des PJ par le MJ -->
     <div class="card">
@@ -417,113 +607,33 @@
     {% endif %}
 </div>
     
-    <!-- Membres de la campagne -->
-    <div class="inl-campaign-012">
-        <h2 class="inl-campaign-033">👥 Membres de la Campagne</h2>
-        
-        <div class="inl-campaign-034">
-            <!-- MJ -->
-            <div class="inl-campaign-035">
-                <div class="inl-campaign-018">
-                    <span class="inl-campaign-036">🎭</span>
-                    <div>
-                        <div class="inl-campaign-037">{{ campaign.mj.username }}</div>
-                        <div class="inl-campaign-038">Maître du Jeu</div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Joueurs -->
-            {% for member in members %}
-            <div class="inl-campaign-039">
-                <div class="inl-campaign-018">
-                    <span class="inl-campaign-036">🧙</span>
-                    <div>
-                        <div class="inl-campaign-037">{{ member.user.username }}</div>
-                        <div class="inl-campaign-040">Joueur</div>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-    
-    {% if is_mj %}
-    <!-- Section MJ : Invitations et demandes -->
-    <div class="inl-campaign-041">
-        
-        <!-- Inviter de nouveaux joueurs -->
-        <div class="inl-campaign-042">
-            <h3 class="inl-campaign-033">📧 Inviter un Joueur</h3>
-            
-            <form method="POST" action="{{ url_for('campaign.invite_user', campaign_id=campaign.id) }}">
-                <div class="inl-campaign-043">
-                    <label class="inl-campaign-044">Email ou nom d'utilisateur :</label>
-                    <input type="text" name="email_or_username" required placeholder="email@exemple.com ou username" class="inl-campaign-045">
-                </div>
-                
-                <button type="submit" class="btn btn-primary inl-campaign-046">
-                    📧 Envoyer l'invitation
-                </button>
-            </form>
-        </div>
-        
-        <!-- Demandes en attente -->
-        <div class="inl-campaign-042">
-            <h3 class="inl-campaign-033">🙋 Demandes en Attente</h3>
-            
-            {% if join_requests %}
-                {% for request in join_requests %}
-                <div class="inl-campaign-047">
-                    <div class="inl-campaign-015">
+    {% endif %}
+
+    {% if active_tab == 'journal' %}
+    <div class="card">
+        <h2>📓 Journal d'inspiration</h2>
+        <p>Points d'inspiration actuels : <strong>{{ campaign.inspiration_points }}</strong></p>
+        {% if journal_entries %}
+            <div class="campaign-calendar__list">
+                {% for entry in journal_entries %}
+                    <div class="campaign-calendar__item">
                         <div>
-                            <div class="inl-campaign-037">{{ request.user.username }}</div>
-                            {% if request.message %}
-                                <div class="inl-campaign-048">{{ request.message }}</div>
-                            {% endif %}
+                            <strong>{% if entry.delta > 0 %}+{{ entry.delta }}{% else %}{{ entry.delta }}{% endif %}</strong>
+                            <div>Total : {{ entry.previous_total }} → {{ entry.new_total }}</div>
+                            {# CampaignInspirationLog n'a pas de champ motif : on affiche l'épisode lié, qui tient lieu de contexte. #}
+                            {% if entry.episode %}<small>{{ entry.episode.story_arc.name }} — {{ entry.episode.title }}</small>{% endif %}
                         </div>
-                        
-                        <form method="POST" action="{{ url_for('campaign.approve_join_request', request_id=request.id) }}" class="inl-campaign-020">
-                            <button type="submit" class="btn btn-primary inl-campaign-049">
-                                ✅ Approuver
-                            </button>
-                        </form>
-                        <form method="POST" action="{{ url_for('campaign.reject_join_request', request_id=request.id) }}" class="inl-campaign-020">
-                            <button type="submit" class="btn btn-secondary inl-campaign-049">
-                                ❌ Refuser
-                            </button>
-                        </form>
+                        <div class="pj-meta">
+                            {% if entry.adjusted_by %}Par {{ entry.adjusted_by.username }} · {% endif %}{{ entry.created_at.strftime('%d/%m/%Y %Hh%M') }}
+                        </div>
                     </div>
-                </div>
                 {% endfor %}
-            {% else %}
-                <p class="inl-campaign-050">Aucune demande en attente</p>
-            {% endif %}
-        </div>
+            </div>
+        {% else %}
+            <p>Aucune entrée dans le journal d'inspiration pour le moment.</p>
+        {% endif %}
     </div>
     {% endif %}
-    
-    <!-- Actions pour tous -->
-    <div class="inl-campaign-042">
-        <h3 class="inl-campaign-033">🎯 Actions</h3>
-        
-        <div class="inl-campaign-051">
-            <a href="{{ url_for('template.manage_templates') }}" class="btn btn-primary">
-                🧙 Gérer mes Personnages
-            </a>
-            
-            <a href="{{ url_for('campaign.list_campaigns') }}" class="btn btn-secondary">
-                📋 Mes Campagnes
-            </a>
-            
-            {% if not is_mj %}
-            <form method="POST" action="{{ url_for('campaign.leave_campaign', campaign_id=campaign.id) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir quitter cette campagne ?')" class="inl-campaign-020">
-                <button type="submit" class="btn btn-danger">🚪 Quitter la Campagne</button>
-            </form>
-            {% endif %}
-        </div>
-    </div>
-    
 </div>
 <script>
 function togglePrivateNotes(pjId) {

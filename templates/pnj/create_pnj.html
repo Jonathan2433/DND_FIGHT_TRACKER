@@ -1,5 +1,8 @@
 <!-- templates/pnj/create_pnj.html -->
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-personnage.css') }}">
+{% endblock %}
 {% block content %}
 
 <div class="edit-character-container">

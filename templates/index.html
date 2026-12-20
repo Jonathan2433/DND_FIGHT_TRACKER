@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-campagne.css') }}">
+{% endblock %}
 {% block content %}
 
 <div class="dashboard">
@@ -25,16 +28,16 @@
 
         <div class="home-hero__panel">
             <div class="hero-panel-card">
-                <strong>{{ total_campaigns }} campagnes au total</strong>
+                <strong>{{ total_campaigns }} {% if user_is_connected %}vos campagnes{% else %}campagnes au total{% endif %}</strong>
             </div>
             <div class="hero-panel-card">
-                <strong>{{ total_pj }} personnages</strong>
+                <strong>{{ total_pj }} {% if user_is_connected %}vos personnages{% else %}personnages{% endif %}</strong>
             </div>
             <div class="hero-panel-card">
-                <strong>{{ total_users }} joueurs</strong>
+                <strong>{{ total_users }} {% if user_is_connected %}joueurs à vos tables{% else %}joueurs{% endif %}</strong>
             </div>
             <div class="hero-panel-card">
-                <strong>{{ total_combats }} combats</strong>
+                <strong>{{ total_combats }} {% if user_is_connected %}combats de vos campagnes{% else %}combats{% endif %}</strong>
             </div>
         </div>
     </section>

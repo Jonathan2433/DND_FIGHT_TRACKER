@@ -1,5 +1,9 @@
 <!-- templates/campaign/list_campaigns.html -->
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-campagne.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-personnage.css') }}">
+{% endblock %}
 {% block content %}
 
 <div class="dashboard">
@@ -16,6 +20,20 @@
             </a>-->
         </div>
     </div>
+
+    <form method="GET" action="{{ url_for('campaign.list_campaigns') }}" class="campaign-search-form">
+        <label for="campaign-q">Rechercher une campagne par nom :</label>
+        <input id="campaign-q" type="search" name="q" value="{{ search_query or '' }}" placeholder="Nom de la campagne">
+        <label for="campaign-tri">Tri :</label>
+        <select id="campaign-tri" name="tri">
+            <option value="recent" {% if sort_mode != 'nom' %}selected{% endif %}>Plus récentes d'abord</option>
+            <option value="nom" {% if sort_mode == 'nom' %}selected{% endif %}>Nom (A → Z)</option>
+        </select>
+        <button type="submit" class="btn btn-secondary">Rechercher</button>
+        {% if search_query %}
+            <a href="{{ url_for('campaign.list_campaigns') }}" class="btn btn-secondary">Effacer la recherche</a>
+        {% endif %}
+    </form>
 
     <!-- Mes campagnes (où je suis membre ou MJ) -->
     {% if user_campaigns %}

@@ -1,0 +1,86 @@
+{% extends "character2024/step_base.html" %}
+{% block wizard_content %}
+<h2>Étape 3 — Déterminer les caractéristiques</h2>
+{% set bg = backgrounds[draft['step2']['background_id']] %}
+<p>Historique choisi : <strong>{{ bg.nom_fr }}</strong> — augmentations possibles uniquement parmi :
+{% for code in bg.caracteristiques %}{{ ability_labels[code] }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+
+<form method="post" action="{{ url_for('character2024.step3') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" name="action" value="lancer">Lancer les dés (6 × 4d6, garder les 3 meilleurs)</button>
+    {% if rolls %}<p>Résultats lancés : <strong>{{ rolls|join(', ') }}</strong> — assignez chacun de ces résultats à une caractéristique avec la méthode « Jets de dés ».</p>{% endif %}
+</form>
+
+<form method="post" action="{{ url_for('character2024.step3') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset id="field-method">
+        <legend>Méthode de génération</legend>
+        {% if errors.get('method') %}<p role="alert">{{ errors['method'] }}</p>{% endif %}
+        {% for value, label in [('standard', 'Tableau standard (15, 14, 13, 12, 10, 8)'), ('points', 'Achat par points (27 points, valeurs de 8 à 15)'), ('jets', 'Jets de dés (résultats lancés ci-dessus)')] %}
+        <div>
+            <input type="radio" id="method-{{ value }}" name="method" value="{{ value }}"
+                   {% if draft.get('step3', {}).get('method') == value %}checked{% endif %}>
+            <label for="method-{{ value }}">{{ label }}</label>
+        </div>
+        {% endfor %}
+    </fieldset>
+
+    <fieldset id="field-scores">
+        <legend>Valeurs de base (avant augmentations d'historique)</legend>
+        {% if errors.get('scores') %}<p role="alert">{{ errors['scores'] }}</p>{% endif %}
+        {% for code in abilities %}
+        <div>
+            <label for="score-{{ code }}">{{ ability_labels[code] }}</label>
+            <input type="number" id="score-{{ code }}" name="score_{{ code }}" min="3" max="18"
+                   value="{{ draft.get('step3', {}).get('base_scores', {}).get(code, '') }}"
+                   aria-describedby="score-help-{{ code }}">
+            <span id="score-help-{{ code }}">Tableau standard / jets : choisissez parmi les valeurs de la méthode ; achat par points : nombre de 8 à 15 (coûts : 8=0, 9=1, 10=2, 11=3, 12=4, 13=5, 14=7, 15=9).</span>
+        </div>
+        {% endfor %}
+        <p>Valeurs du tableau standard, pour rappel : {{ standard_array|join(', ') }}.</p>
+    </fieldset>
+
+    <fieldset id="field-allocation">
+        <legend>Augmentations d'historique</legend>
+        {% if errors.get('allocation') %}<p role="alert">{{ errors['allocation'] }}</p>{% endif %}
+        <div>
+            <input type="radio" id="bonus-2-1" name="bonus_mode" value="2_1"
+                   {% if draft.get('step3', {}).get('allocation', {}).get('mode') == '2_1' %}checked{% endif %}>
+            <label for="bonus-2-1">+2 à une caractéristique et +1 à une autre (parmi les 3 de l'historique)</label>
+        </div>
+        <div>
+            <label for="plus2">Caractéristique à +2</label>
+            <select id="plus2" name="plus2">
+                <option value="">— Choisir —</option>
+                {% for code in bg.caracteristiques %}
+                <option value="{{ code }}" {% if draft.get('step3', {}).get('allocation', {}).get('plus2') == code %}selected{% endif %}>{{ ability_labels[code] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="plus1">Caractéristique à +1</label>
+            <select id="plus1" name="plus1">
+                <option value="">— Choisir —</option>
+                {% for code in bg.caracteristiques %}
+                <option value="{{ code }}" {% if draft.get('step3', {}).get('allocation', {}).get('plus1') == code %}selected{% endif %}>{{ ability_labels[code] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <input type="radio" id="bonus-1-1-1" name="bonus_mode" value="1_1_1"
+                   {% if draft.get('step3', {}).get('allocation', {}).get('mode') == '1_1_1' %}checked{% endif %}>
+            <label for="bonus-1-1-1">+1 aux trois caractéristiques de l'historique ({% for code in bg.caracteristiques %}{{ ability_labels[code] }}{% if not loop.last %}, {% endif %}{% endfor %})</label>
+        </div>
+    </fieldset>
+
+    {% if draft.get('step3', {}).get('final_scores') %}
+    <h3>Scores finaux calculés par le moteur</h3>
+    <ul>
+        {% for code in abilities %}
+        <li>{{ ability_labels[code] }} : {{ draft['step3']['final_scores'][code] }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <button type="submit">Valider et continuer vers l'alignement</button>
+</form>
+{% endblock %}

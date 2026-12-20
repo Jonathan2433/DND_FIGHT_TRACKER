@@ -1,0 +1,130 @@
+[
+  {
+    "id": "common",
+    "nom_fr": "Commun",
+    "nom_en": "Common",
+    "type": "standard",
+    "imposee": true,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "draconic",
+    "nom_fr": "Drakéide",
+    "nom_en": "Draconic",
+    "type": "standard",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "elvish",
+    "nom_fr": "Elfique",
+    "nom_en": "Elvish",
+    "type": "standard",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "giant",
+    "nom_fr": "Géant",
+    "nom_en": "Giant",
+    "type": "standard",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "gnomish",
+    "nom_fr": "Gnome",
+    "nom_en": "Gnomish",
+    "type": "standard",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "goblin",
+    "nom_fr": "Gobelin",
+    "nom_en": "Goblin",
+    "type": "standard",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "halfling",
+    "nom_fr": "Halfelin",
+    "nom_en": "Halfling",
+    "type": "standard",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "dwarvish",
+    "nom_fr": "Nain",
+    "nom_en": "Dwarvish",
+    "type": "standard",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "orc",
+    "nom_fr": "Orque",
+    "nom_en": "Orc",
+    "type": "standard",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "abyssal",
+    "nom_fr": "Abyssal",
+    "nom_en": "Abyssal",
+    "type": "exotique",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "celestial",
+    "nom_fr": "Céleste",
+    "nom_en": "Celestial",
+    "type": "exotique",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "infernal",
+    "nom_fr": "Infernal",
+    "nom_en": "Infernal",
+    "type": "exotique",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "primordial",
+    "nom_fr": "Primordial",
+    "nom_en": "Primordial",
+    "type": "exotique",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "deep_speech",
+    "nom_fr": "Profond",
+    "nom_en": "Deep Speech",
+    "type": "exotique",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "sylvan",
+    "nom_fr": "Sylvestre",
+    "nom_en": "Sylvan",
+    "type": "exotique",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  },
+  {
+    "id": "undercommon",
+    "nom_fr": "Commun des profondeurs",
+    "nom_en": "Undercommon",
+    "type": "exotique",
+    "imposee": false,
+    "source": "srd_5.2.1"
+  }
+]

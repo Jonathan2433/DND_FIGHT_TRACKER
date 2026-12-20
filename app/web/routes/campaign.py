@@ -54,6 +54,11 @@ def view_campaign(campaign_id):
         flash('Campagne non trouvée ou accès interdit.', 'error')
         return redirect(url_for('main.index'))
 
+    # Refonte lot 1 : ouvrir une campagne la rend « active » (contexte de
+    # navigation et fil d'Ariane).
+    from app.utils.campaign_context import set_active_campaign
+    set_active_campaign(g.current_user, campaign.id)
+
     # Récupérer les membres
     members = CampaignMember.query.filter_by(campaign_id=campaign_id).all()
 
@@ -91,6 +96,20 @@ def view_campaign(campaign_id):
     inspiration_logs = CampaignInspirationLog.query.filter_by(
         campaign_id=campaign.id
     ).order_by(CampaignInspirationLog.created_at.desc()).limit(20).all()
+
+    # Onglets rendus côté serveur (refonte lot 1) : ?onglet= valide ou défaut.
+    valid_tabs = ('apercu', 'arcs', 'episodes', 'combats', 'personnages', 'journal')
+    active_tab = request.args.get('onglet', 'apercu')
+    if active_tab not in valid_tabs:
+        active_tab = 'apercu'
+
+    campaign_combats = Combat.query.filter_by(campaign_id=campaign_id).order_by(
+        Combat.created_at.desc()
+    ).all()
+
+    journal_entries = CampaignInspirationLog.query.filter_by(
+        campaign_id=campaign.id
+    ).order_by(CampaignInspirationLog.created_at.desc()).limit(50).all()
 
     # PJ du joueur courant pouvant être ajoutés à cette campagne
     available_player_pjs = []
@@ -141,7 +160,10 @@ def view_campaign(campaign_id):
         inspiration_logs=inspiration_logs,
         available_player_pjs=available_player_pjs,
         player_campaign_pjs=player_campaign_pjs,
-        visible_campaign_pnjs=visible_campaign_pnjs
+        visible_campaign_pnjs=visible_campaign_pnjs,
+        active_tab=active_tab,
+        campaign_combats=campaign_combats,
+        journal_entries=journal_entries
     )
 
 
@@ -468,25 +490,48 @@ def list_campaigns():
     """Lister toutes les campagnes - Accessible à tous"""
     from flask import session
 
+    # Recherche par nom et tri (refonte lot 1), sans changement de périmètre.
+    search_query = (request.args.get('q') or '').strip()
+    sort_mode = request.args.get('tri') or 'recent'
+    if sort_mode not in ('recent', 'nom'):
+        sort_mode = 'recent'
+
+    def _filter_and_sort(campaign_list):
+        result = list(campaign_list or [])
+        if search_query:
+            needle = search_query.lower()
+            result = [c for c in result if needle in (c.name or '').lower()]
+        if sort_mode == 'nom':
+            result.sort(key=lambda c: (c.name or '').lower())
+        else:
+            result.sort(key=lambda c: c.created_at or datetime.min, reverse=True)
+        return result
+
     # Si connecté : ses campagnes + campagnes publiques disponibles
     if 'user_id' in session:
-        user_campaigns = g.current_user.get_campaigns()
+        user_campaigns = _filter_and_sort(g.current_user.get_campaigns())
 
         # Campagnes publiques où il peut demander à rejoindre
-        available_campaigns = CampaignService.get_public_campaigns_for_user(g.current_user.id)
+        available_campaigns = _filter_and_sort(
+            CampaignService.get_public_campaigns_for_user(g.current_user.id)
+        )
 
         return render_template(
             'campaign/list_campaigns.html',
             user_campaigns=user_campaigns,
-            public_campaigns=available_campaigns
+            public_campaigns=available_campaigns,
+            search_query=search_query,
+            sort_mode=sort_mode
         )
 
     # Si non connecté : seulement campagnes publiques
     else:
-        public_campaigns = CampaignService.get_public_campaigns()
+        public_campaigns = _filter_and_sort(CampaignService.get_public_campaigns())
         return render_template(
             'campaign/public_campaigns.html',
-            public_campaigns=public_campaigns
+            public_campaigns=public_campaigns,
+            search_query=search_query,
+            sort_mode=sort_mode
         )
 
 
@@ -691,3 +736,23 @@ def cancel_campaign_session(campaign_id, session_id):
 
     flash('Session annulée.', 'success')
     return redirect(url_for('campaign.view_campaign', campaign_id=campaign_id))
+
+
+@bp.route('/<int:campaign_id>/activer-contexte', methods=['POST'])
+@login_required
+def activer_contexte_campagne(campaign_id):
+    """Refonte lot 1 : poser la campagne active (sélecteur de navigation).
+
+    Seule URL ajoutée par le lot 1. Contrôle d'accès identique à la fiche
+    campagne ; redirige vers la page d'origine (next) ou la fiche campagne.
+    """
+    from app.utils.campaign_context import set_active_campaign
+
+    campaign = set_active_campaign(g.current_user, campaign_id)
+    if campaign is None:
+        flash('Campagne non trouvée ou accès interdit.', 'error')
+        return redirect(url_for('main.index'))
+    next_url = request.form.get('next') or request.args.get('next') or ''
+    if next_url.startswith('/') and not next_url.startswith('//'):
+        return redirect(next_url)
+    return redirect(url_for('campaign.view_campaign', campaign_id=campaign.id))

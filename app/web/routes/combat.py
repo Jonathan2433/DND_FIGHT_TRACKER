@@ -1,10 +1,12 @@
 """Routes pour la gestion des combats"""
-from flask import Blueprint, render_template, request, redirect, url_for, jsonify, g, flash, current_app
+from flask import Blueprint, render_template, request, redirect, url_for, jsonify, g, flash, current_app, session
 
 from app.application.use_cases import CombatService, CombatantService, GroupService, TemplateService, NotificationService, EmailService
 from app.models import Combat, CharacterTemplate, EncounterTemplate, CampaignMember, User
 from app.domain.policies import CombatPolicy, EncounterTemplatePolicy
 from app.utils import CONDITIONS_LIST, CONDITIONS_DESCRIPTIONS, MONSTER_TEMPLATES, get_initiative_order, get_current_actor
+from app.utils.constants import CONCENTRATION_MARKER, CONCENTRATION_DESCRIPTION
+from flask_socketio import emit as socketio_emit
 from werkzeug.utils import secure_filename
 from uuid import uuid4
 from urllib.parse import urlparse
@@ -185,6 +187,8 @@ def view_combat(combat_id):
         group_condition_states=combat_data['group_condition_states'],
         conditions_list=CONDITIONS_LIST,
         conditions_descriptions=CONDITIONS_DESCRIPTIONS,
+        concentration_marker=CONCENTRATION_MARKER,
+        concentration_description=CONCENTRATION_DESCRIPTION,
         MONSTER_TEMPLATES=MONSTER_TEMPLATES,
         character_templates=character_templates,
         encounter_templates=encounter_templates,
@@ -610,4 +614,101 @@ def broadcast_combat_update(combat_id):
         'combat_update',
         {'combat_id': combat_id},
         room=f'combat_{combat_id}'
+    )
+
+
+# =====================
+# REFONTE LOT 4 — Battle map canvas : déplacement de token en DIFF
+# =====================
+
+def _persist_single_token_position(combat, token_id, x, y):
+    """Persister la position d'UN seul token dans battlemap_tokens_json.
+
+    Format inchangé : {"<combatant_id>": {"x": <0-100>, "y": <0-100>}}
+    (pourcentages relatifs au plateau, comme l'ancien rendu DOM).
+    """
+    tokens = _parse_battlemap_tokens(combat.battlemap_tokens_json)
+    tokens[str(token_id)] = {
+        'x': max(0.0, min(100.0, float(x))),
+        'y': max(0.0, min(100.0, float(y))),
+    }
+    combat.battlemap_tokens_json = json.dumps(tokens)
+
+    from app.extensions import db
+    db.session.commit()
+    return tokens[str(token_id)]
+
+
+@socketio.on('battlemap_token_moved')
+def handle_battlemap_token_moved(data):
+    """Déplacement d'un token depuis le canvas (refonte lot 4).
+
+    Reçoit le DIFF du seul token déplacé : {combat_id, token_id, x, y}.
+    Persiste ce token puis relaie le même diff aux autres clients de la
+    room du combat (événement 'battlemap_token_moved', broadcast sans
+    l'émetteur) — aucun rechargement de l'état complet.
+
+    Droits inchangés par rapport aux routes HTTP existantes :
+    - le MJ (CombatPolicy.can_manage) peut déplacer n'importe quel token ;
+    - un joueur ne peut déplacer que SON token, et seulement pendant
+      son tour (mêmes règles que POST /battlemap/player-token).
+    En cas de refus ou de payload invalide : aucun message d'erreur
+    détaillé n'est renvoyé au client, le détail part dans le log serveur.
+    """
+    try:
+        payload = data or {}
+        combat_id = int(payload.get('combat_id'))
+        token_id = int(payload.get('token_id'))
+        x = float(payload.get('x'))
+        y = float(payload.get('y'))
+    except (TypeError, ValueError, AttributeError):
+        current_app.logger.warning('battlemap_token_moved: payload invalide: %r', data)
+        return
+
+    user_id = session.get('user_id')
+    if not user_id:
+        current_app.logger.warning('battlemap_token_moved: session anonyme, diff ignoré')
+        return
+
+    from app.application.use_cases.auth_service import AuthService
+    user = AuthService.get_user_by_id(user_id)
+    combat = Combat.query.get(combat_id)
+    if not user or not combat:
+        current_app.logger.warning(
+            'battlemap_token_moved: utilisateur ou combat introuvable (user=%s, combat=%s)',
+            user_id, combat_id,
+        )
+        return
+
+    if CombatPolicy.can_manage(user, combat):
+        allowed = True
+    elif CombatPolicy.can_view_player(user, combat):
+        current_actor = get_current_actor(combat)
+        allowed = (
+            token_id in _get_player_controlled_combatant_ids(combat, user)
+            and current_actor is not None
+            and current_actor.id == token_id
+        )
+    else:
+        allowed = False
+
+    if not allowed:
+        current_app.logger.warning(
+            'battlemap_token_moved: déplacement refusé (user=%s, combat=%s, token=%s)',
+            user_id, combat_id, token_id,
+        )
+        return
+
+    position = _persist_single_token_position(combat, token_id, x, y)
+    socketio_emit(
+        'battlemap_token_moved',
+        {
+            'combat_id': combat_id,
+            'token_id': token_id,
+            'x': position['x'],
+            'y': position['y'],
+        },
+        room=f'combat_{combat_id}',
+        broadcast=True,
+        include_self=False,
     )

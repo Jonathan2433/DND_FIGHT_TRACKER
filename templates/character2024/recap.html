@@ -1,0 +1,59 @@
+{% extends "character2024/step_base.html" %}
+{% block wizard_content %}
+<h2>Récapitulatif — fiche calculée par le moteur de règles 2024</h2>
+{% set class_entry = classes[draft['step1']['class_id']] %}
+{% set bg = backgrounds[draft['step2']['background_id']] %}
+{% set sp = species_all[draft['step2']['species_id']] %}
+<ul>
+    <li><strong>Nom :</strong> {{ draft['step5']['name'] }}</li>
+    <li><strong>Classe :</strong> {{ class_entry.nom_fr }} (niveau {{ sheet.niveau }})</li>
+    <li><strong>Historique :</strong> {{ bg.nom_fr }} — don d'origine : {{ bg.don_origine.nom_fr or bg.don_origine.nom_en }}</li>
+    <li><strong>Espèce :</strong> {{ sp.nom_fr }}{% if draft['step2']['lineage'] %} ({{ draft['step2']['lineage'] }}){% endif %}</li>
+    <li><strong>Alignement :</strong> {{ draft['step4']['alignment'] }}</li>
+    <li><strong>PV maximum :</strong> {{ sheet.pv_max }} — <strong>Dés de vie :</strong> {{ sheet.des_de_vie }}</li>
+    <li><strong>CA sans armure :</strong> {{ sheet.ca_sans_armure }} — <strong>Initiative :</strong> {{ '%+d'|format(sheet.initiative) }} — <strong>Perception passive :</strong> {{ sheet.perception_passive }}</li>
+    <li><strong>Bonus de maîtrise :</strong> +{{ sheet.bonus_maitrise }} — <strong>Vitesse :</strong> {{ sheet.vitesse_pi }} pi — <strong>Vision dans le noir :</strong> {% if sheet.vision_dans_le_noir_pi %}{{ sheet.vision_dans_le_noir_pi }} pi{% else %}aucune{% endif %}</li>
+</ul>
+
+<h3>Caractéristiques finales</h3>
+<ul>
+    {% for code in abilities %}
+    <li>{{ ability_labels[code] }} : {{ sheet.scores[code] }} (modificateur {{ '%+d'|format(sheet.modificateurs[code]) }})</li>
+    {% endfor %}
+</ul>
+
+<h3>Sauvegardes</h3>
+<ul>
+    {% for code in abilities %}
+    <li>{{ ability_labels[code] }} : {{ '%+d'|format(sheet.sauvegardes[code].total) }}{% if sheet.sauvegardes[code].maitrise %} (maîtrisée){% endif %}</li>
+    {% endfor %}
+</ul>
+
+<h3>Compétences maîtrisées</h3>
+<ul>
+    {% for name in sheet.competences_maitrisees %}
+    <li>{{ name }} : {{ '%+d'|format(sheet.competences[name].total) }}</li>
+    {% endfor %}
+</ul>
+
+{% if sheet.incantation %}
+<h3>Incantation</h3>
+<ul>
+    <li>DD de sauvegarde des sorts : {{ sheet.incantation.dd }}</li>
+    <li>Bonus d'attaque de sort : {{ '%+d'|format(sheet.incantation.attaque) }}</li>
+    <li>Sorts mineurs : {{ sheet.incantation.quotas.sorts_mineurs_niv1 }} — Sorts préparés : {{ sheet.incantation.quotas.sorts_prepares_niv1 }} — Emplacements : {{ sheet.incantation.quotas.emplacements_niv1 }} ({{ sheet.incantation.quotas.type_emplacements }})</li>
+    {% if sheet.incantation.quotas.grimoire_taille %}<li>Grimoire : {{ sheet.incantation.quotas.grimoire_taille }} sorts</li>{% endif %}
+    {% if sheet.incantation.quotas.sorts_toujours_prepares %}<li>Toujours préparés (hors quota) : {{ sheet.incantation.quotas.sorts_toujours_prepares|join(', ') }}</li>{% endif %}
+</ul>
+{% endif %}
+
+<h3>Trace des règles appliquées</h3>
+<ol>
+    {% for line in sheet.trace %}<li>{{ line }}</li>{% endfor %}
+</ol>
+
+<form method="post" action="{{ url_for('character2024.recap') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Créer le personnage</button>
+</form>
+{% endblock %}

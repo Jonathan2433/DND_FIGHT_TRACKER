@@ -1,0 +1,49 @@
+{% extends "character2024/step_base.html" %}
+{% block wizard_content %}
+<h2>Étape 1 — Choisir une classe</h2>
+<form method="post" action="{{ url_for('character2024.step1') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset id="field-class_id">
+        <legend>Classe (1 parmi 12)</legend>
+        {% if errors.get('class_id') %}<p role="alert">{{ errors['class_id'] }}</p>{% endif %}
+        {% for class_id, c in classes.items() %}
+        <div>
+            <input type="radio" id="class-{{ class_id }}" name="class_id" value="{{ class_id }}"
+                   {% if draft.get('step1', {}).get('class_id') == class_id %}checked{% endif %}>
+            <label for="class-{{ class_id }}">
+                <strong>{{ c.nom_fr }}</strong> — dé de vie d{{ c.de_de_vie }},
+                caractéristique(s) : {% for code in c.caracteristiques_principales %}{{ ability_labels[code] }}{% if not loop.last %}, {% endif %}{% endfor %},
+                sauvegardes : {% for code in c.sauvegardes %}{{ ability_labels[code] }}{% if not loop.last %}, {% endif %}{% endfor %}
+                — or « tout-or » : {{ c.or_depart_po }} po
+                (source : {{ c.source }})
+            </label>
+            <fieldset id="field-skill_choices">
+                <legend>Compétences de {{ c.nom_fr }} — {{ c.competences.nombre }} à choisir</legend>
+                {% for skill in c.competences.liste %}
+                <div>
+                    <input type="checkbox" id="skill-{{ class_id }}-{{ loop.index }}" name="skill_{{ class_id }}" value="{{ skill }}"
+                           {% if skill in draft.get('step1', {}).get('skill_choices', []) %}checked{% endif %}>
+                    <label for="skill-{{ class_id }}-{{ loop.index }}">{{ skill }}</label>
+                </div>
+                {% endfor %}
+            </fieldset>
+            {% if c.maitrise_armes_niv1 %}
+            <fieldset id="field-weapon_masteries">
+                <legend>Maîtrises d'armes de {{ c.nom_fr }} — {{ c.maitrise_armes_niv1 }} arme(s) à déclarer</legend>
+                {% for i in range(1, c.maitrise_armes_niv1 + 1) %}
+                <div>
+                    <label for="weapon-{{ class_id }}-{{ i }}">Arme {{ i }} (nom libre)</label>
+                    <input type="text" id="weapon-{{ class_id }}-{{ i }}" name="weapon_{{ class_id }}_{{ i }}"
+                           value="{{ draft.get('step1', {}).get('weapon_masteries', [''])[i - 1] if draft.get('step1', {}).get('weapon_masteries') and draft.get('step1', {}).get('weapon_masteries')|length >= i else '' }}">
+                </div>
+                {% endfor %}
+            </fieldset>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </fieldset>
+    {% if errors.get('skill_choices') %}<p role="alert">{{ errors['skill_choices'] }}</p>{% endif %}
+    {% if errors.get('weapon_masteries') %}<p role="alert">{{ errors['weapon_masteries'] }}</p>{% endif %}
+    <button type="submit">Continuer vers l'origine</button>
+</form>
+{% endblock %}

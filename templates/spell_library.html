@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/espace-bibliotheque.css') }}">
+{% endblock %}
 
 {% block title %}
     {% if page_mode == 'favorites' %}

@@ -5,9 +5,11 @@ This layer centralizes HTTP blueprint registration.
 
 from . import main, combat, combatant, group, template, summary, xp
 from . import auth, campaign, story_arc, episode, pnj, notification, admin
+from . import character2024
 
 BLUEPRINTS = [
     main.bp,
+    character2024.bp,
     combat.bp,
     combatant.bp,
     group.bp,

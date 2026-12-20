@@ -88,19 +88,83 @@ def create_app(config_name='default'):
         if current_user:
             from app.application.use_cases.notification_service import NotificationService
             unread_notifications_count = NotificationService.unread_count(current_user.id)
-            header_notifications = NotificationService.list_user_notifications(current_user.id, limit=6)
+            raw_notifications = NotificationService.list_user_notifications(current_user.id, limit=12)
+            # Déduplication à l'affichage (refonte lot 1) : le panneau montrait
+            # parfois deux fois la même notification (même titre, même message,
+            # même horodatage). On ne masque que les doublons stricts.
+            seen = set()
+            header_notifications = []
+            for notif in raw_notifications:
+                key = (notif.title, notif.message, notif.created_at)
+                if key in seen:
+                    continue
+                seen.add(key)
+                header_notifications.append(notif)
+                if len(header_notifications) >= 6:
+                    break
+
+        # Campagne active (refonte lot 1) : contexte de navigation, revérifié
+        # à chaque requête par le contrôle d'accès du service campagne.
+        campagne_active = None
+        nav_campaigns = []
+        if current_user:
+            try:
+                from app.utils.campaign_context import get_active_campaign
+                campagne_active = get_active_campaign(current_user)
+            except Exception:
+                campagne_active = None
+            try:
+                nav_campaigns = current_user.get_campaigns()[:10]
+            except Exception:
+                nav_campaigns = []
 
         return dict(
             current_user=current_user,
             unread_notifications_count=unread_notifications_count,
             header_notifications=header_notifications,
+            campagne_active=campagne_active,
+            nav_campaigns=nav_campaigns,
         )
 
     register_blueprints(app)
     register_socketio_events()
     register_cli_commands(app)
+    register_error_handlers(app)
 
     return app
+
+
+def register_error_handlers(app):
+    """Pages d'erreur dans le thème de l'application (refonte lot 1).
+
+    Avant ce correctif, les 404/500 affichaient les pages brutes de Flask,
+    hors thème, et la 500 pouvait laisser fuiter des détails techniques.
+    Ici : message humain, aucun détail interne, retour vers l'accueil.
+    """
+    from flask import render_template
+
+    def _render_error(template_name, status_code):
+        try:
+            return render_template(template_name), status_code
+        except Exception:
+            app.logger.exception("Echec du rendu de la page d'erreur %s", status_code)
+            return (
+                "<h1>ExalQuest</h1><p>Une erreur est survenue. "
+                "<a href=\"/\">Retour à l'accueil</a></p>"
+            ), status_code
+
+    @app.errorhandler(403)
+    def forbidden(_error):
+        return _render_error('errors/403.html', 403)
+
+    @app.errorhandler(404)
+    def not_found(_error):
+        return _render_error('errors/404.html', 404)
+
+    @app.errorhandler(500)
+    def internal_error(error):
+        app.logger.exception("Erreur interne: %s", error)
+        return _render_error('errors/500.html', 500)
 
 
 def register_blueprints(app):

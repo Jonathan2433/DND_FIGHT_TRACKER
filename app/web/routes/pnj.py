@@ -110,7 +110,8 @@ def create_pnj(campaign_id):
             return redirect(url_for('campaign.view_campaign', campaign_id=campaign_id))
 
         except Exception as e:
-            flash(f'Erreur lors de la création : {str(e)}', 'error')
+            current_app.logger.exception('Echec creation PNJ')
+            flash('Erreur lors de la création. Réessayez.', 'error')
 
     return render_template('pnj/create_pnj.html', campaign=campaign, arcs=arcs)
 
@@ -149,7 +150,8 @@ def toggle_share_pnj(pnj_id):
         return redirect(url_for('pnj.list_campaign_pnjs', campaign_id=pnj.campaign_id))
 
     except Exception as e:
-        flash(f'Erreur lors de la modification : {str(e)}', 'error')
+        current_app.logger.exception('Echec modification PNJ')
+        flash('Erreur lors de la modification. Réessayez.', 'error')
         return redirect(url_for('main.index'))
 
 
@@ -253,7 +255,8 @@ def edit_pnj(pnj_id):
             return redirect(url_for('template.character_profile', id=pnj_id))
 
         except Exception as e:
-            flash(f'Erreur lors de la modification : {str(e)}', 'error')
+            current_app.logger.exception('Echec modification PNJ')
+            flash('Erreur lors de la modification. Réessayez.', 'error')
 
     return render_template('pnj/edit_pnj.html', pnj=pnj, campaign=pnj.campaign)
 
@@ -306,7 +309,8 @@ def delete_pnj(pnj_id):
         return redirect(url_for('pnj.list_campaign_pnjs', campaign_id=campaign_id))
 
     except Exception as e:
-        flash(f'Erreur lors de la suppression : {str(e)}', 'error')
+        current_app.logger.exception('Echec suppression PNJ')
+        flash('Erreur lors de la suppression. Réessayez.', 'error')
         return redirect(url_for('template.character_profile', id=pnj_id))
 
 
@@ -338,7 +342,8 @@ def change_pnj_visibility(pnj_id):
         return redirect(url_for('pnj.list_campaign_pnjs', campaign_id=pnj.campaign_id))
 
     except Exception as e:
-        flash(f'Erreur lors de la modification : {str(e)}', 'error')
+        current_app.logger.exception('Echec modification PNJ')
+        flash('Erreur lors de la modification. Réessayez.', 'error')
         return redirect(url_for('template.character_profile', id=pnj_id))
 
 @bp.route('/campaign/<int:campaign_id>/pj/<int:pj_id>/private_notes', methods=['GET', 'POST'])
@@ -373,7 +378,8 @@ def manage_private_notes(campaign_id, pj_id):
             return redirect(url_for('campaign.view_campaign', campaign_id=campaign_id))
 
         except Exception as e:
-            flash(f'Erreur lors de la sauvegarde : {str(e)}', 'error')
+            current_app.logger.exception('Echec sauvegarde notes PNJ')
+            flash('Erreur lors de la sauvegarde. Réessayez.', 'error')
 
     return render_template('pnj/private_notes.html',
                            campaign=campaign,
@@ -411,4 +417,5 @@ def quick_private_notes(campaign_id):
         })
 
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        current_app.logger.exception('Echec requete PNJ')
+        return jsonify({'error': 'Erreur interne. Réessayez.'}), 500

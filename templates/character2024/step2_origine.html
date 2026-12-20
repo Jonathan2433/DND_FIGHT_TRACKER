@@ -1,0 +1,84 @@
+{% extends "character2024/step_base.html" %}
+{% block wizard_content %}
+<h2>Étape 2 — Déterminer l'origine</h2>
+<form method="post" action="{{ url_for('character2024.step2') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset id="field-background_id">
+        <legend>Historique</legend>
+        {% if errors.get('background_id') %}<p role="alert">{{ errors['background_id'] }}</p>{% endif %}
+        {% for bg_id, b in backgrounds.items() %}
+        <div>
+            <input type="radio" id="bg-{{ bg_id }}" name="background_id" value="{{ bg_id }}"
+                   {% if draft.get('step2', {}).get('background_id') == bg_id %}checked{% endif %}>
+            <label for="bg-{{ bg_id }}"><strong>{{ b.nom_fr }}</strong> (source : {{ b.source }})</label>
+            <ul>
+                <li>Augmentations : +2/+1 ou +1/+1/+1 parmi {% for code in b.caracteristiques %}{{ ability_labels[code] }}{% if not loop.last %}, {% endif %}{% endfor %}</li>
+                <li>Don d'origine : {{ b.don_origine.nom_fr or b.don_origine.nom_en }}</li>
+                <li>Compétences : {% if b.competences %}{{ b.competences|join(', ') }}{% else %}non renseignées (voir todo des données){% endif %}</li>
+                <li>Outil : {{ b.outil_fr or 'non renseigné (voir todo des données)' }}</li>
+                <li>Équipement : paquetage d'historique ou 50 po</li>
+            </ul>
+            {% if b.todo %}<p><em>Point à vérifier : {{ b.todo }}</em></p>{% endif %}
+        </div>
+        {% endfor %}
+    </fieldset>
+
+    <fieldset id="field-species_id">
+        <legend>Espèce</legend>
+        {% if errors.get('species_id') %}<p role="alert">{{ errors['species_id'] }}</p>{% endif %}
+        {% for sp_id, s in species_all.items() %}
+        <div>
+            <input type="radio" id="sp-{{ sp_id }}" name="species_id" value="{{ sp_id }}"
+                   {% if draft.get('step2', {}).get('species_id') == sp_id %}checked{% endif %}>
+            <label for="sp-{{ sp_id }}">
+                <strong>{{ s.nom_fr }}</strong> — taille {{ s.taille }}, vitesse {{ s.vitesse_pi }} pi,
+                vision dans le noir : {% if s.vision_dans_le_noir_pi %}{{ s.vision_dans_le_noir_pi }} pi{% else %}aucune{% endif %}
+                (source : {{ s.source }})
+            </label>
+            <ul>
+                {% for t in s.traits %}<li>{{ t.nom_fr }} : {{ t.description_fr }}</li>{% endfor %}
+            </ul>
+            {% if s.lignee %}
+            <div id="field-lineage">
+                <label for="lineage-{{ sp_id }}">{{ s.lignee.type }} (obligatoire pour {{ s.nom_fr }})</label>
+                <select id="lineage-{{ sp_id }}" name="lineage_{{ sp_id }}">
+                    <option value="">— Choisir —</option>
+                    {% for opt in s.lignee.options %}
+                    {% set opt_name = opt.nom if opt is mapping else opt %}
+                    <option value="{{ opt_name }}" {% if draft.get('step2', {}).get('lineage') == opt_name %}selected{% endif %}>{{ opt_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% if errors.get('lineage') %}<p role="alert">{{ errors['lineage'] }}</p>{% endif %}
+    </fieldset>
+
+    <fieldset id="field-languages">
+        <legend>Langues</legend>
+        <p>Langue imposée : <strong>Commun</strong>. Choisissez exactement 2 langues supplémentaires, distinctes.</p>
+        {% if errors.get('languages') %}<p role="alert">{{ errors['languages'] }}</p>{% endif %}
+        {% for lang in languages if not lang.imposee %}
+        <div>
+            <input type="checkbox" id="lang-{{ lang.id }}" name="language" value="{{ lang.id }}"
+                   {% if lang.id in draft.get('step2', {}).get('languages', []) %}checked{% endif %}>
+            <label for="lang-{{ lang.id }}">{{ lang.nom_fr }}{% if lang.type == 'exotique' %} (exotique){% endif %}</label>
+        </div>
+        {% endfor %}
+    </fieldset>
+
+    <div id="field-bonus_skill">
+        <label for="bonus_skill">Compétence bonus de l'Humain (trait Compétent — uniquement si l'espèce choisie est Humain)</label>
+        <select id="bonus_skill" name="bonus_skill">
+            <option value="">— Aucune / non applicable —</option>
+            {% for skill in all_skills %}
+            <option value="{{ skill }}" {% if draft.get('step2', {}).get('bonus_skill') == skill %}selected{% endif %}>{{ skill }}</option>
+            {% endfor %}
+        </select>
+        {% if errors.get('bonus_skill') %}<p role="alert">{{ errors['bonus_skill'] }}</p>{% endif %}
+    </div>
+
+    <button type="submit">Continuer vers les caractéristiques</button>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "character2024/step_base.html" %}
+{% block wizard_content %}
+<h2>Étape 4 — Choisir un alignement</h2>
+<p>L'alignement n'a aucun effet mécanique général au niveau 1.</p>
+<form method="post" action="{{ url_for('character2024.step4') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset id="field-alignment">
+        <legend>Alignement (les 9 alignements, dont Neutre)</legend>
+        {% if errors.get('alignment') %}<p role="alert">{{ errors['alignment'] }}</p>{% endif %}
+        {% for alignment in alignments %}
+        <div>
+            <input type="radio" id="align-{{ loop.index }}" name="alignment" value="{{ alignment }}"
+                   {% if draft.get('step4', {}).get('alignment') == alignment %}checked{% endif %}>
+            <label for="align-{{ loop.index }}">{{ alignment }}</label>
+        </div>
+        {% endfor %}
+    </fieldset>
+    <button type="submit">Continuer vers les détails</button>
+</form>
+{% endblock %}
