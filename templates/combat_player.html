@@ -185,8 +185,10 @@
                             {% set ratio = c.hp_current / c.hp_max %}
                             {% if ratio > 0.75 %}
                                 🟢 En pleine forme
-                            {% elif ratio > 0.4 %}
+                            {% elif ratio > 0.5 %}
                                 🟡 Blessé
+                            {% elif ratio > 0.25 %}
+                                🟠 Ensanglanté
                             {% elif ratio > 0.1 %}
                                 🟠 Gravement blessé
                             {% else %}
@@ -208,6 +210,15 @@
             </div>
             {% endfor %}
         </div>
+    </div>
+
+    <!-- Lot D (2026-12-22) : journal de combat en direct -->
+    <section class="card combat-log-panel" aria-label="Journal de combat">
+        <h3>📜 Journal de combat</h3>
+        <ol id="combat-log-list" class="combat-log-list">
+            <li class="combat-log-empty">En attente des premiers événements…</li>
+        </ol>
+    </section>
     </div>
 
     <!-- ✅ Initiative simplifiée à droite seulement -->
@@ -238,7 +249,7 @@
                         {% if p.conditions %}
                             {% for cond in p.conditions.split(",") %}
                                 {% if cond.strip() %}
-                                    <span class="init-condition-dot" title="{{ cond.strip() }}">●</span>
+                                    <span class="init-condition-tag">{{ cond.strip() }}</span>
                                 {% endif %}
                             {% endfor %}
                         {% endif %}
@@ -251,133 +262,48 @@
     </div>
 </div>
 
-<!-- ✅ Mode HUD avec barre PJ en bas -->
-<div id="hud-overlay" class="hud-fullscreen-container inl-combat-002">
-    <!-- Capture d'écran en arrière-plan -->
-    <video id="hud-background-video" class="hud-background" autoplay muted></video>
-
-    <!-- HUD overlay -->
-    <div class="simplified-hud-overlay">
-        <!-- Header -->
-        <div class="hud-header">
-            <div class="hud-combat-title">{{ combat.name }} — Round <span id="hud-round">{{ combat.round }}</span></div>
-            {% if combat.has_started %}
-            <div class="hud-chronos">
-                ⏱ <span id="hud-combat-time">00:00</span> |
-                🔁 <span id="hud-round-time">00:00</span> |
-                🎯 <span id="hud-turn-time">00:00</span>
-            </div>
-            {% endif %}
-        </div>
-
-        <!-- Initiative simplifiée HUD -->
-        <div class="hud-simple-initiative">
-            <h4>🎯 Initiative</h4>
-            <div id="hud-simple-list" class="hud-simple-list">
-                {% for p in combatants %}
-                <div class="hud-simple-card {% if p == current_actor %}active{% endif %}" data-combatant-id="{{ p.id }}">
-                    <span class="hud-name">{{ p.name }}</span>
-                    <div class="hud-icons">
-                        {% if p.is_dead %}💀
-                        {% elif p.has_fled %}🏃
-                        {% elif p.type != "PJ" %}
-                            {% set ratio = p.hp_current / p.hp_max %}
-                            {% if ratio > 0.75 %}🟢
-                            {% elif ratio > 0.4 %}🟡
-                            {% elif ratio > 0.1 %}🟠
-                            {% else %}🔴{% endif %}
-                        {% endif %}
-                        {% if p.conditions %}
-                            {% for cond in p.conditions.split(",") %}
-                                {% if cond.strip() %}<span class="hud-cond-dot" title="{{ cond.strip() }}">●</span>{% endif %}
-                            {% endfor %}
-                        {% endif %}
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-
-        <!-- Barre PJ en bas de l'écran -->
-        <div class="pj-bottom-bar">
-            <h4>🧙‍♂️ Personnages Joueurs</h4>
-            <div class="pj-portraits-container">
-                {% for c in combatants %}
-                    {% if c.type == "PJ" %}
-                    <div class="pj-portrait {% if c == current_actor %}pj-active{% endif %} {% if c.is_dead %}pj-dead{% endif %} {% if c.has_fled %}pj-fled{% endif %}">
-                        <!-- ✅ MODIFICATION ICI -->
-                        <div class="pj-portrait-frame {% if c.notes %}has-image{% else %}no-image{% endif %}">
-                            {% if c.notes %}
-                                <img src="{{ c.notes if c.notes and c.notes.startswith('http') else url_for('static', filename='uploads/' + c.notes) }}"
-                                     alt="{{ c.name }}" class="hud-pj-img">
-                            {% else %}
-                                <div class="pj-avatar">
-                                    {{ c.name[:2]|upper }}
-                                </div>
-                            {% endif %}
-
-                            {% if c == current_actor %}
-                                <div class="pj-turn-indicator"></div>
-                            {% endif %}
-                        </div>
-
-                        <div class="pj-name">{{ c.name }}{% if c.is_dead %} <span class="pj-name-status">💀 Mort</span>{% elif c.has_fled %} <span class="pj-name-status">🏃 En fuite</span>{% endif %}</div>
-                        <div class="pj-ac">CA {{ c.ac_total }} (base {{ c.ac_base }}{% if c.ac_bonus > 0 %} + {{ c.ac_bonus }} temp{% elif c.ac_bonus < 0 %} - {{ -c.ac_bonus }} temp{% endif %})</div>
-
-                        <div class="pj-hp-container">
-                            {% set ratio = c.hp_current / c.hp_max %}
-                            <div class="pj-hp-bar">
-                                <div class="pj-hp-fill js-width {% if ratio > 0.6 %}hp-green{% elif ratio > 0.3 %}hp-yellow{% elif ratio > 0.1 %}hp-orange{% else %}hp-red{% endif %}"
-                                     style="width:{{ (ratio * 100)|round(1) }}%"></div>
-
-                                {% if c.temp_hp > 0 %}
-                                    <div class="pj-temp-hp js-width"
-                                         style="width:{{ ((c.temp_hp / c.hp_max) * 100)|round(1) }}%"></div>
-                                {% endif %}
-                            </div>
-
-                            <div class="pj-hp-text">
-                                {{ c.hp_current }}/{{ c.hp_max }}
-                                {% if c.temp_hp > 0 %}(+{{ c.temp_hp }}){% endif %}
-                            </div>
-                        </div>
-
-
-                        {% if c.conditions %}
-                            <div class="pj-conditions">
-                                {% for cond in c.conditions.split(",") %}
-                                    {% if cond.strip() %}
-                                        <span class="pj-condition-tag">{{ cond.strip() }}</span>
-                                    {% endif %}
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                    </div>
-                    {% endif %}
-                {% endfor %}
-            </div>
-        </div>
-
-        <!-- Contrôles HUD -->
-        <div class="hud-controls">
-            <button class="hud-btn" onclick="exitHudMode()">📱 Vue Normale</button>
-            <button class="hud-btn hud-btn-danger" onclick="stopCapture()">⏹️ Arrêter</button>
-        </div>
-    </div>
+<!-- Lot D (2026-12-22) : le mode HUD/capture est sorti de la vue joueur
+     (fonction de diffusion, réservée à une future page MJ dédiée). -->
+<!-- ✅ Boutons flottants (CORRIGER le problème de clic) -->
+<!-- Lot D : bannière de tour -->
+<div id="my-turn-banner" class="my-turn-banner" hidden role="alert">
+    🎯 <strong>À toi de jouer !</strong>
 </div>
 
-<!-- ✅ Boutons flottants (CORRIGER le problème de clic) -->
-<div class="floating-hud" style="display: none;">
-    <button class="btn btn-capture btn-primary mobile-hidden" id="capture-button">🎥 Partager écran</button>
-    <button class="btn btn-switch-display btn-primary inl-combat-002" onclick="enterHudMode()">🖥️ Switch Display</button>
-    <button class="btn btn-primary" id="battlemap-player-fullscreen">⛶ Battle map plein écran</button>
-    <button class="btn btn-stop-capture btn-danger inl-combat-002">⏹️ Arrêter partage</button>
-
-    <div class="capture-container inl-combat-002">
-        <video id="capture-preview" autoplay muted class="inl-combat-005"></video>
+<!-- Lot D : barre « Mon personnage » fixe (toujours visible) -->
+{% set my_combatants = combatants | selectattr('id', 'in', player_controlled_ids) | list %}
+{% if my_combatants %}
+{% set me = my_combatants[0] %}
+<div id="my-character-bar" class="my-character-bar" data-combatant-id="{{ me.id }}">
+    <div class="my-char-main">
+        <strong class="my-char-name">{{ me.name }}</strong>
+        <span class="my-char-hp"><span data-my-hp>{{ me.hp_current }}</span>/{{ me.hp_max }} PV{% if me.temp_hp %} (+{{ me.temp_hp }} temp){% endif %}</span>
+        <span class="my-char-ac">CA {{ me.ac_total }}</span>
+        <span class="my-char-conditions" data-my-conditions>
+            {% for cond in (me.conditions.split(',') if me.conditions else []) %}{% if cond.strip() %}<span class="init-condition-tag">{{ cond.strip() }}</span>{% endif %}{% endfor %}
+        </span>
     </div>
+    <div class="my-char-hpbar"><div class="my-char-hpfill" data-my-hpfill style="width: {{ (me.hp_current / me.hp_max * 100) if me.hp_max else 0 }}%"></div></div>
+    {% if me.character_template_id %}
+    <button type="button" class="btn-secondary" id="my-sheet-toggle">📋 Ma fiche &amp; mes sorts</button>
+    {% endif %}
+</div>
+
+{% if me.character_template_id %}
+<!-- Lot D : fiche et sorts en panneau coulissant -->
+<div id="my-sheet-panel" class="my-sheet-panel" hidden>
+    <button type="button" class="btn-secondary" id="my-sheet-close">✖ Fermer</button>
+    <p><a href="{{ url_for('template.character_profile', id=me.character_template_id) }}">Ouvrir ma fiche complète</a></p>
+    <p>Mes sorts et capacités sont sur la fiche complète (panneau coulissant complet : voir la maquette du lot D, à brancher sur l'API fiche).</p>
+</div>
+{% endif %}
+{% endif %}
+
+<div class="floating-hud">
+    <button class="btn btn-primary" id="battlemap-player-fullscreen">⛶ Battle map plein écran</button>
 </div>
 <script src="{{ url_for('static', filename='js/battlemap_canvas.js') }}"></script>
+<script src="{{ url_for('static', filename='js/combat_sync.js') }}"></script>
 <script src="{{ url_for('static', filename='js/combat_offline_queue.js') }}"></script>
 <script>
 // Initialisation WebSocket
@@ -386,7 +312,9 @@ const combatId = {{ combat.id }};
 const playerControlledIds = {{ player_controlled_ids|tojson }};
 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 if (socket) {
-    socket.emit('join_combat', { combat_id: combatId });
+    // Lot A : réinscription room à chaque (re)connexion + indicateur de
+    // fraîcheur (combat_sync.js). Ne pas réémettre join_combat à la main.
+    if (window.CombatSync) { window.CombatSync.init(socket, combatId); }
 } else {
     console.warn('Socket.IO indisponible, fallback en rafraichissement periodique.');
 }
@@ -429,16 +357,31 @@ function bmEnsureEngine(combatState) {
     bmEngine = window.BattlemapCanvas.create({
         board: board,
         tokens: combatState.battlemap_tokens || {},
+        // Lot C : même grille et mêmes coordonnées image que le MJ ;
+        // la grille n'est pas modifiable côté joueur.
+        gridColumns: combatState.battlemap_grid_cols || null,
+        coordsVersion: combatState.battlemap_coords_version || 2,
+        canEditGrid: false,
         combatants: bmCombatantsFromState(combatState),
         activeId: combatState.current_actor_id,
         mediaUrl: getBattlemapMediaUrl(combatState.battlemap_media_filename),
         canDrag: (tokenId) => bmCanDrag(tokenId),
         onTokenMoved: (tokenId, x, y) => {
-            // Persistance par l'endpoint joueur existant (droits revérifiés
-            // côté serveur) ; le relais aux autres clients passe ensuite
-            // par le broadcast combat_update existant et, pour le MJ,
-            // par l'événement diff émis par son propre client.
-            savePlayerTokenPosition(tokenId, x, y);
+            // Lot A : même chemin DIFF que le MJ (le handler serveur
+            // battlemap_token_moved revérifie les droits joueur : son
+            // token, pendant son tour). Repli HTTP existant si le socket
+            // est déconnecté (la file hors-ligne prend ensuite le relais).
+            if (socket && socket.connected) {
+                socket.emit('battlemap_token_moved', {
+                    combat_id: combatId,
+                    token_id: tokenId,
+                    x: x,
+                    y: y,
+                    coords_version: 2
+                });
+            } else {
+                savePlayerTokenPosition(tokenId, x, y, 2);
+            }
         }
     });
     if (bmEngine) {
@@ -745,7 +688,8 @@ function updateBattlemap(combatState) {
         const engine = bmEnsureEngine(combatState);
         if (engine) {
             engine.setBackground(getBattlemapMediaUrl(combatState.battlemap_media_filename));
-            engine.setTokens(combatState.battlemap_tokens || {});
+            engine.setTokens(combatState.battlemap_tokens || {}, combatState.battlemap_coords_version || 2);
+            if (combatState.battlemap_grid_cols) { engine.gridColumns = combatState.battlemap_grid_cols; }
             engine.setCombatants(bmCombatantsFromState(combatState), combatState.current_actor_id);
             return;
         }
@@ -825,7 +769,7 @@ function canControlToken(combatState, combatantId) {
     return controlledIds.includes(Number(combatantId)) && Number(combatState.current_actor_id) === Number(combatantId);
 }
 
-async function savePlayerTokenPosition(tokenId, x, y) {
+async function savePlayerTokenPosition(tokenId, x, y, coordsVersion) {
     const headers = {'Content-Type': 'application/json'};
     if (csrfToken) {
         headers['X-CSRFToken'] = csrfToken;
@@ -834,7 +778,7 @@ async function savePlayerTokenPosition(tokenId, x, y) {
     const response = await fetch(`/combat/${combatId}/battlemap/player-token`, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ token_id: tokenId, x, y }),
+        body: JSON.stringify({ token_id: tokenId, x, y, coords_version: coordsVersion || 1 }),
     });
 
     if (!response.ok) {
@@ -900,6 +844,85 @@ function setupPlayerTokenDragging(combatState) {
 }
 
 // ✅ Fonction pour mettre à jour l'affichage avec synchronisation
+
+// ===== Lot D (2026-12-22) — Vue joueur : mon personnage, tour, journal =====
+let lotdWasMyTurn = false;
+
+function lotdMyCombatant(data) {
+    const ids = (data.player_controlled_ids || playerControlledIds || []).map(Number);
+    return (data.combatants || []).find((c) => ids.includes(Number(c.id))) || null;
+}
+
+function updateLotD(data) {
+    const me = lotdMyCombatant(data);
+    // Bannière « À toi de jouer » : affichée dès que mon tour commence.
+    const banner = document.getElementById('my-turn-banner');
+    const isMyTurn = !!(me && data.current_actor_id && Number(data.current_actor_id) === Number(me.id));
+    if (banner) {
+        banner.hidden = !isMyTurn;
+        if (isMyTurn && !lotdWasMyTurn && navigator.vibrate) {
+            navigator.vibrate(120);
+        }
+    }
+    lotdWasMyTurn = isMyTurn;
+
+    // Barre « Mon personnage » : PV/CA/conditions toujours à jour.
+    if (me) {
+        const hpEl = document.querySelector('[data-my-hp]');
+        if (hpEl) { hpEl.textContent = me.hp_current; }
+        const fill = document.querySelector('[data-my-hpfill]');
+        if (fill && me.hp_max) { fill.style.width = Math.max(0, Math.min(100, (me.hp_current / me.hp_max) * 100)) + '%'; }
+        const condEl = document.querySelector('[data-my-conditions]');
+        if (condEl) {
+            condEl.innerHTML = '';
+            (me.conditions || []).forEach((cond) => {
+                const tag = document.createElement('span');
+                tag.className = 'init-condition-tag';
+                tag.textContent = cond;
+                condEl.appendChild(tag);
+            });
+        }
+        const bar = document.getElementById('my-character-bar');
+        if (bar) { bar.classList.toggle('is-my-turn', isMyTurn); }
+    }
+
+    // Journal de combat en direct (10 derniers événements, du serveur).
+    const list = document.getElementById('combat-log-list');
+    if (list && Array.isArray(data.logs)) {
+        list.innerHTML = '';
+        if (!data.logs.length) {
+            const li = document.createElement('li');
+            li.className = 'combat-log-empty';
+            li.textContent = 'En attente des premiers événements…';
+            list.appendChild(li);
+        }
+        data.logs.slice(-10).forEach((log) => {
+            const li = document.createElement('li');
+            const parts = ['R' + (log.round || '?')];
+            if (log.actor) { parts.push(log.actor); }
+            parts.push(log.action_type || 'action');
+            if (log.target) { parts.push('→ ' + log.target); }
+            if (log.value !== null && log.value !== undefined) { parts.push('(' + log.value + ')'); }
+            if (log.detail) { parts.push('— ' + log.detail); }
+            li.textContent = parts.join(' ');
+            list.appendChild(li);
+        });
+    }
+}
+
+// Panneau coulissant fiche/sorts
+document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('my-sheet-toggle');
+    const panel = document.getElementById('my-sheet-panel');
+    const close = document.getElementById('my-sheet-close');
+    if (toggle && panel) {
+        toggle.addEventListener('click', () => { panel.hidden = !panel.hidden; });
+    }
+    if (close && panel) {
+        close.addEventListener('click', () => { panel.hidden = true; });
+    }
+});
+
 async function updateCombatDisplay() {
     try {
         const response = await fetch(`/combat/${combatId}/state`);
@@ -925,6 +948,9 @@ async function updateCombatDisplay() {
         // Mettre à jour la barre PJ en bas
         updatePJBar(data);
 
+        // Lot D : barre Mon personnage, bannière de tour, journal.
+        updateLotD(data);
+
         // Mettre à jour le panel d'initiative
         updateSimpleInitiativePanel(orderedCombatants, data.current_actor_id);
         updateBattlemapFullscreenHud(orderedCombatants, data.current_actor_id);
@@ -932,8 +958,10 @@ async function updateCombatDisplay() {
         // Mettre à jour les combattants principaux
         rebuildCombatantsGrid(orderedCombatants, data.current_actor_id);
 
-        // Si en mode HUD
-        if (document.getElementById('hud-overlay').style.display === 'block') {
+        // Lot D : ancien mode HUD supprimé — bloc conservé inerte si
+        // l'élément réapparaît un jour (page diffusion MJ séparée).
+        const hudOverlay = document.getElementById('hud-overlay');
+        if (hudOverlay && hudOverlay.style.display === 'block') {
             updateHudSimpleInitiative(orderedCombatants, data.current_actor_id);
             updateHudPjBar(orderedCombatants, data.current_actor_id);
             const hudRound = document.getElementById('hud-round');
@@ -1135,7 +1163,7 @@ function createSimpleInitiativeCard(combatant, currentActorId) {
     }
 
     const conditionDots = combatant.conditions.map(cond =>
-        cond.trim() ? `<span class="init-condition-dot" title="${cond.trim()}">●</span>` : ''
+        cond.trim() ? `<span class="init-condition-tag">${cond.trim()}</span>` : ''
     ).join('');
 
     // ✅ Nom avec préfixe visuel
@@ -1225,7 +1253,8 @@ function getHealthStatusText(combatant) {
     if (combatant.has_fled) return '🏃 En fuite';
     const ratio = combatant.hp_current / combatant.hp_max;
     if (ratio > 0.75) return '🟢 En pleine forme';
-    if (ratio > 0.4) return '🟡 Blessé';
+    if (ratio > 0.5) return '🟡 Blessé';
+    if (ratio > 0.25) return '🟠 Ensanglanté';
     if (ratio > 0.1) return '🟠 Gravement blessé';
     return '🔴 À l\'agonie';
 }

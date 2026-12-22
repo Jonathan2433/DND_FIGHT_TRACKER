@@ -162,7 +162,7 @@
             <!-- Boutons -->
             <div class="hud-buttons">
                 {% if not combat.has_started %}
-                    <a href="{{ url_for('combat.start_combat', combat_id=combat.id) }}"
+                    <a href="{{ url_for('combat.launch_session', combat_id=combat.id) }}"
                        class="btn-primary btn-large">
                         ▶ Lancer le combat
                     </a>
@@ -531,6 +531,7 @@
 <!-- ========================= -->
 
 <script src="{{ url_for('static', filename='js/battlemap_canvas.js') }}"></script>
+<script src="{{ url_for('static', filename='js/combat_sync.js') }}"></script>
 <script src="{{ url_for('static', filename='js/combat_offline_queue.js') }}"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
@@ -716,7 +717,7 @@ document.addEventListener("DOMContentLoaded", function() {
             // Repli historique (pas de Socket.IO) : POST de l'état complet
             // sur l'endpoint existant. Avec Socket.IO, seul le DIFF du
             // token déplacé transite (voir onTokenMoved ci-dessous).
-            const payload = {tokens: {}};
+            const payload = {tokens: {}, coords_version: bmEngine ? 2 : 1};
             board.querySelectorAll('.battlemap-token').forEach((token) => {
                 payload.tokens[token.dataset.tokenId] = {
                     x: Math.max(0, Math.min(100, parseFloat(token.style.left || '0'))),
@@ -747,6 +748,17 @@ document.addEventListener("DOMContentLoaded", function() {
                 combatants: battlemapCombatants,
                 activeId: {{ current_actor.id if current_actor else 'null' }},
                 mediaUrl: battlemapMediaUrl,
+                // Lot C : grille du combat (colonnes) + coordonnées image.
+                gridColumns: {{ combat.battlemap_grid_cols if combat.battlemap_grid_cols else 'null' }},
+                coordsVersion: {{ combat.battlemap_coords_version or 1 }},
+                onGridColumnsChanged: (cols) => {
+                    const headers = {'Content-Type': 'application/json'};
+                    if (csrfToken) { headers['X-CSRFToken'] = csrfToken; }
+                    fetch("{{ url_for('combat.save_battlemap_grid', combat_id=combat.id) }}", {
+                        method: 'POST', headers,
+                        body: JSON.stringify({grid_cols: cols})
+                    }).catch(() => {});
+                },
                 canDrag: () => true,
                 onTokenMoved: (tokenId, x, y) => {
                     isDraggingToken = false;
@@ -757,7 +769,8 @@ document.addEventListener("DOMContentLoaded", function() {
                             combat_id: combatId,
                             token_id: tokenId,
                             x: x,
-                            y: y
+                            y: y,
+                            coords_version: 2
                         });
                     } else {
                         saveAllPositionsFallback();
@@ -792,7 +805,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
             if (bmEngine) {
                 // Canvas : positions + états mis à jour sans toucher au DOM des tokens.
-                bmEngine.setTokens(combatState.battlemap_tokens || {});
+                bmEngine.setTokens(combatState.battlemap_tokens || {}, combatState.battlemap_coords_version || 2);
+                if (combatState.battlemap_grid_cols) { bmEngine.gridColumns = combatState.battlemap_grid_cols; }
                 bmEngine.setCombatants((combatState.combatants || []).map((combatant) => ({
                     id: combatant.id,
                     label: combatant.token_label,
@@ -850,7 +864,10 @@ document.addEventListener("DOMContentLoaded", function() {
         };
 
         if (socket) {
-            socket.emit('join_combat', { combat_id: combatId });
+            // Lot A : réinscription room à chaque (re)connexion + indicateur
+            // de fraîcheur (combat_sync.js). Ne pas réémettre join_combat
+            // à la main ici : CombatSync s'en charge sur 'connect'.
+            if (window.CombatSync) { window.CombatSync.init(socket, combatId); }
             socket.on('combat_update', (data) => {
                 if (data.combat_id === combatId) {
                     syncBattlemapFromState();
