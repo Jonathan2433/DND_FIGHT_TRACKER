@@ -6,6 +6,8 @@ This layer centralizes HTTP blueprint registration.
 from . import main, combat, combatant, group, template, summary, xp
 from . import auth, campaign, story_arc, episode, pnj, notification, admin
 from . import character2024
+from . import wiki
+from . import level_up
 
 BLUEPRINTS = [
     main.bp,
@@ -23,6 +25,8 @@ BLUEPRINTS = [
     pnj.bp,
     notification.bp,
     admin.bp,
+    wiki.bp,
+    level_up.bp,
 ]
 
 def register_blueprints(app):

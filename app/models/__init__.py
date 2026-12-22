@@ -18,6 +18,7 @@ from .story_arc import StoryArc
 from .notification import Notification
 from .activity import SiteActivityLog
 from .episode import Episode, EpisodeUserNote, EpisodeVoiceDebrief
+from .wiki import WikiEntity, WikiUpdateProposal
 
 # Exposition des modèles
 __all__ = [
@@ -41,5 +42,7 @@ __all__ = [
     'SiteActivityLog',
     'Episode',
     'EpisodeUserNote',
-    'EpisodeVoiceDebrief'
+    'EpisodeVoiceDebrief',
+    'WikiEntity',
+    'WikiUpdateProposal'
 ]

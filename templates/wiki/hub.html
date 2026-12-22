@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🧠 Wiki — {{ campaign.name }}</h1>
+<p>Le second cerveau de la campagne : chaque entité distingue ce qui était <strong>prévu</strong>, ce qui est <strong>avéré</strong> et les <strong>fils ouverts</strong>.</p>
+
+{% if proposals %}
+<section>
+    <h2>📝 Mises à jour proposées par les résumés (à valider)</h2>
+    {% for p in proposals %}
+    <article>
+        <p><strong>{{ p.entity_kind }} #{{ p.entity_id }}</strong> — champ « {{ p.field }} »</p>
+        <blockquote>{{ p.proposed_text }}</blockquote>
+        <form method="post" action="{{ url_for('wiki.decide_proposal', proposal_id=p.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" name="decision" value="accept">✅ Accepter (ajoute à la fiche)</button>
+            <button type="submit" name="decision" value="reject">❌ Rejeter</button>
+        </form>
+    </article>
+    {% endfor %}
+</section>
+{% endif %}
+
+<section>
+    <h2>Entités</h2>
+    <ul>
+    {% for ent in entities %}
+        <li>[{{ ent.type }}] <a href="{{ url_for('wiki.entity', campaign_id=campaign.id, kind=ent.kind, entity_id=ent.id) }}">{{ ent.name }}</a></li>
+    {% else %}
+        <li>Aucune entité pour le moment.</li>
+    {% endfor %}
+    </ul>
+</section>
+
+{% if is_mj %}
+<section>
+    <h2>➕ Nouvelle entité (lieu, faction, objet, événement)</h2>
+    <form method="post" action="{{ url_for('wiki.create_entity', campaign_id=campaign.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Type
+            <select name="entity_type">
+                <option value="lieu">Lieu</option>
+                <option value="faction">Faction</option>
+                <option value="objet">Objet</option>
+                <option value="evenement">Événement</option>
+            </select>
+        </label>
+        <label>Nom <input type="text" name="name" required></label>
+        <label>Description <textarea name="description" rows="2"></textarea></label>
+        <button type="submit">Créer</button>
+    </form>
+
+    <h2>🔄 Proposer des mises à jour depuis un résumé</h2>
+    <form method="post" action="{{ url_for('wiki.propose_from_summary', campaign_id=campaign.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>ID d'épisode (résumé public) <input type="number" name="episode_id"></label>
+        <label>…ou texte du résumé <textarea name="summary_text" rows="4"></textarea></label>
+        <button type="submit">Générer les propositions</button>
+    </form>
+</section>
+{% endif %}
+{% endblock %}

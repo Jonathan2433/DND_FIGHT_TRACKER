@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{{ url_for('wiki.hub', campaign_id=campaign.id) }}">← Wiki de {{ campaign.name }}</a></p>
+<h1>{{ obj.name }}</h1>
+<p>Type : {{ obj.character_type if kind == 'character' else obj.entity_type }}</p>
+
+<section>
+    <h2>🎯 Prévu</h2>
+    <p>{{ view.wiki_prevu or '—' }}</p>
+    <h2>✅ Avéré</h2>
+    <p>{{ view.wiki_avere or '—' }}</p>
+    <h2>🧵 Fils ouverts</h2>
+    <p>{{ view.wiki_fils_ouverts or '—' }}</p>
+    {% if is_mj and view.get('mj_secret') %}
+    <h2>🔒 Secret MJ</h2>
+    <p>{{ view.mj_secret }}</p>
+    {% endif %}
+    {% if view.pin %}
+    <h2>📍 Pin de carte</h2>
+    <p>{{ view.pin.map_label or 'Carte' }} — x {{ view.pin.x }} %, y {{ view.pin.y }} %{% if not view.pin.visible_players %} (masqué aux joueurs){% endif %}</p>
+    {% endif %}
+</section>
+
+{% if mentions %}
+<section>
+    <h2>🔗 Mentions</h2>
+    <ul>{% for m in mentions %}<li><a href="{{ m.url }}">@{{ m.name }}</a> ({{ m.type }})</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% if backlinks %}
+<section>
+    <h2>↩️ Cité par</h2>
+    <ul>{% for b in backlinks %}<li><a href="{{ b.url }}">{{ b.name }}</a> ({{ b.type }})</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if can_edit %}
+<section>
+    <h2>✏️ Modifier la fiche wiki</h2>
+    <p>Mentionnez une entité avec @SonNom pour créer un lien automatique.</p>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Prévu <textarea name="wiki_prevu" rows="3">{{ obj.wiki_prevu or '' }}</textarea></label>
+        <label>Avéré <textarea name="wiki_avere" rows="3">{{ obj.wiki_avere or '' }}</textarea></label>
+        <label>Fils ouverts <textarea name="wiki_fils_ouverts" rows="3">{{ obj.wiki_fils_ouverts or '' }}</textarea></label>
+        {% if is_mj %}
+        <label>Secret MJ (jamais visible des joueurs) <textarea name="mj_secret" rows="2">{{ view.get('mj_secret') or '' }}</textarea></label>
+        <label>Carte du pin <input type="text" name="map_label" value="{{ obj.map_label or '' }}"></label>
+        <label>Pin x (% image) <input type="number" step="0.1" min="0" max="100" name="map_pin_x" value="{{ obj.map_pin_x if obj.map_pin_x is not none else '' }}"></label>
+        <label>Pin y (% image) <input type="number" step="0.1" min="0" max="100" name="map_pin_y" value="{{ obj.map_pin_y if obj.map_pin_y is not none else '' }}"></label>
+        <label><input type="checkbox" name="pin_visible_players" {% if obj.pin_visible_players %}checked{% endif %}> Pin visible des joueurs</label>
+        {% endif %}
+        <button type="submit">Enregistrer</button>
+    </form>
+</section>
+{% endif %}
+{% endblock %}
