@@ -18,7 +18,7 @@
  *   cache, et les pages /combat/ sont exclues du cache de pages (état de
  *   combat partagé, toujours servi par le réseau).
  */
-const CACHE_VERSION = 'exalquest-v2';
+const CACHE_VERSION = 'exalquest-v3';
 const OFFLINE_URL = '/offline';
 
 self.addEventListener('install', (event) => {

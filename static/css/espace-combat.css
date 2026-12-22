@@ -1932,7 +1932,7 @@ body.battlemap-mobile-expanded #battlemap-fullscreen-target .battlemap-fullscree
 /* ===== source : static/css/layout.css (règles combat) ===== */
 .combat-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 200px);
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
     gap: 30px;
 }
 
@@ -2090,4 +2090,54 @@ body.battlemap-mobile-expanded #battlemap-fullscreen-target .battlemap-fullscree
     border-radius: 8px;
     color: var(--accent-texte);
     font-weight: 600;
+}
+
+/* ============================================================
+   CORRECTIF URGENT 2026-12-21 — affichage mobile cassé
+   Cause : ce fichier est chargé APRÈS responsive.css (bloc
+   extra_styles de base.html), donc ses règles .combat-layout /
+   .initiative-panel-enhanced écrasaient les replis mobile de
+   responsive.css (spécificité égale, dernier chargé gagne).
+   Sur téléphone, la grille restait en 2 colonnes : colonne
+   principale écrasée, panneau d'initiative en min-width 380px.
+   Ces règles, placées en FIN de fichier, rétablissent le
+   passage en 1 colonne sous 1200px.
+   ============================================================ */
+@media (max-width: 1200px) {
+    .combat-layout,
+    .player-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .initiative-panel,
+    .initiative-panel-enhanced {
+        position: relative;
+        top: 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        max-height: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .combat-layout {
+        gap: 16px;
+    }
+
+    .combatants-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .combat-main,
+    .combat-layout > * {
+        min-width: 0;
+    }
+
+    .hud-initiative-panel {
+        min-width: 0;
+        max-width: none;
+        left: 10px;
+        right: 10px;
+    }
 }
