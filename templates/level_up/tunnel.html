@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>⬆️ Montée de niveau — {{ character.name }}</h1>
+<p>Niveau total actuel : <strong>{{ character.level }}</strong>
+{% for cid, info in classes.items() %} · {{ class_names.get(cid, cid) }} {{ info.level }}{% endfor %}</p>
+
+<form method="get">
+    <label>Classe du niveau gagné
+        <select name="class">
+            {% for cid, name in class_names.items() %}
+            <option value="{{ cid }}" {% if cid == target_class %}selected{% endif %}>{{ name }}{% if cid in classes %} ({{ classes[cid].level }}){% else %} — nouvelle classe (multiclassage){% endif %}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="submit">Voir le plan</button>
+</form>
+
+{% if plan %}
+{% if plan.is_new_class and not plan.prereq.ok %}
+<p role="alert">⛔ Prérequis de multiclassage non remplis : {{ plan.prereq.missing|join(' ; ') }}</p>
+{% endif %}
+<ol>
+{% for step in plan.steps %}
+    <li>
+        <h2>{{ step.title }}</h2>
+        {% for line in step.automatic %}<p>✅ {{ line }}</p>{% endfor %}
+        {% for choice in step.choices %}<p>✋ Choix requis : {{ choice.label }}</p>{% endfor %}
+        <p><em>{{ step.recap }}</em></p>
+    </li>
+{% endfor %}
+</ol>
+
+<form method="post" action="{{ url_for('level_up.apply', template_id=character.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="target_class" value="{{ target_class }}">
+    <fieldset>
+        <legend>Points de vie</legend>
+        <label><input type="radio" name="hp_mode" value="fixed" checked> Valeur fixe</label>
+        <label><input type="radio" name="hp_mode" value="roll"> Jet du dé :</label>
+        <input type="number" name="hp_roll" min="1" max="12">
+    </fieldset>
+    {% if plan.entry.subclass_choice %}
+    <fieldset>
+        <legend>Sous-classe (niveau 3)</legend>
+        <input type="text" name="subclass_id" placeholder="Identifiant de la sous-classe">
+    </fieldset>
+    {% endif %}
+    {% if plan.entry.asi_or_feat %}
+    <fieldset>
+        <legend>Don / ASI</legend>
+        <label>Don choisi (identifiant) <input type="text" name="feat_id"></label>
+        <p>Ou ASI — répartition (total +2 ou +1/+1, max 20) :</p>
+        {% for ability in ('strength','dexterity','constitution','intelligence','wisdom','charisma') %}
+        <label>{{ ability }} <input type="number" name="asi_{{ ability }}" min="0" max="2" value="0"></label>
+        {% endfor %}
+    </fieldset>
+    {% endif %}
+    {% if plan.entry.epic_boon %}
+    <fieldset>
+        <legend>Don épique (niveau 19)</legend>
+        <label>Caractéristique du +1 (max 30) <input type="text" name="epic_boon_ability" placeholder="ex. intelligence"></label>
+    </fieldset>
+    {% endif %}
+    <button type="submit">✅ Valider — voici ce que tu gagnes (fiche PDF régénérée)</button>
+</form>
+{% endif %}
+
+{% if history %}
+<section>
+    <h2>📜 Journal des niveaux</h2>
+    <ul>
+    {% for h in history %}
+        <li>{{ h.date }} — {{ h.class_id }} niveau {{ h.class_level_after }} (total {{ h.total_level_after }}), +{{ h.hp_gain }} PV{% if h.pdf_filename %} · PDF : {{ h.pdf_filename }}{% endif %}</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endif %}
+{% endblock %}
