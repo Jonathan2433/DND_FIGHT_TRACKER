@@ -876,3 +876,22 @@ hr {
         padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
     }
 }
+
+/* Lot E (2026-12-22) : badge de mode + recherche bibliothèque dans la nav */
+.site-nav__mode {
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--color-primary, #fe2c9b);
+    white-space: nowrap;
+    align-self: center;
+}
+.site-nav__search {
+    align-self: center;
+}
+.site-nav__search input[type="search"] {
+    max-width: 190px;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
