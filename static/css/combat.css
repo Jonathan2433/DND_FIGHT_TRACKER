@@ -1346,3 +1346,29 @@ body.battlemap-mobile-expanded #battlemap-fullscreen-target .battlemap-fullscree
     object-fit: cover;
     border: 2px solid var(--overlay-white-30);
 }
+
+/* Lot C (2026-12-22) : le plateau canvas épouse le ratio réel de la
+   carte (--bm-ratio posé par battlemap_canvas.js) — plus de bandes
+   latérales, coordonnées uniques = celles de l'image. */
+.battlemap-board--canvas-active.battlemap-board--ratio {
+    aspect-ratio: var(--bm-ratio);
+    height: auto;
+    max-height: calc(100vh - 180px);
+    margin-inline: auto;
+    width: min(100%, calc((100vh - 180px) * var(--bm-ratio-num, 1.5)));
+}
+.battlemap-fullscreen-target:fullscreen .battlemap-board--canvas-active.battlemap-board--ratio,
+.battlemap-fullscreen-target:-webkit-full-screen .battlemap-board--canvas-active.battlemap-board--ratio,
+.card:fullscreen .battlemap-board--canvas-active.battlemap-board--ratio,
+.card:-webkit-full-screen .battlemap-board--canvas-active.battlemap-board--ratio {
+    width: min(100%, calc((100vh - 40px) * var(--bm-ratio-num, 1.5)));
+    height: auto;
+    max-height: calc(100vh - 40px);
+    margin-inline: auto;
+}
+body.battlemap-mobile-expanded #battlemap-fullscreen-target .battlemap-board--canvas-active.battlemap-board--ratio {
+    width: min(100%, calc(100dvh * var(--bm-ratio-num, 1.5)));
+    height: auto;
+    max-height: 100dvh;
+    margin-inline: auto;
+}

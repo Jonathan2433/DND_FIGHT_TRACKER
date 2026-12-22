@@ -2,7 +2,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, jsonify, g, flash, current_app, session
 
 from app.application.use_cases import CombatService, CombatantService, GroupService, TemplateService, NotificationService, EmailService
-from app.models import Combat, CharacterTemplate, EncounterTemplate, CampaignMember, User
+from app.models import Combat, CombatLog, CharacterTemplate, EncounterTemplate, CampaignMember, User
 from app.domain.policies import CombatPolicy, EncounterTemplatePolicy
 from app.utils import CONDITIONS_LIST, CONDITIONS_DESCRIPTIONS, MONSTER_TEMPLATES, get_initiative_order, get_current_actor
 from app.utils.constants import CONCENTRATION_MARKER, CONCENTRATION_DESCRIPTION
@@ -336,6 +336,19 @@ def _require_manage_or_redirect(combat_id):
     return redirect(url_for('combat.view_combat_player', combat_id=combat_id))
 
 
+@bp.route('/<int:combat_id>/launch')
+@login_required
+def launch_session(combat_id):
+    """Lot E : écran de transition Préparation -> Session (le « Map ! »
+    des actual plays). Aucune logique métier : il mène à la route
+    start existante, qui reste l'unique point de lancement."""
+    redirect_response = _require_manage_or_redirect(combat_id)
+    if redirect_response:
+        return redirect_response
+    combat = Combat.query.get_or_404(combat_id)
+    return render_template('combat_launch.html', combat=combat)
+
+
 @bp.route('/<int:combat_id>/start')
 @login_required
 def start_combat(combat_id):
@@ -505,11 +518,39 @@ def save_battlemap_tokens(combat_id):
         return jsonify({'error': 'invalid tokens'}), 400
 
     combat.battlemap_tokens_json = json.dumps(tokens)
+    if payload.get('coords_version') == 2:
+        combat.battlemap_coords_version = 2
 
     from app.extensions import db
     db.session.commit()
     broadcast_combat_update(combat_id)
     return jsonify({'status': 'ok'})
+
+
+@bp.route('/<int:combat_id>/battlemap/grid', methods=['POST'])
+@login_required
+def save_battlemap_grid(combat_id):
+    """Lot C2 : grille en nombre de colonnes de la carte, stockée côté
+    combat (MJ uniquement). Tous les écrans partagent donc la même
+    grille, calibrée sur la carte — fini les pixels écran par poste."""
+    redirect_response = _require_manage_or_redirect(combat_id)
+    if redirect_response:
+        return jsonify({'error': 'forbidden'}), 403
+
+    combat = Combat.query.get_or_404(combat_id)
+    payload = request.get_json(silent=True) or {}
+    try:
+        grid_cols = int(payload.get('grid_cols'))
+    except (TypeError, ValueError):
+        return jsonify({'error': 'invalid grid_cols'}), 400
+    if grid_cols < 4 or grid_cols > 80:
+        return jsonify({'error': 'grid_cols out of range (4-80)'}), 400
+
+    combat.battlemap_grid_cols = grid_cols
+    from app.extensions import db
+    db.session.commit()
+    broadcast_combat_update(combat_id)
+    return jsonify({'status': 'ok', 'grid_cols': grid_cols})
 
 
 @bp.route('/<int:combat_id>/battlemap/player-token', methods=['POST'])
@@ -547,6 +588,8 @@ def save_player_token_position(combat_id):
         'y': max(0, min(100, y)),
     }
     combat.battlemap_tokens_json = json.dumps(tokens)
+    if payload.get('coords_version') == 2:
+        combat.battlemap_coords_version = 2
 
     from app.extensions import db
     db.session.commit()
@@ -568,12 +611,34 @@ def combat_state(combat_id):
     current_actor = get_current_actor(combat)
     player_controlled_ids = _get_player_controlled_combatant_ids(combat, g.current_user)
 
+    # Lot D : journal de combat en direct (10 derniers événements).
+    # Aucune donnée chiffrée d'ennemi n'est ajoutée : les logs portent
+    # les actions, comme le récapitulatif public d'après-combat.
+    names_by_id = {c.id: c.name for c in combat.combatants}
+    recent_logs = (CombatLog.query.filter_by(combat_id=combat.id)
+                   .order_by(CombatLog.timestamp.desc(), CombatLog.id.desc())
+                   .limit(10).all())
+    logs_payload = [
+        {
+            'round': log.round_number,
+            'actor': names_by_id.get(log.actor_id),
+            'target': names_by_id.get(log.target_id),
+            'action_type': log.action_type,
+            'value': log.value,
+            'detail': log.detail,
+            'timestamp': log.timestamp.isoformat() if log.timestamp else None,
+        }
+        for log in reversed(recent_logs)
+    ]
+
     return jsonify({
         'round': combat.round,
         'current_actor_id': current_actor.id if current_actor else None,
         'battlemap_media_filename': combat.battlemap_media_filename,
         'battlemap_media_type': combat.battlemap_media_type,
         'battlemap_tokens': _parse_battlemap_tokens(combat.battlemap_tokens_json),
+        'battlemap_grid_cols': combat.battlemap_grid_cols,
+        'battlemap_coords_version': combat.battlemap_coords_version or 1,
         'player_controlled_ids': player_controlled_ids,
         'combatants': [
             {
@@ -591,10 +656,12 @@ def combat_state(combat_id):
                 'has_fled': c.has_fled,
                 'conditions': c.conditions.split(',') if c.conditions else [],
                 'notes': c.notes,
-                'token_label': c.token_label
+                'token_label': c.token_label,
+                'character_template_id': c.character_template_id
             }
             for c in combatants
-        ]
+        ],
+        'logs': logs_payload
     })
 
 
@@ -623,11 +690,13 @@ def broadcast_combat_update(combat_id):
 # REFONTE LOT 4 — Battle map canvas : déplacement de token en DIFF
 # =====================
 
-def _persist_single_token_position(combat, token_id, x, y):
+def _persist_single_token_position(combat, token_id, x, y, coords_version=None):
     """Persister la position d'UN seul token dans battlemap_tokens_json.
 
-    Format inchangé : {"<combatant_id>": {"x": <0-100>, "y": <0-100>}}
-    (pourcentages relatifs au plateau, comme l'ancien rendu DOM).
+    Format inchangé : {"<combatant_id>": {"x": <0-100>, "y": <0-100>}}.
+    Depuis le lot C, les pourcentages sont ceux DE L'IMAGE quand
+    coords_version == 2 (le client convertit les positions legacy) ;
+    le serveur marque alors le combat en version 2.
     """
     tokens = _parse_battlemap_tokens(combat.battlemap_tokens_json)
     tokens[str(token_id)] = {
@@ -635,6 +704,8 @@ def _persist_single_token_position(combat, token_id, x, y):
         'y': max(0.0, min(100.0, float(y))),
     }
     combat.battlemap_tokens_json = json.dumps(tokens)
+    if coords_version == 2:
+        combat.battlemap_coords_version = 2
 
     from app.extensions import db
     db.session.commit()
@@ -701,7 +772,8 @@ def handle_battlemap_token_moved(data):
         )
         return
 
-    position = _persist_single_token_position(combat, token_id, x, y)
+    coords_version = 2 if payload.get('coords_version') == 2 else None
+    position = _persist_single_token_position(combat, token_id, x, y, coords_version=coords_version)
     socketio_emit(
         'battlemap_token_moved',
         {
@@ -709,6 +781,7 @@ def handle_battlemap_token_moved(data):
             'token_id': token_id,
             'x': position['x'],
             'y': position['y'],
+            'coords_version': combat.battlemap_coords_version or 1,
         },
         room=f'combat_{combat_id}',
         broadcast=True,
