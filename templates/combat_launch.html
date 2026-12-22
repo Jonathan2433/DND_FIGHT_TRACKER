@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="session-transition" style="text-align:center; padding:48px 16px;">
+    <p style="font-size:3rem;">🗺️</p>
+    <h1>Map !</h1>
+    <p>On bascule en <strong>mode Session</strong> pour « {{ combat.name }} ».</p>
+    <ol style="display:inline-block; text-align:left;">
+        <li>Rencontre prête</li>
+        <li>Placement des pions sur la battle map</li>
+        <li>Initiative</li>
+        <li>Premier tour</li>
+    </ol>
+    <p>
+        <a class="btn btn-primary" href="{{ url_for('combat.start_combat', combat_id=combat.id) }}">⚔️ Entrer en session</a>
+        <a class="btn btn-secondary" href="{{ url_for('combat.view_combat', combat_id=combat.id) }}">Retour à la préparation</a>
+    </p>
+</div>
+{% endblock %}

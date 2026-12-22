@@ -56,13 +56,33 @@
                 </a>
 
                 <nav class="site-nav" id="site-navigation" aria-label="Navigation principale">
+                    {# Lot E (2026-12-22) : deux modes — Préparation (atelier)
+                       et Session (écrans de combat). La navigation s'adapte
+                       au mode ; les routes existantes ne changent pas. La
+                       bibliothèque est reléguée en recherche (formulaire)
+                       et @-mentions du wiki. #}
+                    {% set mode_session = request.endpoint and request.endpoint.startswith('combat.') %}
                     <div class="site-nav__links">
-                        <a href="{{ url_for('main.index') }}" class="site-nav__link{% if request.endpoint == 'main.index' %} is-active{% endif %}"{% if request.endpoint == 'main.index' %} aria-current="page"{% endif %}>Accueil</a>
-                        <a href="{{ url_for('campaign.list_campaigns') }}" class="site-nav__link{% if request.endpoint and request.endpoint.startswith('campaign.') %} is-active{% endif %}"{% if request.endpoint and request.endpoint.startswith('campaign.') %} aria-current="page"{% endif %}>Campagnes</a>
-                        {% if session.user_id %}
-                            <a href="{{ url_for('template.manage_templates') }}" class="site-nav__link{% if request.endpoint and request.endpoint.startswith('template.') %} is-active{% endif %}"{% if request.endpoint and request.endpoint.startswith('template.') %} aria-current="page"{% endif %}>Personnages</a>
+                        <span class="site-nav__mode" aria-label="Mode actuel">{{ '⚔️ Session' if mode_session else '🛠️ Préparation' }}</span>
+                        {% if mode_session %}
+                            <a href="{{ url_for('campaign.list_campaigns') }}" class="site-nav__link">← Retour à l'atelier</a>
+                            {% if campagne_active %}
+                            <a href="{{ url_for('wiki.hub', campaign_id=campagne_active.id) }}" class="site-nav__link">Wiki</a>
+                            {% endif %}
+                        {% else %}
+                            <a href="{{ url_for('main.index') }}" class="site-nav__link{% if request.endpoint == 'main.index' %} is-active{% endif %}"{% if request.endpoint == 'main.index' %} aria-current="page"{% endif %}>Accueil</a>
+                            <a href="{{ url_for('campaign.list_campaigns') }}" class="site-nav__link{% if request.endpoint and request.endpoint.startswith('campaign.') %} is-active{% endif %}"{% if request.endpoint and request.endpoint.startswith('campaign.') %} aria-current="page"{% endif %}>Campagnes</a>
+                            {% if session.user_id %}
+                                <a href="{{ url_for('template.manage_templates') }}" class="site-nav__link{% if request.endpoint and request.endpoint.startswith('template.') %} is-active{% endif %}"{% if request.endpoint and request.endpoint.startswith('template.') %} aria-current="page"{% endif %}>Personnages</a>
+                                {% if campagne_active %}
+                                <a href="{{ url_for('wiki.hub', campaign_id=campagne_active.id) }}" class="site-nav__link{% if request.endpoint and request.endpoint.startswith('wiki.') %} is-active{% endif %}">Wiki</a>
+                                {% endif %}
+                            {% endif %}
+                            <a href="{{ url_for('main.spell_library') }}" class="site-nav__link{% if request.endpoint in ('main.spell_library', 'main.spell_detail', 'main.favorite_spells') %} is-active{% endif %}"{% if request.endpoint in ('main.spell_library', 'main.spell_detail', 'main.favorite_spells') %} aria-current="page"{% endif %}>Bibliothèque</a>
+                            <form class="site-nav__search" method="get" action="{{ url_for('main.spell_library') }}" role="search">
+                                <input type="search" name="name" placeholder="🔎 Rechercher un sort…" aria-label="Rechercher dans la bibliothèque de sorts">
+                            </form>
                         {% endif %}
-                        <a href="{{ url_for('main.spell_library') }}" class="site-nav__link{% if request.endpoint in ('main.spell_library', 'main.spell_detail', 'main.favorite_spells') %} is-active{% endif %}"{% if request.endpoint in ('main.spell_library', 'main.spell_detail', 'main.favorite_spells') %} aria-current="page"{% endif %}>Sorts</a>
                     </div>
 
                     {% if session.user_id %}
