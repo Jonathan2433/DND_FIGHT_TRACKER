@@ -36,6 +36,11 @@ class Combat(db.Model):
     battlemap_media_filename = db.Column(db.String(255), nullable=True)
     battlemap_media_type = db.Column(db.String(20), nullable=True)  # image | video
     battlemap_tokens_json = db.Column(db.Text, nullable=True)
+    # Lot C (2026-12-22) : grille en nombre de colonnes de la carte
+    # (NULL = défaut moteur) et version du système de coordonnées des
+    # tokens : 1 = % du plateau (legacy), 2 = % de l'image (lot C).
+    battlemap_grid_cols = db.Column(db.Integer, nullable=True)
+    battlemap_coords_version = db.Column(db.Integer, nullable=False, default=1, server_default='1')
 
 
 class Combatant(db.Model):

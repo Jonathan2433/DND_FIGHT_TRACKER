@@ -1,45 +1,47 @@
 /*
- * Refonte lots 3-4 — Moteur battle map canvas (ExalQuest)
- * ======================================================
+ * Moteur battle map canvas (ExalQuest) — Lot C (2026-12-22)
+ * ==========================================================
  * Rendu canvas unique pour la battle map, utilisé par la vue MJ
  * (combat.html) et la vue joueur (combat_player.html), UNIQUEMENT quand
  * le média de fond est une image. Pour une vidéo, les templates
  * conservent l'ancien rendu (<video> + tokens DOM) intact.
  *
- * Format des positions (INCHANGÉ, celui de Combat.battlemap_tokens_json) :
- *   { "<combatant_id>": { "x": <0-100>, "y": <0-100> }, ... }
- * x/y sont des POURCENTAGES relatifs au plateau (largeur/hauteur du
- * conteneur), exactement comme l'ancien positionnement CSS en %.
- * Aucune conversion de format n'est persistée : la conversion % <-> pixels
- * du canvas se fait uniquement à l'affichage et au glisser.
+ * LOT C — UN SEUL SYSTÈME DE COORDONNÉES : celui de l'image.
+ * Les positions de tokens sont des POURCENTAGES DE L'IMAGE
+ * (x/y 0-100 sur la largeur/hauteur réelles de l'image), pour les
+ * pions, la grille, les mesures et les zones. Le plateau épouse le
+ * ratio de l'image (classe CSS battlemap-board--ratio + variables
+ * --bm-ratio / --bm-ratio-num posées par le moteur) : plus de bandes
+ * latérales, plus de désalignement.
  *
- * Fonctionnalités :
- *  - fond image dessiné en "contain" (jamais étiré, bandes neutres) ;
- *  - tokens dessinés (cercle, portrait si disponible, sinon initiale /
- *    token_label sur fond coloré déterministe dérivé de l'id) ;
- *  - grille vectorielle par-dessus le fond, taille de case réglable
- *    (boutons +/-, champ nombre, valeur persistée en localStorage) ;
- *  - aimantation des tokens à la grille (activable, activée par défaut) ;
- *  - zoom molette + pincement, déplacement (pan) de la vue ;
- *  - outil de mesure (mode dédié, clic-glisser) : distance en cases et
- *    en pieds (1 case = 5 pieds), affichée en direct ;
- *  - déplacement de token au glisser (droits décidés par l'appelant via
- *    canDrag) ; à la fin du glisser, l'appelant reçoit le DIFF du seul
- *    token déplacé via onTokenMoved(tokenId, xPct, yPct).
+ * Rétro-compatibilité (zéro perte) : les combats créés avant le lot C
+ * portent battlemap_coords_version = 1 (positions en % du PLATEAU).
+ * Le moteur convertit ces positions à l'affichage (conversion
+ * géométrique « contain », miroir de app/utils/battlemap_coords.py)
+ * SANS toucher aux données stockées ; dès qu'un token est déplacé,
+ * l'appelant reçoit des % image et le serveur marque le combat en
+ * version 2. Le script scripts/migrate_battlemap_coords.py permet la
+ * conversion définitive, avec sauvegarde préalable.
  *
- * Repli : si le canvas n'est pas supporté ou si le JSON des tokens est
- * invalide, BattlemapCanvas.create() renvoie null et le template garde
- * l'ancien rendu DOM (présent dans la page, masqué seulement quand le
- * canvas prend le relais).
+ * Grille : définie en NOMBRE DE COLONNES de la carte (option
+ * gridColumns, persistée côté combat par le serveur :
+ * combat.battlemap_grid_cols), la case vaut largeur_image / colonnes.
+ * Fini le réglage en pixels écran propre à chaque navigateur.
+ *
+ * Options :
+ *   board, tokens, combatants, activeId, mediaUrl, canDrag,
+ *   onTokenMoved(tokenId, xPctImage, yPctImage),
+ *   gridColumns (int|null), coordsVersion (1|2),
+ *   onGridColumnsChanged(cols), canEditGrid (bool, défaut true)
  */
 (function (global) {
     'use strict';
 
-    var GRID_STORAGE_KEY = 'exalquest-battlemap-grid-px';
+    var GRID_COLS_STORAGE_KEY = 'exalquest-battlemap-grid-cols';
     var SNAP_STORAGE_KEY = 'exalquest-battlemap-snap';
-    var DEFAULT_GRID_PX = 50;
-    var MIN_GRID_PX = 10;
-    var MAX_GRID_PX = 200;
+    var DEFAULT_GRID_COLS = 20;
+    var MIN_GRID_COLS = 4;
+    var MAX_GRID_COLS = 80;
     var TOKEN_COLORS = [
         '#b33939', '#227093', '#218c74', '#8854d0', '#cd6133',
         '#474787', '#2d98da', '#20bf6b', '#a55eea', '#4b6584'
@@ -54,14 +56,14 @@
         return TOKEN_COLORS[n % TOKEN_COLORS.length];
     }
 
-    function loadGridPx() {
+    function loadGridCols() {
         try {
-            var raw = parseInt(global.localStorage.getItem(GRID_STORAGE_KEY), 10);
+            var raw = parseInt(global.localStorage.getItem(GRID_COLS_STORAGE_KEY), 10);
             if (Number.isFinite(raw)) {
-                return clamp(raw, MIN_GRID_PX, MAX_GRID_PX);
+                return clamp(raw, MIN_GRID_COLS, MAX_GRID_COLS);
             }
-        } catch (error) { /* stockage indisponible : valeur par défaut */ }
-        return DEFAULT_GRID_PX;
+        } catch (error) { /* stockage indisponible */ }
+        return DEFAULT_GRID_COLS;
     }
 
     function loadSnap() {
@@ -71,14 +73,11 @@
                 return raw === '1';
             }
         } catch (error) { /* stockage indisponible */ }
-        return true; // aimantation activée par défaut
+        return true;
     }
 
     function BattlemapCanvas(options) {
-        this.board = options.board;                 // conteneur (position: relative)
-        // Le module crée son propre <canvas> dans le plateau et signale
-        // la prise de relais par une classe : l'ancien rendu DOM (repli)
-        // est alors masqué par CSS, sans être supprimé de la page.
+        this.board = options.board;
         this.wrap = document.createElement('div');
         this.wrap.className = 'battlemap-canvas-wrap';
         this.canvas = document.createElement('canvas');
@@ -88,34 +87,41 @@
         this.board.appendChild(this.wrap);
         this.board.classList.add('battlemap-board--canvas-active');
         this.ctx = this.canvas.getContext('2d');
-        this.combatants = options.combatants || []; // [{id,label,name,portraitUrl,type}]
-        this.tokens = options.tokens || {};         // {"<id>": {x: %, y: %}}
+        this.combatants = options.combatants || [];
         this.canDrag = options.canDrag || function () { return false; };
         this.onTokenMoved = options.onTokenMoved || function () {};
+        this.onGridColumnsChanged = options.onGridColumnsChanged || function () {};
+        this.canEditGrid = options.canEditGrid !== false;
         this.activeId = options.activeId || null;
-        this.states = {};                           // {id: {dead, fled}}
+        this.states = {};
         (options.combatants || []).forEach(function (c) {
             this.states[c.id] = { dead: !!c.dead, fled: !!c.fled };
         }, this);
 
-        this.gridPx = loadGridPx();
+        // Lot C : la grille du combat (serveur) prime sur la préférence
+        // locale ; coordsVersion 1 = positions legacy % plateau.
+        this.coordsVersion = options.coordsVersion === 1 ? 1 : 2;
+        this.gridColumns = Number.isFinite(Number(options.gridColumns)) && Number(options.gridColumns) > 0
+            ? clamp(Math.round(Number(options.gridColumns)), MIN_GRID_COLS, MAX_GRID_COLS)
+            : loadGridCols();
+        this.tokens = {}; // TOUJOURS en % image en interne
+        this.setTokens(options.tokens || {}, this.coordsVersion);
         this.snap = loadSnap();
-        this.mode = 'move';                         // 'move' | 'measure'
+        this.mode = 'move';
 
-        // Vue (viewport) : scale + translation, en pixels CSS du plateau.
         this.view = { scale: 1, ox: 0, oy: 0 };
-        this.width = 0;   // taille CSS du plateau
+        this.width = 0;
         this.height = 0;
 
-        this.background = null;                     // HTMLImageElement
-        this.backgroundRect = null;                 // {x,y,w,h} monde (contain)
-        this.portraits = {};                        // {id: HTMLImageElement}
+        this.background = null;
+        this.backgroundRect = null;
+        this.portraits = {};
 
-        this.pointers = new Map();                  // pointerId -> {x, y}
-        this.dragToken = null;                      // {id, dx, dy} en monde
-        this.panStart = null;                       // {x, y, ox, oy}
-        this.pinchStart = null;                     // {dist, scale, cx, cy, ox, oy}
-        this.measure = null;                        // {x1, y1, x2, y2} en monde
+        this.pointers = new Map();
+        this.dragToken = null;
+        this.panStart = null;
+        this.pinchStart = null;
+        this.measure = null;
 
         this._bindEvents();
         this._loadPortraits();
@@ -125,14 +131,11 @@
         this.resize();
     }
 
-    /* ---------- Création / repli ---------- */
-
     BattlemapCanvas.create = function (options) {
         try {
             if (!options || !options.board) {
                 return null;
             }
-            // JSON des tokens invalide -> repli sur l'ancien rendu.
             if (typeof options.tokens !== 'object' || options.tokens === null || Array.isArray(options.tokens)) {
                 return null;
             }
@@ -147,9 +150,6 @@
         }
     };
 
-    // Désactivation (ex. le MJ remplace l'image par une vidéo en cours de
-    // session) : le canvas se retire et l'ancien rendu DOM redevient
-    // visible, exactement comme le repli initial.
     BattlemapCanvas.prototype.destroy = function () {
         if (this._resizeObserver) {
             this._resizeObserver.disconnect();
@@ -158,6 +158,7 @@
             this.wrap.parentNode.removeChild(this.wrap);
         }
         this.board.classList.remove('battlemap-board--canvas-active');
+        this.board.classList.remove('battlemap-board--ratio');
     };
 
     /* ---------- Données ---------- */
@@ -176,7 +177,14 @@
         var img = new Image();
         img.onload = function () {
             this.background = img;
+            this._applyBoardRatio();
             this._computeBackgroundRect();
+            // L'image est connue : les positions legacy peuvent enfin
+            // être converties exactement (géométrie contain du plateau).
+            if (this._pendingLegacyTokens) {
+                this.setTokens(this._pendingLegacyTokens, 1);
+                this._pendingLegacyTokens = null;
+            }
             this.draw();
         }.bind(this);
         img.onerror = function () {
@@ -185,6 +193,16 @@
             this.draw();
         }.bind(this);
         img.src = url;
+    };
+
+    // Lot C1 : le plateau épouse le ratio réel de l'image.
+    BattlemapCanvas.prototype._applyBoardRatio = function () {
+        if (!this.background || !this.background.naturalWidth) { return; }
+        var w = this.background.naturalWidth;
+        var h = this.background.naturalHeight;
+        this.board.classList.add('battlemap-board--ratio');
+        this.board.style.setProperty('--bm-ratio', w + ' / ' + h);
+        this.board.style.setProperty('--bm-ratio-num', String(w / h));
     };
 
     BattlemapCanvas.prototype._loadPortraits = function () {
@@ -207,14 +225,53 @@
         this.draw();
     };
 
-    BattlemapCanvas.prototype.setTokens = function (tokens) {
-        if (tokens && typeof tokens === 'object' && !Array.isArray(tokens)) {
-            this.tokens = tokens;
-            this.draw();
+    // Conversion legacy (% plateau) -> % image, miroir de
+    // app/utils/battlemap_coords.py (board_pct_to_image_pct).
+    BattlemapCanvas.prototype._boardPctToImagePct = function (xPct, yPct) {
+        if (!this.backgroundRect || !this.width || !this.height) {
+            return { x: clamp(Number(xPct) || 0, 0, 100), y: clamp(Number(yPct) || 0, 0, 100) };
         }
+        var r = this.backgroundRect;
+        var wx = (clamp(Number(xPct) || 0, 0, 100) / 100) * this.width;
+        var wy = (clamp(Number(yPct) || 0, 0, 100) / 100) * this.height;
+        return {
+            x: clamp((wx - r.x) / r.w * 100, 0, 100),
+            y: clamp((wy - r.y) / r.h * 100, 0, 100)
+        };
     };
 
-    // Réception d'un DIFF distant (Socket.IO) : un seul token à jour.
+    BattlemapCanvas.prototype.setTokens = function (tokens, version) {
+        if (!tokens || typeof tokens !== 'object' || Array.isArray(tokens)) { return; }
+        var useVersion = version === 1 ? 1 : this.coordsVersion;
+        var converted = {};
+        Object.keys(tokens).forEach(function (id) {
+            var pos = tokens[id] || {};
+            if (useVersion === 1) {
+                // Sans image chargée, la géométrie exacte est inconnue :
+                // on diffère la conversion au chargement de l'image.
+                if (!this.backgroundRect) {
+                    this._pendingLegacyTokens = tokens;
+                    converted[String(id)] = {
+                        x: clamp(Number(pos.x) || 0, 0, 100),
+                        y: clamp(Number(pos.y) || 0, 0, 100)
+                    };
+                    return;
+                }
+                converted[String(id)] = this._boardPctToImagePct(pos.x, pos.y);
+            } else {
+                converted[String(id)] = {
+                    x: clamp(Number(pos.x) || 0, 0, 100),
+                    y: clamp(Number(pos.y) || 0, 0, 100)
+                };
+            }
+        }, this);
+        this.tokens = converted;
+        this.draw();
+    };
+
+    // Réception d'un DIFF distant : positions TOUJOURS en % image
+    // (les émetteurs post-lot C émettent en % image ; un émetteur
+    // legacy est converti par le serveur avant relais — voir combat.py).
     BattlemapCanvas.prototype.setTokenPosition = function (tokenId, xPct, yPct) {
         this.tokens[String(tokenId)] = {
             x: clamp(Number(xPct) || 0, 0, 100),
@@ -227,15 +284,32 @@
         return { x: 8 + index * 6, y: 10 + (index % 5) * 15 };
     };
 
+    // Position monde (pixels canvas) d'un token, depuis son % image.
     BattlemapCanvas.prototype.tokenWorldPos = function (combatant, index) {
         var pos = this.tokens[String(combatant.id)] || this.defaultPosition(index);
+        var area = this.backgroundRect || { x: 0, y: 0, w: this.width, h: this.height };
         return {
-            x: (clamp(Number(pos.x) || 0, 0, 100) / 100) * this.width,
-            y: (clamp(Number(pos.y) || 0, 0, 100) / 100) * this.height
+            x: area.x + (clamp(Number(pos.x) || 0, 0, 100) / 100) * area.w,
+            y: area.y + (clamp(Number(pos.y) || 0, 0, 100) / 100) * area.h
         };
     };
 
-    /* ---------- Vue / coordonnées ---------- */
+    // % image depuis un point monde.
+    BattlemapCanvas.prototype.worldToImagePct = function (world) {
+        var area = this.backgroundRect || { x: 0, y: 0, w: this.width, h: this.height };
+        return {
+            x: clamp((world.x - area.x) / area.w * 100, 0, 100),
+            y: clamp((world.y - area.y) / area.h * 100, 0, 100)
+        };
+    };
+
+    // Taille d'une case en pixels monde : largeur image / colonnes.
+    BattlemapCanvas.prototype.gridCellPx = function () {
+        var area = this.backgroundRect || { x: 0, y: 0, w: this.width, h: this.height };
+        return area.w / this.gridColumns;
+    };
+
+    /* ---------- Vue / coordonnées écran ---------- */
 
     BattlemapCanvas.prototype.resize = function () {
         var rect = this.board.getBoundingClientRect();
@@ -256,7 +330,6 @@
             this.backgroundRect = null;
             return;
         }
-        // "contain" : l'image n'est jamais étirée, bandes neutres si besoin.
         var scale = Math.min(
             this.width / this.background.naturalWidth,
             this.height / this.background.naturalHeight
@@ -278,10 +351,12 @@
         this.draw();
     };
 
-    BattlemapCanvas.prototype.setGridPx = function (px) {
-        var value = clamp(Math.round(Number(px) || DEFAULT_GRID_PX), MIN_GRID_PX, MAX_GRID_PX);
-        this.gridPx = value;
-        try { global.localStorage.setItem(GRID_STORAGE_KEY, String(value)); } catch (error) { /* ignore */ }
+    // Lot C2 : grille en nombre de colonnes de la carte.
+    BattlemapCanvas.prototype.setGridColumns = function (cols) {
+        var value = clamp(Math.round(Number(cols) || DEFAULT_GRID_COLS), MIN_GRID_COLS, MAX_GRID_COLS);
+        this.gridColumns = value;
+        try { global.localStorage.setItem(GRID_COLS_STORAGE_KEY, String(value)); } catch (error) { /* ignore */ }
+        this.onGridColumnsChanged(value);
         this.draw();
         return value;
     };
@@ -324,6 +399,8 @@
 
     BattlemapCanvas.prototype._drawGrid = function (ctx) {
         var area = this.backgroundRect || { x: 0, y: 0, w: this.width, h: this.height };
+        var cell = this.gridCellPx();
+        if (!cell || !Number.isFinite(cell)) { return; }
         ctx.save();
         ctx.beginPath();
         ctx.rect(area.x, area.y, area.w, area.h);
@@ -331,11 +408,11 @@
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
         ctx.lineWidth = 1 / this.view.scale;
         ctx.beginPath();
-        for (var x = area.x; x <= area.x + area.w + 0.5; x += this.gridPx) {
+        for (var x = area.x; x <= area.x + area.w + 0.5; x += cell) {
             ctx.moveTo(x, area.y);
             ctx.lineTo(x, area.y + area.h);
         }
-        for (var y = area.y; y <= area.y + area.h + 0.5; y += this.gridPx) {
+        for (var y = area.y; y <= area.y + area.h + 0.5; y += cell) {
             ctx.moveTo(area.x, y);
             ctx.lineTo(area.x + area.w, y);
         }
@@ -344,7 +421,7 @@
     };
 
     BattlemapCanvas.prototype.tokenRadius = function () {
-        return clamp(this.gridPx * 0.42, 16, 30);
+        return clamp(this.gridCellPx() * 0.42, 16, 30);
     };
 
     BattlemapCanvas.prototype._drawTokens = function (ctx) {
@@ -357,7 +434,6 @@
             ctx.save();
             if (inactive) { ctx.globalAlpha = 0.55; }
 
-            // Anneau d'état : jaune pour le combattant actif.
             ctx.beginPath();
             ctx.arc(pos.x, pos.y, radius + 2.5 / this.view.scale, 0, Math.PI * 2);
             ctx.fillStyle = String(this.activeId) === String(c.id) ? '#f5c542' : '#ffffff';
@@ -402,8 +478,8 @@
         var dx = this.measure.x2 - this.measure.x1;
         var dy = this.measure.y2 - this.measure.y1;
         var px = Math.sqrt(dx * dx + dy * dy);
-        var cells = px / this.gridPx;
-        var feet = cells * 5; // 1 case = 5 pieds
+        var cells = px / this.gridCellPx();
+        var feet = cells * 5;
         return cells.toFixed(1).replace('.', ',') + ' cases • ' + Math.round(feet) + ' pi';
     };
 
@@ -475,7 +551,6 @@
             self.pointers.set(event.pointerId, point);
 
             if (self.pointers.size === 2) {
-                // Début de pincement : on annule le glisser en cours.
                 var pts = Array.from(self.pointers.values());
                 self.dragToken = null;
                 self.panStart = null;
@@ -523,7 +598,6 @@
                 var cy = (pts[0].y + pts[1].y) / 2;
                 if (self.pinchStart.dist > 0) {
                     var newScale = clamp(self.pinchStart.scale * (dist / self.pinchStart.dist), 0.4, 4);
-                    // Zoom centré sur le point de pincement initial.
                     var wx = (self.pinchStart.cx - self.pinchStart.ox) / self.pinchStart.scale;
                     var wy = (self.pinchStart.cy - self.pinchStart.oy) / self.pinchStart.scale;
                     self.view.scale = newScale;
@@ -540,12 +614,12 @@
                 self.measure.y2 = world.y;
                 self.draw();
             } else if (self.dragToken) {
-                var nx = clamp(world.x - self.dragToken.dx, 0, self.width);
-                var ny = clamp(world.y - self.dragToken.dy, 0, self.height);
-                self.tokens[String(self.dragToken.id)] = {
-                    x: (nx / self.width) * 100,
-                    y: (ny / self.height) * 100
-                };
+                // Lot C : le glisser travaille en % IMAGE.
+                var target = self.worldToImagePct({
+                    x: world.x - self.dragToken.dx,
+                    y: world.y - self.dragToken.dy
+                });
+                self.tokens[String(self.dragToken.id)] = { x: target.x, y: target.y };
                 self.draw();
             } else if (self.panStart) {
                 self.view.ox = self.panStart.ox + (point.x - self.panStart.x);
@@ -567,17 +641,14 @@
                     var xPct = clamp(Number(pos.x) || 0, 0, 100);
                     var yPct = clamp(Number(pos.y) || 0, 0, 100);
                     if (self.snap) {
-                        // Aimantation : centre de la case la plus proche.
-                        var wx = (xPct / 100) * self.width;
-                        var wy = (yPct / 100) * self.height;
-                        wx = (Math.floor(wx / self.gridPx) + 0.5) * self.gridPx;
-                        wy = (Math.floor(wy / self.gridPx) + 0.5) * self.gridPx;
-                        xPct = clamp((wx / self.width) * 100, 0, 100);
-                        yPct = clamp((wy / self.height) * 100, 0, 100);
+                        // Aimantation : centre de la case (grille en
+                        // colonnes de la carte) la plus proche, en % image.
+                        var cellPct = 100 / self.gridColumns;
+                        xPct = clamp((Math.floor(xPct / cellPct) + 0.5) * cellPct, 0, 100);
+                        yPct = clamp((Math.floor(yPct / cellPct) + 0.5) * cellPct, 0, 100);
                         self.tokens[String(tokenId)] = { x: xPct, y: yPct };
                     }
                     self.draw();
-                    // DIFF : seul le token déplacé est transmis à l'appelant.
                     self.onTokenMoved(tokenId, xPct, yPct);
                 }
             }
@@ -603,45 +674,46 @@
 
     /* ---------- Barre d'outils partagée ---------- */
 
-    // Construit les contrôles (grille, aimantation, mesure, recentrage)
-    // dans le conteneur fourni et les branche sur le moteur.
     BattlemapCanvas.prototype.buildToolbar = function (container) {
         if (!container) { return; }
         var self = this;
         container.innerHTML = '';
 
         var gridLabel = document.createElement('span');
-        gridLabel.textContent = 'Grille (px) :';
+        gridLabel.textContent = 'Grille (colonnes de la carte) :';
         container.appendChild(gridLabel);
 
         var minus = document.createElement('button');
         minus.type = 'button';
         minus.className = 'btn-secondary';
         minus.textContent = '−';
-        minus.setAttribute('aria-label', 'Réduire la taille de case');
+        minus.setAttribute('aria-label', 'Réduire le nombre de colonnes');
+        minus.disabled = !this.canEditGrid;
         container.appendChild(minus);
 
         var input = document.createElement('input');
         input.type = 'number';
-        input.min = String(MIN_GRID_PX);
-        input.max = String(MAX_GRID_PX);
+        input.min = String(MIN_GRID_COLS);
+        input.max = String(MAX_GRID_COLS);
         input.step = '1';
-        input.value = String(this.gridPx);
-        input.setAttribute('aria-label', 'Taille de case en pixels');
+        input.value = String(this.gridColumns);
+        input.setAttribute('aria-label', 'Nombre de colonnes de la grille');
+        input.disabled = !this.canEditGrid;
         container.appendChild(input);
 
         var plus = document.createElement('button');
         plus.type = 'button';
         plus.className = 'btn-secondary';
         plus.textContent = '+';
-        plus.setAttribute('aria-label', 'Augmenter la taille de case');
+        plus.setAttribute('aria-label', 'Augmenter le nombre de colonnes');
+        plus.disabled = !this.canEditGrid;
         container.appendChild(plus);
 
         var applyGrid = function (value) {
-            input.value = String(self.setGridPx(value));
+            input.value = String(self.setGridColumns(value));
         };
-        minus.addEventListener('click', function () { applyGrid(self.gridPx - 5); });
-        plus.addEventListener('click', function () { applyGrid(self.gridPx + 5); });
+        minus.addEventListener('click', function () { applyGrid(self.gridColumns - 1); });
+        plus.addEventListener('click', function () { applyGrid(self.gridColumns + 1); });
         input.addEventListener('change', function () { applyGrid(input.value); });
 
         var snapLabel = document.createElement('label');
@@ -683,4 +755,7 @@
     };
 
     global.BattlemapCanvas = BattlemapCanvas;
+    BattlemapCanvas.MIN_GRID_COLS = MIN_GRID_COLS;
+    BattlemapCanvas.MAX_GRID_COLS = MAX_GRID_COLS;
+    BattlemapCanvas.DEFAULT_GRID_COLS = DEFAULT_GRID_COLS;
 })(window);
