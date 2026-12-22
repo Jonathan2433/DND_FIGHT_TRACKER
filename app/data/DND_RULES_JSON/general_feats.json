@@ -1,0 +1,942 @@
+[
+ {
+  "id": "ability_score_improvement",
+  "name_en": "Ability Score Improvement",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": true,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": "special:asi",
+  "ability_increase": null,
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "ability_increase_todo": "Caractéristique du demi-don à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "actor",
+  "name_en": "Actor",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": {
+   "charisma": 13
+  },
+  "ability_increase": "charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null."
+ },
+ {
+  "id": "athlete",
+  "name_en": "Athlete",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": {
+   "any_of": [
+    {
+     "strength": 13
+    },
+    {
+     "dexterity": 13
+    }
+   ]
+  },
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null."
+ },
+ {
+  "id": "charger",
+  "name_en": "Charger",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": {
+   "any_of": [
+    {
+     "strength": 13
+    },
+    {
+     "dexterity": 13
+    }
+   ]
+  },
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null."
+ },
+ {
+  "id": "chef",
+  "name_en": "Chef",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "constitution_or_wisdom",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "crossbow_expert",
+  "name_en": "Crossbow Expert",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": {
+   "dexterity": 13
+  },
+  "ability_increase": "dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null."
+ },
+ {
+  "id": "crusher",
+  "name_en": "Crusher",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_constitution",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "defensive_duelist",
+  "name_en": "Defensive Duelist",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": {
+   "dexterity": 13
+  },
+  "ability_increase": "dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null."
+ },
+ {
+  "id": "dual_wielder",
+  "name_en": "Dual Wielder",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": {
+   "any_of": [
+    {
+     "strength": 13
+    },
+    {
+     "dexterity": 13
+    }
+   ]
+  },
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null."
+ },
+ {
+  "id": "durable",
+  "name_en": "Durable",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "constitution",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "elemental_adept",
+  "name_en": "Elemental Adept",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": true,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": {
+   "feature": "spellcasting_or_pact_magic"
+  },
+  "ability_increase": "intelligence_wisdom_or_charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null."
+ },
+ {
+  "id": "fey_touched",
+  "name_en": "Fey-Touched",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "intelligence_wisdom_or_charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "grappler",
+  "name_en": "Grappler",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": {
+   "any_of": [
+    {
+     "strength": 13
+    },
+    {
+     "dexterity": 13
+    }
+   ]
+  },
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null."
+ },
+ {
+  "id": "great_weapon_master",
+  "name_en": "Great Weapon Master",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "heavily_armored",
+  "name_en": "Heavily Armored",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "heavy_armor_master",
+  "name_en": "Heavy Armor Master",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_constitution",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "inspiring_leader",
+  "name_en": "Inspiring Leader",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "wisdom_or_charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "keen_mind",
+  "name_en": "Keen Mind",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "intelligence",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "lightly_armored",
+  "name_en": "Lightly Armored",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "mage_slayer",
+  "name_en": "Mage Slayer",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "martial_weapon_training",
+  "name_en": "Martial Weapon Training",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "medium_armor_master",
+  "name_en": "Medium Armor Master",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": null,
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé.",
+  "ability_increase_todo": "Caractéristique du demi-don à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "moderately_armored",
+  "name_en": "Moderately Armored",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "mounted_combatant",
+  "name_en": "Mounted Combatant",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "wisdom",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "observant",
+  "name_en": "Observant",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "intelligence_or_wisdom",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "piercer",
+  "name_en": "Piercer",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "poisoner",
+  "name_en": "Poisoner",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "polearm_master",
+  "name_en": "Polearm Master",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "resilient",
+  "name_en": "Resilient",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "any",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "ritual_caster",
+  "name_en": "Ritual Caster",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "intelligence_wisdom_or_charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "sentinel",
+  "name_en": "Sentinel",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "shadow_touched",
+  "name_en": "Shadow-Touched",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "intelligence_wisdom_or_charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "sharpshooter",
+  "name_en": "Sharpshooter",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "shield_master",
+  "name_en": "Shield Master",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "skill_expert",
+  "name_en": "Skill Expert",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "any",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "skulker",
+  "name_en": "Skulker",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "slasher",
+  "name_en": "Slasher",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "speedy",
+  "name_en": "Speedy",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "dexterity_or_constitution",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "spell_sniper",
+  "name_en": "Spell Sniper",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "intelligence_wisdom_or_charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "telekinetic",
+  "name_en": "Telekinetic",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "intelligence_wisdom_or_charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "telepathic",
+  "name_en": "Telepathic",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "intelligence_wisdom_or_charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "war_caster",
+  "name_en": "War Caster",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "intelligence_wisdom_or_charisma",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ },
+ {
+  "id": "weapon_master",
+  "name_en": "Weapon Master",
+  "name_fr": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "feat",
+  "feat_category": "general",
+  "available_at_character_level_1": false,
+  "repeatable": false,
+  "prerequisites": [
+   {
+    "type": "level",
+    "value": 4
+   }
+  ],
+  "prerequisite_extra": null,
+  "ability_increase": "strength_or_dexterity",
+  "source": "PHB 2024 feat list (Roll20 Compendium / dnd2024.wikidot.com feat:all, consultés le 2026-12-22)",
+  "description_todo": "Description et nom FR non reproduits — PHB 2024 fermé ; prérequis spécifiques et demi-don à confirmer sur le livre quand 'prerequisite_extra' est null.",
+  "prerequisite_extra_todo": "Prérequis spécifique éventuel (caractéristique/aptitude) à vérifier sur le PHB 2024 imprimé."
+ }
+]
