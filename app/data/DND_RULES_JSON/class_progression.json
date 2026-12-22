@@ -1,0 +1,5077 @@
+{
+ "_meta": {
+  "rules_version": "dnd_5_2024",
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + dnd2024.wikidot.com)",
+  "note": "Noms d'aptitudes et compteurs issus du dossier de recherche (SRD 5.2/5.2.1 + tables PHB 2024 reproduites). Les descriptions détaillées des aptitudes ne sont PAS reproduites (PHB fermé) : voir 'description_todo'. Points PHB non vérifiés (recherche §10) : aucun n'est codé ici — voir PHB_UNVERIFIED_FLAGS dans le moteur de montée de niveau.",
+  "description_todo": "Descriptions des aptitudes non reproduites — PHB 2024 fermé (seuls les noms, niveaux et compteurs sourcés sont tracés)."
+ },
+ "shared_tables": {
+  "full_caster_slots": [
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    3,
+    2
+   ],
+   [
+    4,
+    3,
+    3
+   ],
+   [
+    4,
+    3,
+    3,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    2
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1
+   ]
+  ],
+  "half_caster_slots": [
+   [
+    2
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    3,
+    2
+   ],
+   [
+    4,
+    3,
+    2
+   ],
+   [
+    4,
+    3,
+    3
+   ],
+   [
+    4,
+    3,
+    3
+   ],
+   [
+    4,
+    3,
+    3,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    2
+   ],
+   [
+    4,
+    3,
+    3,
+    2
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   [
+    4,
+    3,
+    3,
+    3,
+    2
+   ]
+  ],
+  "prepared_spells": {
+   "bard_cleric_druid": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "wizard": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "sorcerer": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "half": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    14,
+    14,
+    15,
+    15
+   ],
+   "warlock": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    15,
+    15
+   ]
+  },
+  "cantrips_known": {
+   "bard_druid_warlock": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "cleric_wizard": [
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "sorcerer": [
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ]
+  },
+  "proficiency_bonus_by_total_level": [
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   5,
+   5,
+   5,
+   5,
+   6,
+   6,
+   6,
+   6
+  ],
+  "xp_thresholds": [
+   0,
+   300,
+   900,
+   2700,
+   6500,
+   14000,
+   23000,
+   34000,
+   48000,
+   64000,
+   85000,
+   100000,
+   120000,
+   140000,
+   165000,
+   195000,
+   225000,
+   265000,
+   305000,
+   355000
+  ]
+ },
+ "classes": {
+  "barbarian": {
+   "hit_die": 12,
+   "fixed_hp": 7,
+   "mc_prereq": {
+    "strength": 13
+   },
+   "caster_type": "none",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    6,
+    10,
+    14
+   ],
+   "multiclass_proficiencies_gained": [
+    "shields",
+    "martial_weapons"
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 2,
+      "rage_damage": 2,
+      "weapon_mastery": 2
+     }
+    },
+    {
+     "level": 2,
+     "features": [
+      "Attaque téméraire",
+      "Sens du danger"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 2,
+      "rage_damage": 2,
+      "weapon_mastery": 2
+     }
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe",
+      "Fureur primale"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "rages": 3,
+      "rage_damage": 2,
+      "weapon_mastery": 2
+     }
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 3,
+      "rage_damage": 2,
+      "weapon_mastery": 3
+     }
+    },
+    {
+     "level": 5,
+     "features": [
+      "Attaque supplémentaire",
+      "Mouvement rapide"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 3,
+      "rage_damage": 2,
+      "weapon_mastery": 3
+     }
+    },
+    {
+     "level": 6,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "rages": 4,
+      "rage_damage": 2,
+      "weapon_mastery": 3
+     }
+    },
+    {
+     "level": 7,
+     "features": [
+      "Instinct sauvage",
+      "Bond instinctif"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 4,
+      "rage_damage": 2,
+      "weapon_mastery": 3
+     }
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 4,
+      "rage_damage": 2,
+      "weapon_mastery": 3
+     }
+    },
+    {
+     "level": 9,
+     "features": [
+      "Frappe brutale"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 4,
+      "rage_damage": 3,
+      "weapon_mastery": 3
+     }
+    },
+    {
+     "level": 10,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "rages": 4,
+      "rage_damage": 3,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 11,
+     "features": [
+      "Rage implacable"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 4,
+      "rage_damage": 3,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 5,
+      "rage_damage": 3,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 13,
+     "features": [
+      "Frappe brutale améliorée"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 5,
+      "rage_damage": 3,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 14,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "rages": 5,
+      "rage_damage": 3,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 15,
+     "features": [
+      "Rage persistante"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 5,
+      "rage_damage": 3,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 5,
+      "rage_damage": 4,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 17,
+     "features": [
+      "Frappe brutale améliorée"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 6,
+      "rage_damage": 4,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 18,
+     "features": [
+      "Puissance indomptable"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 6,
+      "rage_damage": 4,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 6,
+      "rage_damage": 4,
+      "weapon_mastery": 4
+     }
+    },
+    {
+     "level": 20,
+     "features": [
+      "Champion primordial"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "rages": 6,
+      "rage_damage": 4,
+      "weapon_mastery": 4
+     }
+    }
+   ]
+  },
+  "bard": {
+   "hit_die": 8,
+   "fixed_hp": 5,
+   "mc_prereq": {
+    "charisma": 13
+   },
+   "caster_type": "full",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    6,
+    14
+   ],
+   "multiclass_proficiencies_gained": [
+    "light_armor",
+    "skill_choice:1",
+    "instrument:1"
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 6
+     },
+     "spell_slots": [
+      2
+     ],
+     "prepared_spells": 4,
+     "cantrips_known": 2
+    },
+    {
+     "level": 2,
+     "features": [
+      "Expertise",
+      "Touche-à-tout"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 6
+     },
+     "spell_slots": [
+      3
+     ],
+     "prepared_spells": 5,
+     "cantrips_known": 2
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "bardic_inspiration_die": 6
+     },
+     "spell_slots": [
+      4,
+      2
+     ],
+     "prepared_spells": 6,
+     "cantrips_known": 2
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 6
+     },
+     "spell_slots": [
+      4,
+      3
+     ],
+     "prepared_spells": 7,
+     "cantrips_known": 3
+    },
+    {
+     "level": 5,
+     "features": [
+      "Source d'inspiration"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 8
+     },
+     "spell_slots": [
+      4,
+      3,
+      2
+     ],
+     "prepared_spells": 9,
+     "cantrips_known": 3
+    },
+    {
+     "level": 6,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "bardic_inspiration_die": 8
+     },
+     "spell_slots": [
+      4,
+      3,
+      3
+     ],
+     "prepared_spells": 10,
+     "cantrips_known": 3
+    },
+    {
+     "level": 7,
+     "features": [
+      "Contre-charme"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 8
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 11,
+     "cantrips_known": 3
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 8
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 12,
+     "cantrips_known": 3
+    },
+    {
+     "level": 9,
+     "features": [
+      "Expertise"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 8
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 14,
+     "cantrips_known": 3
+    },
+    {
+     "level": 10,
+     "features": [
+      "Secrets magiques"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 10
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 15,
+     "cantrips_known": 4
+    },
+    {
+     "level": 11,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 10
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 4
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 10
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 4
+    },
+    {
+     "level": 13,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 10
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 17,
+     "cantrips_known": 4
+    },
+    {
+     "level": 14,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "bardic_inspiration_die": 10
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 17,
+     "cantrips_known": 4
+    },
+    {
+     "level": 15,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 12
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 18,
+     "cantrips_known": 4
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 12
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 18,
+     "cantrips_known": 4
+    },
+    {
+     "level": 17,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 12
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 19,
+     "cantrips_known": 4
+    },
+    {
+     "level": 18,
+     "features": [
+      "Inspiration supérieure"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 12
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 20,
+     "cantrips_known": 4
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 12
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 21,
+     "cantrips_known": 4
+    },
+    {
+     "level": 20,
+     "features": [
+      "Mots de la Création"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "bardic_inspiration_die": 12
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 22,
+     "cantrips_known": 4
+    }
+   ]
+  },
+  "cleric": {
+   "hit_die": 8,
+   "fixed_hp": 5,
+   "mc_prereq": {
+    "wisdom": 13
+   },
+   "caster_type": "full",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    6,
+    17
+   ],
+   "multiclass_proficiencies_gained": [
+    "light_armor",
+    "medium_armor",
+    "shields"
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      2
+     ],
+     "prepared_spells": 4,
+     "cantrips_known": 3
+    },
+    {
+     "level": 2,
+     "features": [
+      "Impulsion divine"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      3
+     ],
+     "prepared_spells": 5,
+     "cantrips_known": 3
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe (Domaine)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      4,
+      2
+     ],
+     "prepared_spells": 6,
+     "cantrips_known": 3
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      4,
+      3
+     ],
+     "prepared_spells": 7,
+     "cantrips_known": 4
+    },
+    {
+     "level": 5,
+     "features": [
+      "Calciner les morts-vivants"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      4,
+      3,
+      2
+     ],
+     "prepared_spells": 9,
+     "cantrips_known": 4
+    },
+    {
+     "level": 6,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3
+     ],
+     "prepared_spells": 10,
+     "cantrips_known": 4
+    },
+    {
+     "level": 7,
+     "features": [
+      "Frappes bénies"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 11,
+     "cantrips_known": 4
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 12,
+     "cantrips_known": 4
+    },
+    {
+     "level": 9,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 14,
+     "cantrips_known": 4
+    },
+    {
+     "level": 10,
+     "features": [
+      "Intervention divine"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 15,
+     "cantrips_known": 5
+    },
+    {
+     "level": 11,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 5
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 5
+    },
+    {
+     "level": 13,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 17,
+     "cantrips_known": 5
+    },
+    {
+     "level": 14,
+     "features": [
+      "Frappes bénies améliorées"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 17,
+     "cantrips_known": 5
+    },
+    {
+     "level": 15,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 18,
+     "cantrips_known": 5
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 18,
+     "cantrips_known": 5
+    },
+    {
+     "level": 17,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 19,
+     "cantrips_known": 5
+    },
+    {
+     "level": 18,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 4
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 20,
+     "cantrips_known": 5
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 4
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 21,
+     "cantrips_known": 5
+    },
+    {
+     "level": 20,
+     "features": [
+      "Intervention divine supérieure"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "channel_divinity": 4
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 22,
+     "cantrips_known": 5
+    }
+   ]
+  },
+  "druid": {
+   "hit_die": 8,
+   "fixed_hp": 5,
+   "mc_prereq": {
+    "wisdom": 13
+   },
+   "caster_type": "full",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    6,
+    10,
+    14
+   ],
+   "multiclass_proficiencies_gained": [
+    "light_armor",
+    "shields"
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      2
+     ],
+     "prepared_spells": 4,
+     "cantrips_known": 2
+    },
+    {
+     "level": 2,
+     "features": [
+      "Forme sauvage"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 2,
+      "wild_shape_max_cr": 0.25
+     },
+     "spell_slots": [
+      3
+     ],
+     "prepared_spells": 5,
+     "cantrips_known": 2
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe (Cercle)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "wild_shape_uses": 2,
+      "wild_shape_max_cr": 0.25
+     },
+     "spell_slots": [
+      4,
+      2
+     ],
+     "prepared_spells": 6,
+     "cantrips_known": 2
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 2,
+      "wild_shape_max_cr": 0.5
+     },
+     "spell_slots": [
+      4,
+      3
+     ],
+     "prepared_spells": 7,
+     "cantrips_known": 3
+    },
+    {
+     "level": 5,
+     "features": [
+      "Résurgence sauvage"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 2,
+      "wild_shape_max_cr": 0.5
+     },
+     "spell_slots": [
+      4,
+      3,
+      2
+     ],
+     "prepared_spells": 9,
+     "cantrips_known": 3
+    },
+    {
+     "level": 6,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 0.5
+     },
+     "spell_slots": [
+      4,
+      3,
+      3
+     ],
+     "prepared_spells": 10,
+     "cantrips_known": 3
+    },
+    {
+     "level": 7,
+     "features": [
+      "Furie élémentaire"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 0.5
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 11,
+     "cantrips_known": 3
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 12,
+     "cantrips_known": 3
+    },
+    {
+     "level": 9,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 14,
+     "cantrips_known": 3
+    },
+    {
+     "level": 10,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 15,
+     "cantrips_known": 4
+    },
+    {
+     "level": 11,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 4
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 4
+    },
+    {
+     "level": 13,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 17,
+     "cantrips_known": 4
+    },
+    {
+     "level": 14,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 17,
+     "cantrips_known": 4
+    },
+    {
+     "level": 15,
+     "features": [
+      "Furie élémentaire améliorée"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 18,
+     "cantrips_known": 4
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 3,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 18,
+     "cantrips_known": 4
+    },
+    {
+     "level": 17,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 4,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 19,
+     "cantrips_known": 4
+    },
+    {
+     "level": 18,
+     "features": [
+      "Sorts bestiaux"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 4,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 20,
+     "cantrips_known": 4
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 4,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 21,
+     "cantrips_known": 4
+    },
+    {
+     "level": 20,
+     "features": [
+      "Archidruide"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "wild_shape_uses": 4,
+      "wild_shape_max_cr": 1
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 22,
+     "cantrips_known": 4
+    }
+   ]
+  },
+  "sorcerer": {
+   "hit_die": 6,
+   "fixed_hp": 4,
+   "mc_prereq": {
+    "charisma": 13
+   },
+   "caster_type": "full",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    6,
+    14,
+    18
+   ],
+   "multiclass_proficiencies_gained": [],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      2
+     ],
+     "prepared_spells": 2,
+     "cantrips_known": 4
+    },
+    {
+     "level": 2,
+     "features": [
+      "Métamagie",
+      "Source de magie"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 2
+     },
+     "spell_slots": [
+      3
+     ],
+     "prepared_spells": 4,
+     "cantrips_known": 4
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "sorcery_points": 3
+     },
+     "spell_slots": [
+      4,
+      2
+     ],
+     "prepared_spells": 6,
+     "cantrips_known": 4
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 4
+     },
+     "spell_slots": [
+      4,
+      3
+     ],
+     "prepared_spells": 7,
+     "cantrips_known": 5
+    },
+    {
+     "level": 5,
+     "features": [
+      "Restauration de sorcellerie"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 5
+     },
+     "spell_slots": [
+      4,
+      3,
+      2
+     ],
+     "prepared_spells": 9,
+     "cantrips_known": 5
+    },
+    {
+     "level": 6,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "sorcery_points": 6
+     },
+     "spell_slots": [
+      4,
+      3,
+      3
+     ],
+     "prepared_spells": 10,
+     "cantrips_known": 5
+    },
+    {
+     "level": 7,
+     "features": [
+      "Incarnation de la sorcellerie"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 7
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 11,
+     "cantrips_known": 5
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 8
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 12,
+     "cantrips_known": 5
+    },
+    {
+     "level": 9,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 9
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 14,
+     "cantrips_known": 5
+    },
+    {
+     "level": 10,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 10
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 15,
+     "cantrips_known": 6
+    },
+    {
+     "level": 11,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 11
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 6
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 12
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 6
+    },
+    {
+     "level": 13,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 13
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 17,
+     "cantrips_known": 6
+    },
+    {
+     "level": 14,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "sorcery_points": 14
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 17,
+     "cantrips_known": 6
+    },
+    {
+     "level": 15,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 15
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 18,
+     "cantrips_known": 6
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 16
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 18,
+     "cantrips_known": 6
+    },
+    {
+     "level": 17,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 17
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 19,
+     "cantrips_known": 6
+    },
+    {
+     "level": 18,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "sorcery_points": 18
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 20,
+     "cantrips_known": 6
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 19
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 21,
+     "cantrips_known": 6
+    },
+    {
+     "level": 20,
+     "features": [
+      "Apothéose arcanique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sorcery_points": 20
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 22,
+     "cantrips_known": 6
+    }
+   ]
+  },
+  "fighter": {
+   "hit_die": 10,
+   "fixed_hp": 6,
+   "mc_prereq": {
+    "any_of": [
+     {
+      "strength": 13
+     },
+     {
+      "dexterity": 13
+     }
+    ]
+   },
+   "caster_type": "none",
+   "asi_levels": [
+    4,
+    6,
+    8,
+    12,
+    14,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    7,
+    10,
+    15,
+    18
+   ],
+   "multiclass_proficiencies_gained": [
+    "light_armor",
+    "medium_armor",
+    "shields",
+    "martial_weapons"
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 2,
+      "weapon_mastery": 3
+     }
+    },
+    {
+     "level": 2,
+     "features": [
+      "Sursaut d'action"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 2,
+      "weapon_mastery": 3,
+      "action_surge": 1
+     }
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "second_wind": 2,
+      "weapon_mastery": 3,
+      "action_surge": 1
+     }
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 3,
+      "weapon_mastery": 4,
+      "action_surge": 1
+     }
+    },
+    {
+     "level": 5,
+     "features": [
+      "Attaque supplémentaire"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 3,
+      "weapon_mastery": 4,
+      "action_surge": 1
+     }
+    },
+    {
+     "level": 6,
+     "features": [
+      "Amélioration de caractéristiques / Don"
+     ],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 3,
+      "weapon_mastery": 4,
+      "action_surge": 1
+     }
+    },
+    {
+     "level": 7,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "second_wind": 3,
+      "weapon_mastery": 4,
+      "action_surge": 1
+     }
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 3,
+      "weapon_mastery": 4,
+      "action_surge": 1
+     }
+    },
+    {
+     "level": 9,
+     "features": [
+      "Indomptable",
+      "Maîtrise tactique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 3,
+      "weapon_mastery": 4,
+      "action_surge": 1,
+      "indomitable": 1
+     }
+    },
+    {
+     "level": 10,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 5,
+      "action_surge": 1,
+      "indomitable": 1
+     }
+    },
+    {
+     "level": 11,
+     "features": [
+      "Attaque supplémentaire (2)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 5,
+      "action_surge": 1,
+      "indomitable": 1
+     }
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 5,
+      "action_surge": 1,
+      "indomitable": 1
+     }
+    },
+    {
+     "level": 13,
+     "features": [
+      "Indomptable (2 utilisations)",
+      "Défense étudiée"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 5,
+      "action_surge": 1,
+      "indomitable": 2
+     }
+    },
+    {
+     "level": 14,
+     "features": [
+      "Amélioration de caractéristiques / Don"
+     ],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 5,
+      "action_surge": 1,
+      "indomitable": 2
+     }
+    },
+    {
+     "level": 15,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 5,
+      "action_surge": 1,
+      "indomitable": 2
+     }
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 6,
+      "action_surge": 1,
+      "indomitable": 2
+     }
+    },
+    {
+     "level": 17,
+     "features": [
+      "Sursaut d'action (2 utilisations)",
+      "Indomptable (3 utilisations)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 6,
+      "action_surge": 2,
+      "indomitable": 3
+     }
+    },
+    {
+     "level": 18,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 6,
+      "action_surge": 2,
+      "indomitable": 3
+     }
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 6,
+      "action_surge": 2,
+      "indomitable": 3
+     }
+    },
+    {
+     "level": 20,
+     "features": [
+      "Attaque supplémentaire (3)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "second_wind": 4,
+      "weapon_mastery": 6,
+      "action_surge": 2,
+      "indomitable": 3
+     }
+    }
+   ]
+  },
+  "wizard": {
+   "hit_die": 6,
+   "fixed_hp": 4,
+   "mc_prereq": {
+    "intelligence": 13
+   },
+   "caster_type": "full",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    6,
+    10,
+    14
+   ],
+   "multiclass_proficiencies_gained": [],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      2
+     ],
+     "prepared_spells": 4,
+     "cantrips_known": 3
+    },
+    {
+     "level": 2,
+     "features": [
+      "Érudit"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      3
+     ],
+     "prepared_spells": 5,
+     "cantrips_known": 3
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {},
+     "spell_slots": [
+      4,
+      2
+     ],
+     "prepared_spells": 6,
+     "cantrips_known": 3
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3
+     ],
+     "prepared_spells": 7,
+     "cantrips_known": 4
+    },
+    {
+     "level": 5,
+     "features": [
+      "Mémoriser un sort"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      2
+     ],
+     "prepared_spells": 9,
+     "cantrips_known": 4
+    },
+    {
+     "level": 6,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3
+     ],
+     "prepared_spells": 10,
+     "cantrips_known": 4
+    },
+    {
+     "level": 7,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 11,
+     "cantrips_known": 4
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 12,
+     "cantrips_known": 4
+    },
+    {
+     "level": 9,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 14,
+     "cantrips_known": 4
+    },
+    {
+     "level": 10,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 15,
+     "cantrips_known": 5
+    },
+    {
+     "level": 11,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 5
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "prepared_spells": 16,
+     "cantrips_known": 5
+    },
+    {
+     "level": 13,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 17,
+     "cantrips_known": 5
+    },
+    {
+     "level": 14,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 18,
+     "cantrips_known": 5
+    },
+    {
+     "level": 15,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 19,
+     "cantrips_known": 5
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 21,
+     "cantrips_known": 5
+    },
+    {
+     "level": 17,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 22,
+     "cantrips_known": 5
+    },
+    {
+     "level": 18,
+     "features": [
+      "Maîtrise des sorts"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 23,
+     "cantrips_known": 5
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "prepared_spells": 24,
+     "cantrips_known": 5
+    },
+    {
+     "level": 20,
+     "features": [
+      "Sorts de signature"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {},
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1
+     ],
+     "prepared_spells": 25,
+     "cantrips_known": 5
+    }
+   ]
+  },
+  "monk": {
+   "hit_die": 8,
+   "fixed_hp": 5,
+   "mc_prereq": {
+    "dexterity": 13,
+    "wisdom": 13
+   },
+   "caster_type": "none",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    6,
+    11,
+    17
+   ],
+   "multiclass_proficiencies_gained": [],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "martial_arts_die": 6
+     }
+    },
+    {
+     "level": 2,
+     "features": [
+      "Focalisation du Moine",
+      "Mouvement sans armure",
+      "Mobilité du Moine"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 2,
+      "martial_arts_die": 6,
+      "unarmored_movement_m": 3.0
+     }
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe",
+      "Dévier les attaques"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "focus_points": 3,
+      "martial_arts_die": 6,
+      "unarmored_movement_m": 3.0
+     }
+    },
+    {
+     "level": 4,
+     "features": [
+      "Chute ralentie"
+     ],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 4,
+      "martial_arts_die": 6,
+      "unarmored_movement_m": 3.0
+     }
+    },
+    {
+     "level": 5,
+     "features": [
+      "Attaque supplémentaire",
+      "Frappe étourdissante"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 5,
+      "martial_arts_die": 8,
+      "unarmored_movement_m": 3.0
+     }
+    },
+    {
+     "level": 6,
+     "features": [
+      "Frappes renforcées"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "focus_points": 6,
+      "martial_arts_die": 8,
+      "unarmored_movement_m": 4.5
+     }
+    },
+    {
+     "level": 7,
+     "features": [
+      "Esquive extraordinaire"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 7,
+      "martial_arts_die": 8,
+      "unarmored_movement_m": 4.5
+     }
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 8,
+      "martial_arts_die": 8,
+      "unarmored_movement_m": 4.5
+     }
+    },
+    {
+     "level": 9,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 9,
+      "martial_arts_die": 8,
+      "unarmored_movement_m": 4.5
+     }
+    },
+    {
+     "level": 10,
+     "features": [
+      "Concentration sur soi"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 10,
+      "martial_arts_die": 8,
+      "unarmored_movement_m": 6.0
+     }
+    },
+    {
+     "level": 11,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "focus_points": 11,
+      "martial_arts_die": 10,
+      "unarmored_movement_m": 6.0
+     }
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 12,
+      "martial_arts_die": 10,
+      "unarmored_movement_m": 6.0
+     }
+    },
+    {
+     "level": 13,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 13,
+      "martial_arts_die": 10,
+      "unarmored_movement_m": 6.0
+     }
+    },
+    {
+     "level": 14,
+     "features": [
+      "Âme de diamant (maîtrise de tous les jets de sauvegarde)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 14,
+      "martial_arts_die": 10,
+      "unarmored_movement_m": 7.5
+     }
+    },
+    {
+     "level": 15,
+     "features": [
+      "Focalisation parfaite"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 15,
+      "martial_arts_die": 10,
+      "unarmored_movement_m": 7.5
+     }
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 16,
+      "martial_arts_die": 10,
+      "unarmored_movement_m": 7.5
+     }
+    },
+    {
+     "level": 17,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "focus_points": 17,
+      "martial_arts_die": 12,
+      "unarmored_movement_m": 7.5
+     }
+    },
+    {
+     "level": 18,
+     "features": [
+      "Défense supérieure"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 18,
+      "martial_arts_die": 12,
+      "unarmored_movement_m": 9.0
+     }
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 19,
+      "martial_arts_die": 12,
+      "unarmored_movement_m": 9.0
+     }
+    },
+    {
+     "level": 20,
+     "features": [
+      "Corps et esprit"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "focus_points": 20,
+      "martial_arts_die": 12,
+      "unarmored_movement_m": 9.0
+     }
+    }
+   ]
+  },
+  "warlock": {
+   "hit_die": 8,
+   "fixed_hp": 5,
+   "mc_prereq": {
+    "charisma": 13
+   },
+   "caster_type": "pact",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    6,
+    10,
+    14
+   ],
+   "multiclass_proficiencies_gained": [
+    "light_armor"
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 1,
+      "pact_slots": 1,
+      "pact_slot_level": 1
+     },
+     "prepared_spells": 2,
+     "cantrips_known": 2
+    },
+    {
+     "level": 2,
+     "features": [
+      "Ruse magique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 3,
+      "pact_slots": 2,
+      "pact_slot_level": 1
+     },
+     "prepared_spells": 3,
+     "cantrips_known": 2
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe (Patron)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "invocations": 3,
+      "pact_slots": 2,
+      "pact_slot_level": 2
+     },
+     "prepared_spells": 4,
+     "cantrips_known": 2
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 3,
+      "pact_slots": 2,
+      "pact_slot_level": 2
+     },
+     "prepared_spells": 5,
+     "cantrips_known": 3
+    },
+    {
+     "level": 5,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 5,
+      "pact_slots": 2,
+      "pact_slot_level": 3
+     },
+     "prepared_spells": 6,
+     "cantrips_known": 3
+    },
+    {
+     "level": 6,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "invocations": 5,
+      "pact_slots": 2,
+      "pact_slot_level": 3
+     },
+     "prepared_spells": 7,
+     "cantrips_known": 3
+    },
+    {
+     "level": 7,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 6,
+      "pact_slots": 2,
+      "pact_slot_level": 4
+     },
+     "prepared_spells": 8,
+     "cantrips_known": 3
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 6,
+      "pact_slots": 2,
+      "pact_slot_level": 4
+     },
+     "prepared_spells": 9,
+     "cantrips_known": 3
+    },
+    {
+     "level": 9,
+     "features": [
+      "Contacter le patron"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 7,
+      "pact_slots": 2,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 10,
+     "cantrips_known": 3
+    },
+    {
+     "level": 10,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "invocations": 7,
+      "pact_slots": 2,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 10,
+     "cantrips_known": 4
+    },
+    {
+     "level": 11,
+     "features": [
+      "Arcanum mystique (niveau 6)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 7,
+      "pact_slots": 3,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 11,
+     "cantrips_known": 4
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 8,
+      "pact_slots": 3,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 11,
+     "cantrips_known": 4
+    },
+    {
+     "level": 13,
+     "features": [
+      "Arcanum mystique (niveau 7)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 8,
+      "pact_slots": 3,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 12,
+     "cantrips_known": 4
+    },
+    {
+     "level": 14,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "invocations": 8,
+      "pact_slots": 3,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 12,
+     "cantrips_known": 4
+    },
+    {
+     "level": 15,
+     "features": [
+      "Arcanum mystique (niveau 8)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 9,
+      "pact_slots": 3,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 13,
+     "cantrips_known": 4
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 9,
+      "pact_slots": 3,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 13,
+     "cantrips_known": 4
+    },
+    {
+     "level": 17,
+     "features": [
+      "Arcanum mystique (niveau 9)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 9,
+      "pact_slots": 4,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 14,
+     "cantrips_known": 4
+    },
+    {
+     "level": 18,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 10,
+      "pact_slots": 4,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 14,
+     "cantrips_known": 4
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 10,
+      "pact_slots": 4,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 15,
+     "cantrips_known": 4
+    },
+    {
+     "level": 20,
+     "features": [
+      "Maître occulte"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "invocations": 10,
+      "pact_slots": 4,
+      "pact_slot_level": 5
+     },
+     "prepared_spells": 15,
+     "cantrips_known": 4
+    }
+   ]
+  },
+  "paladin": {
+   "hit_die": 10,
+   "fixed_hp": 6,
+   "mc_prereq": {
+    "strength": 13,
+    "charisma": 13
+   },
+   "caster_type": "half",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    7,
+    15,
+    20
+   ],
+   "multiclass_proficiencies_gained": [
+    "light_armor",
+    "medium_armor",
+    "shields",
+    "martial_weapons"
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 5
+     },
+     "spell_slots": [
+      2
+     ],
+     "prepared_spells": 2
+    },
+    {
+     "level": 2,
+     "features": [
+      "Châtiment du Paladin",
+      "Style de combat"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 10
+     },
+     "spell_slots": [
+      2
+     ],
+     "prepared_spells": 3
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe (Serment)",
+      "Impulsion divine"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "lay_on_hands_pool": 15,
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      3
+     ],
+     "prepared_spells": 4
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 20,
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      3
+     ],
+     "prepared_spells": 5
+    },
+    {
+     "level": 5,
+     "features": [
+      "Attaque supplémentaire",
+      "Destrier fidèle"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 25,
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      4,
+      2
+     ],
+     "prepared_spells": 6
+    },
+    {
+     "level": 6,
+     "features": [
+      "Aura de protection"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 30,
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      4,
+      2
+     ],
+     "prepared_spells": 6
+    },
+    {
+     "level": 7,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "lay_on_hands_pool": 35,
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      4,
+      3
+     ],
+     "prepared_spells": 7
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 40,
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      4,
+      3
+     ],
+     "prepared_spells": 7
+    },
+    {
+     "level": 9,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 45,
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      4,
+      3,
+      2
+     ],
+     "prepared_spells": 9
+    },
+    {
+     "level": 10,
+     "features": [
+      "Aura de courage"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 50,
+      "channel_divinity": 2
+     },
+     "spell_slots": [
+      4,
+      3,
+      2
+     ],
+     "prepared_spells": 9
+    },
+    {
+     "level": 11,
+     "features": [
+      "Frappes radieuses"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 55,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3
+     ],
+     "prepared_spells": 10
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 60,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3
+     ],
+     "prepared_spells": 10
+    },
+    {
+     "level": 13,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 65,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 11
+    },
+    {
+     "level": 14,
+     "features": [
+      "Toucher restaurateur"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 70,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 11
+    },
+    {
+     "level": 15,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "lay_on_hands_pool": 75,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 12
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 80,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 12
+    },
+    {
+     "level": 17,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 85,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 14
+    },
+    {
+     "level": 18,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 90,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 14
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "lay_on_hands_pool": 95,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 15
+    },
+    {
+     "level": 20,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "lay_on_hands_pool": 100,
+      "channel_divinity": 3
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 15
+    }
+   ]
+  },
+  "ranger": {
+   "hit_die": 10,
+   "fixed_hp": 6,
+   "mc_prereq": {
+    "dexterity": 13,
+    "wisdom": 13
+   },
+   "caster_type": "half",
+   "asi_levels": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    7,
+    11,
+    15
+   ],
+   "multiclass_proficiencies_gained": [
+    "light_armor",
+    "medium_armor",
+    "shields",
+    "martial_weapons",
+    "skill_choice_ranger:1"
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 2
+     },
+     "spell_slots": [
+      2
+     ],
+     "prepared_spells": 2
+    },
+    {
+     "level": 2,
+     "features": [
+      "Explorateur accompli",
+      "Style de combat"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 2
+     },
+     "spell_slots": [
+      2
+     ],
+     "prepared_spells": 3
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "favored_enemy_uses": 2
+     },
+     "spell_slots": [
+      3
+     ],
+     "prepared_spells": 4
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 2
+     },
+     "spell_slots": [
+      3
+     ],
+     "prepared_spells": 5
+    },
+    {
+     "level": 5,
+     "features": [
+      "Attaque supplémentaire"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 3
+     },
+     "spell_slots": [
+      4,
+      2
+     ],
+     "prepared_spells": 6
+    },
+    {
+     "level": 6,
+     "features": [
+      "Vagabond"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 3
+     },
+     "spell_slots": [
+      4,
+      2
+     ],
+     "prepared_spells": 6
+    },
+    {
+     "level": 7,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "favored_enemy_uses": 3
+     },
+     "spell_slots": [
+      4,
+      3
+     ],
+     "prepared_spells": 7
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 3
+     },
+     "spell_slots": [
+      4,
+      3
+     ],
+     "prepared_spells": 7
+    },
+    {
+     "level": 9,
+     "features": [
+      "Expertise"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 4
+     },
+     "spell_slots": [
+      4,
+      3,
+      2
+     ],
+     "prepared_spells": 9
+    },
+    {
+     "level": 10,
+     "features": [
+      "Infatigable"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 4
+     },
+     "spell_slots": [
+      4,
+      3,
+      2
+     ],
+     "prepared_spells": 9
+    },
+    {
+     "level": 11,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "favored_enemy_uses": 4
+     },
+     "spell_slots": [
+      4,
+      3,
+      3
+     ],
+     "prepared_spells": 10
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 4
+     },
+     "spell_slots": [
+      4,
+      3,
+      3
+     ],
+     "prepared_spells": 10
+    },
+    {
+     "level": 13,
+     "features": [
+      "Chasseur implacable"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 5
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 11
+    },
+    {
+     "level": 14,
+     "features": [
+      "Voile de la nature"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 5
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 11
+    },
+    {
+     "level": 15,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "favored_enemy_uses": 5
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 12
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 5
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 12
+    },
+    {
+     "level": 17,
+     "features": [
+      "Chasseur précis"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 6
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 14
+    },
+    {
+     "level": 18,
+     "features": [
+      "Sens sauvages"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 6
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      1
+     ],
+     "prepared_spells": 14
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 6
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 15
+    },
+    {
+     "level": 20,
+     "features": [
+      "Tueur d'ennemis"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "favored_enemy_uses": 6
+     },
+     "spell_slots": [
+      4,
+      3,
+      3,
+      3,
+      2
+     ],
+     "prepared_spells": 15
+    }
+   ]
+  },
+  "rogue": {
+   "hit_die": 8,
+   "fixed_hp": 5,
+   "mc_prereq": {
+    "dexterity": 13
+   },
+   "caster_type": "none",
+   "asi_levels": [
+    4,
+    8,
+    10,
+    12,
+    16
+   ],
+   "subclass_levels": [
+    3,
+    9,
+    13,
+    17
+   ],
+   "multiclass_proficiencies_gained": [
+    "light_armor",
+    "skill_choice_rogue:1",
+    "thieves_tools"
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 1
+     }
+    },
+    {
+     "level": 2,
+     "features": [
+      "Ruse"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 1
+     }
+    },
+    {
+     "level": 3,
+     "features": [
+      "Sous-classe",
+      "Visée stable"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": true,
+     "subclass_feature": true,
+     "counters": {
+      "sneak_attack_dice": 2
+     }
+    },
+    {
+     "level": 4,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 2
+     }
+    },
+    {
+     "level": 5,
+     "features": [
+      "Frappe rusée",
+      "Esquive extraordinaire"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 3
+     }
+    },
+    {
+     "level": 6,
+     "features": [
+      "Expertise"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 3
+     }
+    },
+    {
+     "level": 7,
+     "features": [
+      "Talent fiable"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 4
+     }
+    },
+    {
+     "level": 8,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 4
+     }
+    },
+    {
+     "level": 9,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "sneak_attack_dice": 5
+     }
+    },
+    {
+     "level": 10,
+     "features": [
+      "Amélioration de caractéristiques / Don"
+     ],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 5
+     }
+    },
+    {
+     "level": 11,
+     "features": [
+      "Frappe rusée améliorée"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 6
+     }
+    },
+    {
+     "level": 12,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 6
+     }
+    },
+    {
+     "level": 13,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "sneak_attack_dice": 7
+     }
+    },
+    {
+     "level": 14,
+     "features": [
+      "Frappe rusée (nouveaux effets)"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 7
+     }
+    },
+    {
+     "level": 15,
+     "features": [
+      "Esprit fuyant"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 8
+     }
+    },
+    {
+     "level": 16,
+     "features": [],
+     "asi_or_feat": true,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 8
+     }
+    },
+    {
+     "level": 17,
+     "features": [],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": true,
+     "counters": {
+      "sneak_attack_dice": 9
+     }
+    },
+    {
+     "level": 18,
+     "features": [
+      "Insaisissable"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 9
+     }
+    },
+    {
+     "level": 19,
+     "features": [
+      "Don épique"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": true,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 10
+     }
+    },
+    {
+     "level": 20,
+     "features": [
+      "Coup de chance"
+     ],
+     "asi_or_feat": false,
+     "epic_boon": false,
+     "subclass_choice": false,
+     "subclass_feature": false,
+     "counters": {
+      "sneak_attack_dice": 10
+     }
+    }
+   ]
+  }
+ }
+}

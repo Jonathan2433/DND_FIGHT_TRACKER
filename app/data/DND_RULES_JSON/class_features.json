@@ -1,642 +1,2117 @@
 [
-  {
-    "id": "barbarian_rage",
-    "class_id": "barbarian",
-    "feature_key": "rage",
-    "name_fr": "Rage",
-    "name_en": "Rage",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "activation": "bonus_action",
-    "duration": {
-      "value": 10,
-      "unit": "minute"
-    },
-    "uses": {
-      "count_formula": "2",
-      "recharge": "long_rest"
-    },
-    "effects": {
-      "advantage_on": ["strength_checks", "strength_saving_throws"],
-      "melee_strength_damage_bonus": 2,
-      "damage_resistances": ["bludgeoning", "piercing", "slashing"],
-      "cannot_cast_spells": true,
-      "cannot_concentrate": true
-    },
-    "maintenance": {
-      "can_extend_with_bonus_action": true,
-      "can_extend_if_enemy_forced_to_save": true
-    }
+ {
+  "id": "barbarian_rage",
+  "class_id": "barbarian",
+  "feature_key": "rage",
+  "name_fr": "Rage",
+  "name_en": "Rage",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "activation": "bonus_action",
+  "duration": {
+   "value": 10,
+   "unit": "minute"
   },
-  {
-    "id": "barbarian_unarmored_defense",
-    "class_id": "barbarian",
-    "feature_key": "unarmored_defense",
-    "name_fr": "Défense sans armure",
-    "name_en": "Unarmored Defense",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "passive_effect": {
-      "base_ac_formula": "10 + dexterity_modifier + constitution_modifier",
-      "shield_allowed": true,
-      "requires_no_armor": true
-    }
+  "uses": {
+   "count_formula": "2",
+   "recharge": "long_rest"
   },
-  {
-    "id": "barbarian_weapon_mastery",
-    "class_id": "barbarian",
-    "feature_key": "weapon_mastery",
-    "name_fr": "Maîtrise d'armes",
-    "name_en": "Weapon Mastery",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 2,
-      "from": "weapons_with_which_you_have_proficiency"
-    },
-    "swap_rule": {
-      "can_change_on_long_rest": false
-    }
+  "effects": {
+   "advantage_on": [
+    "strength_checks",
+    "strength_saving_throws"
+   ],
+   "melee_strength_damage_bonus": 2,
+   "damage_resistances": [
+    "bludgeoning",
+    "piercing",
+    "slashing"
+   ],
+   "cannot_cast_spells": true,
+   "cannot_concentrate": true
   },
-
-  {
-    "id": "bard_bardic_inspiration",
-    "class_id": "bard",
-    "feature_key": "bardic_inspiration",
-    "name_fr": "Inspiration bardique",
-    "name_en": "Bardic Inspiration",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "activation": "bonus_action",
-    "range_feet": 60,
-    "target_rule": "one_other_creature_that_can_see_or_hear_you",
-    "die": "d6",
-    "uses": {
-      "count_formula": "charisma_modifier_minimum_1",
-      "recharge": "long_rest"
-    },
-    "duration": {
-      "value": 1,
-      "unit": "hour"
-    },
-    "limitations": {
-      "one_die_per_creature_at_a_time": true
-    }
-  },
-  {
-    "id": "bard_spellcasting",
-    "class_id": "bard",
-    "feature_key": "spellcasting",
-    "name_fr": "Lancement de sorts",
-    "name_en": "Spellcasting",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "spellcasting_type": "prepared",
-    "spellcasting_ability": "charisma",
-    "focus_options": ["musical_instrument"],
-    "level_1_data": {
-      "cantrips_known": 2,
-      "prepared_spells": 4,
-      "spell_slots": {
-        "1": 2
-      },
-      "spell_list_id": "bard"
-    }
-  },
-
-  {
-    "id": "cleric_spellcasting",
-    "class_id": "cleric",
-    "feature_key": "spellcasting",
-    "name_fr": "Lancement de sorts",
-    "name_en": "Spellcasting",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "spellcasting_type": "prepared",
-    "spellcasting_ability": "wisdom",
-    "focus_options": ["holy_symbol"],
-    "level_1_data": {
-      "cantrips_known": 3,
-      "prepared_spells": 4,
-      "spell_slots": {
-        "1": 2
-      },
-      "spell_list_id": "cleric"
-    }
-  },
-  {
-    "id": "cleric_divine_order",
-    "class_id": "cleric",
-    "feature_key": "divine_order",
-    "name_fr": "Ordre divin",
-    "name_en": "Divine Order",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 1,
-      "options": [
-        {
-          "id": "protector",
-          "name_fr": "Protecteur",
-          "name_en": "Protector",
-          "effects": {
-            "gain_armor_training": ["heavy"],
-            "gain_weapon_proficiencies": ["martial"]
-          }
-        },
-        {
-          "id": "thaumaturge",
-          "name_fr": "Thaumaturge",
-          "name_en": "Thaumaturge",
-          "effects": {
-            "gain_extra_cantrip_from_class_list": 1,
-            "add_wisdom_modifier_to_checks": ["arcana", "religion"]
-          }
-        }
-      ]
-    }
-  },
-
-  {
-    "id": "druid_spellcasting",
-    "class_id": "druid",
-    "feature_key": "spellcasting",
-    "name_fr": "Lancement de sorts",
-    "name_en": "Spellcasting",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "spellcasting_type": "prepared",
-    "spellcasting_ability": "wisdom",
-    "focus_options": ["druidic_focus"],
-    "level_1_data": {
-      "base_cantrips_known": 2,
-      "prepared_spells": 4,
-      "spell_slots": {
-        "1": 2
-      },
-      "spell_list_id": "druid"
-    }
-  },
-  {
-    "id": "druid_druidic",
-    "class_id": "druid",
-    "feature_key": "druidic",
-    "name_fr": "Druidique",
-    "name_en": "Druidic",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "effects": {
-      "gain_languages": ["druidic"]
-    }
-  },
-  {
-    "id": "druid_primal_order",
-    "class_id": "druid",
-    "feature_key": "primal_order",
-    "name_fr": "Ordre primordial",
-    "name_en": "Primal Order",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 1,
-      "options": [
-        {
-          "id": "magician",
-          "name_fr": "Magicien",
-          "name_en": "Magician",
-          "effects": {
-            "gain_extra_cantrip_from_class_list": 1,
-            "add_wisdom_modifier_to_checks": ["arcana", "nature"]
-          }
-        },
-        {
-          "id": "warden",
-          "name_fr": "Gardien",
-          "name_en": "Warden",
-          "effects": {
-            "gain_armor_training": ["medium"],
-            "gain_weapon_proficiencies": ["martial"]
-          }
-        }
-      ]
-    }
-  },
-
-  {
-    "id": "fighter_fighting_style",
-    "class_id": "fighter",
-    "feature_key": "fighting_style",
-    "name_fr": "Style de combat",
-    "name_en": "Fighting Style",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 1,
-      "options_ref": "fighting_styles"
-    }
-  },
-  {
-    "id": "fighter_second_wind",
-    "class_id": "fighter",
-    "feature_key": "second_wind",
-    "name_fr": "Second souffle",
-    "name_en": "Second Wind",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "activation": "bonus_action",
-    "uses": {
-      "count_formula": "2",
-      "recharge": "long_rest",
-      "regain_on_short_rest": 1
-    },
-    "effects": {
-      "heal_formula": "1d10 + fighter_level"
-    }
-  },
-  {
-    "id": "fighter_weapon_mastery",
-    "class_id": "fighter",
-    "feature_key": "weapon_mastery",
-    "name_fr": "Maîtrise d'armes",
-    "name_en": "Weapon Mastery",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 3,
-      "from": "weapons_with_which_you_have_proficiency"
-    },
-    "swap_rule": {
-      "can_change_on_long_rest": true
-    }
-  },
-
-  {
-    "id": "monk_martial_arts",
-    "class_id": "monk",
-    "feature_key": "martial_arts",
-    "name_fr": "Arts martiaux",
-    "name_en": "Martial Arts",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "qualified_weapons": {
-      "simple_melee": true,
-      "martial_melee_with_light_property": true
-    },
-    "requirements": {
-      "no_armor": true,
-      "no_shield": true,
-      "must_be_unarmed_or_only_wielding_monk_weapons": true
-    },
-    "effects": {
-      "bonus_unarmed_strike": {
-        "activation": "bonus_action"
-      },
-      "martial_arts_die": "d6",
-      "dexterity_can_replace_strength_for_unarmed_and_monk_weapons": true
-    }
-  },
-  {
-    "id": "monk_unarmored_defense",
-    "class_id": "monk",
-    "feature_key": "unarmored_defense",
-    "name_fr": "Défense sans armure",
-    "name_en": "Unarmored Defense",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "passive_effect": {
-      "base_ac_formula": "10 + dexterity_modifier + wisdom_modifier",
-      "requires_no_armor": true,
-      "requires_no_shield": true
-    }
-  },
-
-  {
-    "id": "paladin_lay_on_hands",
-    "class_id": "paladin",
-    "feature_key": "lay_on_hands",
-    "name_fr": "Imposition des mains",
-    "name_en": "Lay on Hands",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "activation": "bonus_action",
-    "pool": {
-      "hit_points": 5
-    },
-    "target_rule": "creature_within_touch_including_constructs_and_undead"
-  },
-  {
-    "id": "paladin_spellcasting",
-    "class_id": "paladin",
-    "feature_key": "spellcasting",
-    "name_fr": "Lancement de sorts",
-    "name_en": "Spellcasting",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "spellcasting_type": "prepared",
-    "spellcasting_ability": "charisma",
-    "focus_options": ["holy_symbol"],
-    "level_1_data": {
-      "prepared_spells": 2,
-      "spell_slots": {
-        "1": 2
-      },
-      "spell_list_id": "paladin"
-    }
-  },
-  {
-    "id": "paladin_weapon_mastery",
-    "class_id": "paladin",
-    "feature_key": "weapon_mastery",
-    "name_fr": "Maîtrise d'armes",
-    "name_en": "Weapon Mastery",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 2,
-      "from": "weapons_with_which_you_have_proficiency"
-    },
-    "swap_rule": {
-      "can_change_on_long_rest": true
-    }
-  },
-
-  {
-    "id": "ranger_spellcasting",
-    "class_id": "ranger",
-    "feature_key": "spellcasting",
-    "name_fr": "Lancement de sorts",
-    "name_en": "Spellcasting",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "spellcasting_type": "prepared",
-    "spellcasting_ability": "wisdom",
-    "focus_options": ["druidic_focus"],
-    "level_1_data": {
-      "prepared_spells": 2,
-      "spell_slots": {
-        "1": 2
-      },
-      "spell_list_id": "ranger"
-    }
-  },
-  {
-    "id": "ranger_favored_enemy",
-    "class_id": "ranger",
-    "feature_key": "favored_enemy",
-    "name_fr": "Ennemi juré",
-    "name_en": "Favored Enemy",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "effects": {
-      "always_prepared_spells": ["hunters_mark"],
-      "free_casts": [
-        {
-          "spell_id": "hunters_mark",
-          "count_formula": "2",
-          "recharge": "long_rest"
-        }
-      ]
-    }
-  },
-  {
-    "id": "ranger_weapon_mastery",
-    "class_id": "ranger",
-    "feature_key": "weapon_mastery",
-    "name_fr": "Maîtrise d'armes",
-    "name_en": "Weapon Mastery",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 2,
-      "from": "weapons_with_which_you_have_proficiency"
-    },
-    "swap_rule": {
-      "can_change_on_long_rest": false
-    }
-  },
-
-  {
-    "id": "rogue_expertise",
-    "class_id": "rogue",
-    "feature_key": "expertise",
-    "name_fr": "Expertise",
-    "name_en": "Expertise",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 2,
-      "from": "current_skill_proficiencies_only"
-    },
-    "effects": {
-      "double_proficiency_bonus": true
-    }
-  },
-  {
-    "id": "rogue_sneak_attack",
-    "class_id": "rogue",
-    "feature_key": "sneak_attack",
-    "name_fr": "Attaque sournoise",
-    "name_en": "Sneak Attack",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "frequency": "once_per_turn",
-    "damage": {
-      "extra_dice": "1d6",
-      "damage_type": "same_as_weapon"
-    },
-    "trigger": {
-      "requires_attack_roll": true,
-      "requires_weapon_type": ["finesse", "ranged"],
-      "requires_advantage": true
-    }
-  },
-  {
-    "id": "rogue_thieves_cant",
-    "class_id": "rogue",
-    "feature_key": "thieves_cant",
-    "name_fr": "Argot des voleurs",
-    "name_en": "Thieves' Cant",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "effects": {
-      "gain_languages": ["thieves_cant"],
-      "gain_additional_language": {
-        "choose": 1,
-        "from_category": "standard_languages"
-      }
-    }
-  },
-  {
-    "id": "rogue_weapon_mastery",
-    "class_id": "rogue",
-    "feature_key": "weapon_mastery",
-    "name_fr": "Maîtrise d'armes",
-    "name_en": "Weapon Mastery",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 2,
-      "from": "weapons_with_which_you_have_proficiency"
-    },
-    "swap_rule": {
-      "can_change_on_long_rest": false
-    }
-  },
-
-  {
-    "id": "sorcerer_spellcasting",
-    "class_id": "sorcerer",
-    "feature_key": "spellcasting",
-    "name_fr": "Lancement de sorts",
-    "name_en": "Spellcasting",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "spellcasting_type": "prepared",
-    "spellcasting_ability": "charisma",
-    "focus_options": ["arcane_focus"],
-    "level_1_data": {
-      "cantrips_known": 4,
-      "prepared_spells": 2,
-      "spell_slots": {
-        "1": 2
-      },
-      "spell_list_id": "sorcerer"
-    }
-  },
-  {
-    "id": "sorcerer_innate_sorcery",
-    "class_id": "sorcerer",
-    "feature_key": "innate_sorcery",
-    "name_fr": "Sorcellerie innée",
-    "name_en": "Innate Sorcery",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "activation": "bonus_action",
-    "duration": {
-      "value": 1,
-      "unit": "minute"
-    },
-    "uses": {
-      "count_formula": "2",
-      "recharge": "long_rest"
-    },
-    "effects": {
-      "sorcerer_spell_save_dc_bonus": 1,
-      "advantage_on_sorcerer_spell_attack_rolls": true
-    }
-  },
-
-  {
-    "id": "warlock_eldritch_invocations",
-    "class_id": "warlock",
-    "feature_key": "eldritch_invocations",
-    "name_fr": "Invocations occultes",
-    "name_en": "Eldritch Invocations",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "selection": {
-      "choose": 1,
-      "options_ref": "eldritch_invocations"
-    }
-  },
-  {
-    "id": "warlock_pact_magic",
-    "class_id": "warlock",
-    "feature_key": "pact_magic",
-    "name_fr": "Magie de pacte",
-    "name_en": "Pact Magic",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "spellcasting_type": "prepared",
-    "spellcasting_ability": "charisma",
-    "focus_options": ["arcane_focus"],
-    "level_1_data": {
-      "cantrips_known": 2,
-      "prepared_spells": 2,
-      "pact_slots": 1,
-      "pact_slot_level": 1,
-      "spell_list_id": "warlock"
-    }
-  },
-
-  {
-    "id": "wizard_spellcasting",
-    "class_id": "wizard",
-    "feature_key": "spellcasting",
-    "name_fr": "Lancement de sorts",
-    "name_en": "Spellcasting",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "spellcasting_type": "prepared_from_spellbook",
-    "spellcasting_ability": "intelligence",
-    "focus_options": ["arcane_focus"],
-    "level_1_data": {
-      "cantrips_known": 3,
-      "spellbook_starting_spells_known": 6,
-      "prepared_spells": 4,
-      "spell_slots": {
-        "1": 2
-      },
-      "spell_list_id": "wizard"
-    }
-  },
-  {
-    "id": "wizard_ritual_adept",
-    "class_id": "wizard",
-    "feature_key": "ritual_adept",
-    "name_fr": "Adepte des rituels",
-    "name_en": "Ritual Adept",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "effects": {
-      "can_cast_ritual_tag_spells_from_spellbook_without_preparing": true,
-      "must_read_from_spellbook": true
-    }
-  },
-  {
-    "id": "wizard_arcane_recovery",
-    "class_id": "wizard",
-    "feature_key": "arcane_recovery",
-    "name_fr": "Récupération arcanique",
-    "name_en": "Arcane Recovery",
-    "rules_version": "dnd_5_2024",
-    "entity_type": "class_feature",
-    "level": 1,
-    "trigger": "short_rest",
-    "effects": {
-      "recover_expended_spell_slots_combined_level_formula": "half_wizard_level_rounded_up",
-      "cannot_recover_slots_level_6_or_higher": true
-    }
+  "maintenance": {
+   "can_extend_with_bonus_action": true,
+   "can_extend_if_enemy_forced_to_save": true
   }
+ },
+ {
+  "id": "barbarian_unarmored_defense",
+  "class_id": "barbarian",
+  "feature_key": "unarmored_defense",
+  "name_fr": "Défense sans armure",
+  "name_en": "Unarmored Defense",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "passive_effect": {
+   "base_ac_formula": "10 + dexterity_modifier + constitution_modifier",
+   "shield_allowed": true,
+   "requires_no_armor": true
+  }
+ },
+ {
+  "id": "barbarian_weapon_mastery",
+  "class_id": "barbarian",
+  "feature_key": "weapon_mastery",
+  "name_fr": "Maîtrise d'armes",
+  "name_en": "Weapon Mastery",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 2,
+   "from": "weapons_with_which_you_have_proficiency"
+  },
+  "swap_rule": {
+   "can_change_on_long_rest": false
+  }
+ },
+ {
+  "id": "bard_bardic_inspiration",
+  "class_id": "bard",
+  "feature_key": "bardic_inspiration",
+  "name_fr": "Inspiration bardique",
+  "name_en": "Bardic Inspiration",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "activation": "bonus_action",
+  "range_feet": 60,
+  "target_rule": "one_other_creature_that_can_see_or_hear_you",
+  "die": "d6",
+  "uses": {
+   "count_formula": "charisma_modifier_minimum_1",
+   "recharge": "long_rest"
+  },
+  "duration": {
+   "value": 1,
+   "unit": "hour"
+  },
+  "limitations": {
+   "one_die_per_creature_at_a_time": true
+  }
+ },
+ {
+  "id": "bard_spellcasting",
+  "class_id": "bard",
+  "feature_key": "spellcasting",
+  "name_fr": "Lancement de sorts",
+  "name_en": "Spellcasting",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "spellcasting_type": "prepared",
+  "spellcasting_ability": "charisma",
+  "focus_options": [
+   "musical_instrument"
+  ],
+  "level_1_data": {
+   "cantrips_known": 2,
+   "prepared_spells": 4,
+   "spell_slots": {
+    "1": 2
+   },
+   "spell_list_id": "bard"
+  }
+ },
+ {
+  "id": "cleric_spellcasting",
+  "class_id": "cleric",
+  "feature_key": "spellcasting",
+  "name_fr": "Lancement de sorts",
+  "name_en": "Spellcasting",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "spellcasting_type": "prepared",
+  "spellcasting_ability": "wisdom",
+  "focus_options": [
+   "holy_symbol"
+  ],
+  "level_1_data": {
+   "cantrips_known": 3,
+   "prepared_spells": 4,
+   "spell_slots": {
+    "1": 2
+   },
+   "spell_list_id": "cleric"
+  }
+ },
+ {
+  "id": "cleric_divine_order",
+  "class_id": "cleric",
+  "feature_key": "divine_order",
+  "name_fr": "Ordre divin",
+  "name_en": "Divine Order",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 1,
+   "options": [
+    {
+     "id": "protector",
+     "name_fr": "Protecteur",
+     "name_en": "Protector",
+     "effects": {
+      "gain_armor_training": [
+       "heavy"
+      ],
+      "gain_weapon_proficiencies": [
+       "martial"
+      ]
+     }
+    },
+    {
+     "id": "thaumaturge",
+     "name_fr": "Thaumaturge",
+     "name_en": "Thaumaturge",
+     "effects": {
+      "gain_extra_cantrip_from_class_list": 1,
+      "add_wisdom_modifier_to_checks": [
+       "arcana",
+       "religion"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "druid_spellcasting",
+  "class_id": "druid",
+  "feature_key": "spellcasting",
+  "name_fr": "Lancement de sorts",
+  "name_en": "Spellcasting",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "spellcasting_type": "prepared",
+  "spellcasting_ability": "wisdom",
+  "focus_options": [
+   "druidic_focus"
+  ],
+  "level_1_data": {
+   "base_cantrips_known": 2,
+   "prepared_spells": 4,
+   "spell_slots": {
+    "1": 2
+   },
+   "spell_list_id": "druid"
+  }
+ },
+ {
+  "id": "druid_druidic",
+  "class_id": "druid",
+  "feature_key": "druidic",
+  "name_fr": "Druidique",
+  "name_en": "Druidic",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "effects": {
+   "gain_languages": [
+    "druidic"
+   ]
+  }
+ },
+ {
+  "id": "druid_primal_order",
+  "class_id": "druid",
+  "feature_key": "primal_order",
+  "name_fr": "Ordre primordial",
+  "name_en": "Primal Order",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 1,
+   "options": [
+    {
+     "id": "magician",
+     "name_fr": "Magicien",
+     "name_en": "Magician",
+     "effects": {
+      "gain_extra_cantrip_from_class_list": 1,
+      "add_wisdom_modifier_to_checks": [
+       "arcana",
+       "nature"
+      ]
+     }
+    },
+    {
+     "id": "warden",
+     "name_fr": "Gardien",
+     "name_en": "Warden",
+     "effects": {
+      "gain_armor_training": [
+       "medium"
+      ],
+      "gain_weapon_proficiencies": [
+       "martial"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "fighter_fighting_style",
+  "class_id": "fighter",
+  "feature_key": "fighting_style",
+  "name_fr": "Style de combat",
+  "name_en": "Fighting Style",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 1,
+   "options_ref": "fighting_styles"
+  }
+ },
+ {
+  "id": "fighter_second_wind",
+  "class_id": "fighter",
+  "feature_key": "second_wind",
+  "name_fr": "Second souffle",
+  "name_en": "Second Wind",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "activation": "bonus_action",
+  "uses": {
+   "count_formula": "2",
+   "recharge": "long_rest",
+   "regain_on_short_rest": 1
+  },
+  "effects": {
+   "heal_formula": "1d10 + fighter_level"
+  }
+ },
+ {
+  "id": "fighter_weapon_mastery",
+  "class_id": "fighter",
+  "feature_key": "weapon_mastery",
+  "name_fr": "Maîtrise d'armes",
+  "name_en": "Weapon Mastery",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 3,
+   "from": "weapons_with_which_you_have_proficiency"
+  },
+  "swap_rule": {
+   "can_change_on_long_rest": true
+  }
+ },
+ {
+  "id": "monk_martial_arts",
+  "class_id": "monk",
+  "feature_key": "martial_arts",
+  "name_fr": "Arts martiaux",
+  "name_en": "Martial Arts",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "qualified_weapons": {
+   "simple_melee": true,
+   "martial_melee_with_light_property": true
+  },
+  "requirements": {
+   "no_armor": true,
+   "no_shield": true,
+   "must_be_unarmed_or_only_wielding_monk_weapons": true
+  },
+  "effects": {
+   "bonus_unarmed_strike": {
+    "activation": "bonus_action"
+   },
+   "martial_arts_die": "d6",
+   "dexterity_can_replace_strength_for_unarmed_and_monk_weapons": true
+  }
+ },
+ {
+  "id": "monk_unarmored_defense",
+  "class_id": "monk",
+  "feature_key": "unarmored_defense",
+  "name_fr": "Défense sans armure",
+  "name_en": "Unarmored Defense",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "passive_effect": {
+   "base_ac_formula": "10 + dexterity_modifier + wisdom_modifier",
+   "requires_no_armor": true,
+   "requires_no_shield": true
+  }
+ },
+ {
+  "id": "paladin_lay_on_hands",
+  "class_id": "paladin",
+  "feature_key": "lay_on_hands",
+  "name_fr": "Imposition des mains",
+  "name_en": "Lay on Hands",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "activation": "bonus_action",
+  "pool": {
+   "hit_points": 5
+  },
+  "target_rule": "creature_within_touch_including_constructs_and_undead"
+ },
+ {
+  "id": "paladin_spellcasting",
+  "class_id": "paladin",
+  "feature_key": "spellcasting",
+  "name_fr": "Lancement de sorts",
+  "name_en": "Spellcasting",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "spellcasting_type": "prepared",
+  "spellcasting_ability": "charisma",
+  "focus_options": [
+   "holy_symbol"
+  ],
+  "level_1_data": {
+   "prepared_spells": 2,
+   "spell_slots": {
+    "1": 2
+   },
+   "spell_list_id": "paladin"
+  }
+ },
+ {
+  "id": "paladin_weapon_mastery",
+  "class_id": "paladin",
+  "feature_key": "weapon_mastery",
+  "name_fr": "Maîtrise d'armes",
+  "name_en": "Weapon Mastery",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 2,
+   "from": "weapons_with_which_you_have_proficiency"
+  },
+  "swap_rule": {
+   "can_change_on_long_rest": true
+  }
+ },
+ {
+  "id": "ranger_spellcasting",
+  "class_id": "ranger",
+  "feature_key": "spellcasting",
+  "name_fr": "Lancement de sorts",
+  "name_en": "Spellcasting",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "spellcasting_type": "prepared",
+  "spellcasting_ability": "wisdom",
+  "focus_options": [
+   "druidic_focus"
+  ],
+  "level_1_data": {
+   "prepared_spells": 2,
+   "spell_slots": {
+    "1": 2
+   },
+   "spell_list_id": "ranger"
+  }
+ },
+ {
+  "id": "ranger_favored_enemy",
+  "class_id": "ranger",
+  "feature_key": "favored_enemy",
+  "name_fr": "Ennemi juré",
+  "name_en": "Favored Enemy",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "effects": {
+   "always_prepared_spells": [
+    "hunters_mark"
+   ],
+   "free_casts": [
+    {
+     "spell_id": "hunters_mark",
+     "count_formula": "2",
+     "recharge": "long_rest"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ranger_weapon_mastery",
+  "class_id": "ranger",
+  "feature_key": "weapon_mastery",
+  "name_fr": "Maîtrise d'armes",
+  "name_en": "Weapon Mastery",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 2,
+   "from": "weapons_with_which_you_have_proficiency"
+  },
+  "swap_rule": {
+   "can_change_on_long_rest": false
+  }
+ },
+ {
+  "id": "rogue_expertise",
+  "class_id": "rogue",
+  "feature_key": "expertise",
+  "name_fr": "Expertise",
+  "name_en": "Expertise",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 2,
+   "from": "current_skill_proficiencies_only"
+  },
+  "effects": {
+   "double_proficiency_bonus": true
+  }
+ },
+ {
+  "id": "rogue_sneak_attack",
+  "class_id": "rogue",
+  "feature_key": "sneak_attack",
+  "name_fr": "Attaque sournoise",
+  "name_en": "Sneak Attack",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "frequency": "once_per_turn",
+  "damage": {
+   "extra_dice": "1d6",
+   "damage_type": "same_as_weapon"
+  },
+  "trigger": {
+   "requires_attack_roll": true,
+   "requires_weapon_type": [
+    "finesse",
+    "ranged"
+   ],
+   "requires_advantage": true
+  }
+ },
+ {
+  "id": "rogue_thieves_cant",
+  "class_id": "rogue",
+  "feature_key": "thieves_cant",
+  "name_fr": "Argot des voleurs",
+  "name_en": "Thieves' Cant",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "effects": {
+   "gain_languages": [
+    "thieves_cant"
+   ],
+   "gain_additional_language": {
+    "choose": 1,
+    "from_category": "standard_languages"
+   }
+  }
+ },
+ {
+  "id": "rogue_weapon_mastery",
+  "class_id": "rogue",
+  "feature_key": "weapon_mastery",
+  "name_fr": "Maîtrise d'armes",
+  "name_en": "Weapon Mastery",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 2,
+   "from": "weapons_with_which_you_have_proficiency"
+  },
+  "swap_rule": {
+   "can_change_on_long_rest": false
+  }
+ },
+ {
+  "id": "sorcerer_spellcasting",
+  "class_id": "sorcerer",
+  "feature_key": "spellcasting",
+  "name_fr": "Lancement de sorts",
+  "name_en": "Spellcasting",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "spellcasting_type": "prepared",
+  "spellcasting_ability": "charisma",
+  "focus_options": [
+   "arcane_focus"
+  ],
+  "level_1_data": {
+   "cantrips_known": 4,
+   "prepared_spells": 2,
+   "spell_slots": {
+    "1": 2
+   },
+   "spell_list_id": "sorcerer"
+  }
+ },
+ {
+  "id": "sorcerer_innate_sorcery",
+  "class_id": "sorcerer",
+  "feature_key": "innate_sorcery",
+  "name_fr": "Sorcellerie innée",
+  "name_en": "Innate Sorcery",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "activation": "bonus_action",
+  "duration": {
+   "value": 1,
+   "unit": "minute"
+  },
+  "uses": {
+   "count_formula": "2",
+   "recharge": "long_rest"
+  },
+  "effects": {
+   "sorcerer_spell_save_dc_bonus": 1,
+   "advantage_on_sorcerer_spell_attack_rolls": true
+  }
+ },
+ {
+  "id": "warlock_eldritch_invocations",
+  "class_id": "warlock",
+  "feature_key": "eldritch_invocations",
+  "name_fr": "Invocations occultes",
+  "name_en": "Eldritch Invocations",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "selection": {
+   "choose": 1,
+   "options_ref": "eldritch_invocations"
+  }
+ },
+ {
+  "id": "warlock_pact_magic",
+  "class_id": "warlock",
+  "feature_key": "pact_magic",
+  "name_fr": "Magie de pacte",
+  "name_en": "Pact Magic",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "spellcasting_type": "prepared",
+  "spellcasting_ability": "charisma",
+  "focus_options": [
+   "arcane_focus"
+  ],
+  "level_1_data": {
+   "cantrips_known": 2,
+   "prepared_spells": 2,
+   "pact_slots": 1,
+   "pact_slot_level": 1,
+   "spell_list_id": "warlock"
+  }
+ },
+ {
+  "id": "wizard_spellcasting",
+  "class_id": "wizard",
+  "feature_key": "spellcasting",
+  "name_fr": "Lancement de sorts",
+  "name_en": "Spellcasting",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "spellcasting_type": "prepared_from_spellbook",
+  "spellcasting_ability": "intelligence",
+  "focus_options": [
+   "arcane_focus"
+  ],
+  "level_1_data": {
+   "cantrips_known": 3,
+   "spellbook_starting_spells_known": 6,
+   "prepared_spells": 4,
+   "spell_slots": {
+    "1": 2
+   },
+   "spell_list_id": "wizard"
+  }
+ },
+ {
+  "id": "wizard_ritual_adept",
+  "class_id": "wizard",
+  "feature_key": "ritual_adept",
+  "name_fr": "Adepte des rituels",
+  "name_en": "Ritual Adept",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "effects": {
+   "can_cast_ritual_tag_spells_from_spellbook_without_preparing": true,
+   "must_read_from_spellbook": true
+  }
+ },
+ {
+  "id": "wizard_arcane_recovery",
+  "class_id": "wizard",
+  "feature_key": "arcane_recovery",
+  "name_fr": "Récupération arcanique",
+  "name_en": "Arcane Recovery",
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 1,
+  "trigger": "short_rest",
+  "effects": {
+   "recover_expended_spell_slots_combined_level_formula": "half_wizard_level_rounded_up",
+   "cannot_recover_slots_level_6_or_higher": true
+  }
+ },
+ {
+  "id": "barbarian_l2_attaque_temeraire",
+  "class_id": "barbarian",
+  "feature_key": "attaque_temeraire",
+  "name_fr": "Attaque téméraire",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l2_sens_du_danger",
+  "class_id": "barbarian",
+  "feature_key": "sens_du_danger",
+  "name_fr": "Sens du danger",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l3_fureur_primale",
+  "class_id": "barbarian",
+  "feature_key": "fureur_primale",
+  "name_fr": "Fureur primale",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 3,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l5_attaque_supplementaire",
+  "class_id": "barbarian",
+  "feature_key": "attaque_supplementaire",
+  "name_fr": "Attaque supplémentaire",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l5_mouvement_rapide",
+  "class_id": "barbarian",
+  "feature_key": "mouvement_rapide",
+  "name_fr": "Mouvement rapide",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l7_instinct_sauvage",
+  "class_id": "barbarian",
+  "feature_key": "instinct_sauvage",
+  "name_fr": "Instinct sauvage",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 7,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l7_bond_instinctif",
+  "class_id": "barbarian",
+  "feature_key": "bond_instinctif",
+  "name_fr": "Bond instinctif",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 7,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l9_frappe_brutale",
+  "class_id": "barbarian",
+  "feature_key": "frappe_brutale",
+  "name_fr": "Frappe brutale",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 9,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l11_rage_implacable",
+  "class_id": "barbarian",
+  "feature_key": "rage_implacable",
+  "name_fr": "Rage implacable",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 11,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l13_frappe_brutale_amelioree",
+  "class_id": "barbarian",
+  "feature_key": "frappe_brutale_amelioree",
+  "name_fr": "Frappe brutale améliorée",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 13,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l15_rage_persistante",
+  "class_id": "barbarian",
+  "feature_key": "rage_persistante",
+  "name_fr": "Rage persistante",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 15,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l17_frappe_brutale_amelioree",
+  "class_id": "barbarian",
+  "feature_key": "frappe_brutale_amelioree",
+  "name_fr": "Frappe brutale améliorée",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 17,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l18_puissance_indomptable",
+  "class_id": "barbarian",
+  "feature_key": "puissance_indomptable",
+  "name_fr": "Puissance indomptable",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 18,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l19_don_epique",
+  "class_id": "barbarian",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "barbarian_l20_champion_primordial",
+  "class_id": "barbarian",
+  "feature_key": "champion_primordial",
+  "name_fr": "Champion primordial",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "bard_l2_expertise",
+  "class_id": "bard",
+  "feature_key": "expertise",
+  "name_fr": "Expertise",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "bard_l2_touche_a_tout",
+  "class_id": "bard",
+  "feature_key": "touche_a_tout",
+  "name_fr": "Touche-à-tout",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "bard_l5_source_d_inspiration",
+  "class_id": "bard",
+  "feature_key": "source_d_inspiration",
+  "name_fr": "Source d'inspiration",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "bard_l7_contre_charme",
+  "class_id": "bard",
+  "feature_key": "contre_charme",
+  "name_fr": "Contre-charme",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 7,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "bard_l9_expertise",
+  "class_id": "bard",
+  "feature_key": "expertise",
+  "name_fr": "Expertise",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 9,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "bard_l10_secrets_magiques",
+  "class_id": "bard",
+  "feature_key": "secrets_magiques",
+  "name_fr": "Secrets magiques",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 10,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "bard_l18_inspiration_superieure",
+  "class_id": "bard",
+  "feature_key": "inspiration_superieure",
+  "name_fr": "Inspiration supérieure",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 18,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "bard_l19_don_epique",
+  "class_id": "bard",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "bard_l20_mots_de_la_creation",
+  "class_id": "bard",
+  "feature_key": "mots_de_la_creation",
+  "name_fr": "Mots de la Création",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "cleric_l2_impulsion_divine",
+  "class_id": "cleric",
+  "feature_key": "impulsion_divine",
+  "name_fr": "Impulsion divine",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "cleric_l5_calciner_les_morts_vivants",
+  "class_id": "cleric",
+  "feature_key": "calciner_les_morts_vivants",
+  "name_fr": "Calciner les morts-vivants",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "cleric_l7_frappes_benies",
+  "class_id": "cleric",
+  "feature_key": "frappes_benies",
+  "name_fr": "Frappes bénies",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 7,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "cleric_l10_intervention_divine",
+  "class_id": "cleric",
+  "feature_key": "intervention_divine",
+  "name_fr": "Intervention divine",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 10,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "cleric_l14_frappes_benies_ameliorees",
+  "class_id": "cleric",
+  "feature_key": "frappes_benies_ameliorees",
+  "name_fr": "Frappes bénies améliorées",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 14,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "cleric_l19_don_epique",
+  "class_id": "cleric",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "cleric_l20_intervention_divine_superieure",
+  "class_id": "cleric",
+  "feature_key": "intervention_divine_superieure",
+  "name_fr": "Intervention divine supérieure",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "druid_l2_forme_sauvage",
+  "class_id": "druid",
+  "feature_key": "forme_sauvage",
+  "name_fr": "Forme sauvage",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "druid_l5_resurgence_sauvage",
+  "class_id": "druid",
+  "feature_key": "resurgence_sauvage",
+  "name_fr": "Résurgence sauvage",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "druid_l7_furie_elementaire",
+  "class_id": "druid",
+  "feature_key": "furie_elementaire",
+  "name_fr": "Furie élémentaire",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 7,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "druid_l15_furie_elementaire_amelioree",
+  "class_id": "druid",
+  "feature_key": "furie_elementaire_amelioree",
+  "name_fr": "Furie élémentaire améliorée",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 15,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "druid_l18_sorts_bestiaux",
+  "class_id": "druid",
+  "feature_key": "sorts_bestiaux",
+  "name_fr": "Sorts bestiaux",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 18,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "druid_l19_don_epique",
+  "class_id": "druid",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "druid_l20_archidruide",
+  "class_id": "druid",
+  "feature_key": "archidruide",
+  "name_fr": "Archidruide",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "sorcerer_l2_metamagie",
+  "class_id": "sorcerer",
+  "feature_key": "metamagie",
+  "name_fr": "Métamagie",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "sorcerer_l2_source_de_magie",
+  "class_id": "sorcerer",
+  "feature_key": "source_de_magie",
+  "name_fr": "Source de magie",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "sorcerer_l5_restauration_de_sorcellerie",
+  "class_id": "sorcerer",
+  "feature_key": "restauration_de_sorcellerie",
+  "name_fr": "Restauration de sorcellerie",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "sorcerer_l7_incarnation_de_la_sorcellerie",
+  "class_id": "sorcerer",
+  "feature_key": "incarnation_de_la_sorcellerie",
+  "name_fr": "Incarnation de la sorcellerie",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 7,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "sorcerer_l19_don_epique",
+  "class_id": "sorcerer",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "sorcerer_l20_apotheose_arcanique",
+  "class_id": "sorcerer",
+  "feature_key": "apotheose_arcanique",
+  "name_fr": "Apothéose arcanique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l2_sursaut_d_action",
+  "class_id": "fighter",
+  "feature_key": "sursaut_d_action",
+  "name_fr": "Sursaut d'action",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l5_attaque_supplementaire",
+  "class_id": "fighter",
+  "feature_key": "attaque_supplementaire",
+  "name_fr": "Attaque supplémentaire",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l6_amelioration_de_caracteristiques_don",
+  "class_id": "fighter",
+  "feature_key": "amelioration_de_caracteristiques_don",
+  "name_fr": "Amélioration de caractéristiques / Don",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 6,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l9_indomptable",
+  "class_id": "fighter",
+  "feature_key": "indomptable",
+  "name_fr": "Indomptable",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 9,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l9_maitrise_tactique",
+  "class_id": "fighter",
+  "feature_key": "maitrise_tactique",
+  "name_fr": "Maîtrise tactique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 9,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l11_attaque_supplementaire_2",
+  "class_id": "fighter",
+  "feature_key": "attaque_supplementaire_2",
+  "name_fr": "Attaque supplémentaire (2)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 11,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l13_indomptable_2_utilisations",
+  "class_id": "fighter",
+  "feature_key": "indomptable_2_utilisations",
+  "name_fr": "Indomptable (2 utilisations)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 13,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l13_defense_etudiee",
+  "class_id": "fighter",
+  "feature_key": "defense_etudiee",
+  "name_fr": "Défense étudiée",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 13,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l14_amelioration_de_caracteristiques_don",
+  "class_id": "fighter",
+  "feature_key": "amelioration_de_caracteristiques_don",
+  "name_fr": "Amélioration de caractéristiques / Don",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 14,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l17_sursaut_d_action_2_utilisations",
+  "class_id": "fighter",
+  "feature_key": "sursaut_d_action_2_utilisations",
+  "name_fr": "Sursaut d'action (2 utilisations)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 17,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l17_indomptable_3_utilisations",
+  "class_id": "fighter",
+  "feature_key": "indomptable_3_utilisations",
+  "name_fr": "Indomptable (3 utilisations)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 17,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l19_don_epique",
+  "class_id": "fighter",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "fighter_l20_attaque_supplementaire_3",
+  "class_id": "fighter",
+  "feature_key": "attaque_supplementaire_3",
+  "name_fr": "Attaque supplémentaire (3)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "wizard_l2_erudit",
+  "class_id": "wizard",
+  "feature_key": "erudit",
+  "name_fr": "Érudit",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "wizard_l5_memoriser_un_sort",
+  "class_id": "wizard",
+  "feature_key": "memoriser_un_sort",
+  "name_fr": "Mémoriser un sort",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "wizard_l18_maitrise_des_sorts",
+  "class_id": "wizard",
+  "feature_key": "maitrise_des_sorts",
+  "name_fr": "Maîtrise des sorts",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 18,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "wizard_l19_don_epique",
+  "class_id": "wizard",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "wizard_l20_sorts_de_signature",
+  "class_id": "wizard",
+  "feature_key": "sorts_de_signature",
+  "name_fr": "Sorts de signature",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l2_focalisation_du_moine",
+  "class_id": "monk",
+  "feature_key": "focalisation_du_moine",
+  "name_fr": "Focalisation du Moine",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l2_mouvement_sans_armure",
+  "class_id": "monk",
+  "feature_key": "mouvement_sans_armure",
+  "name_fr": "Mouvement sans armure",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l2_mobilite_du_moine",
+  "class_id": "monk",
+  "feature_key": "mobilite_du_moine",
+  "name_fr": "Mobilité du Moine",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l3_devier_les_attaques",
+  "class_id": "monk",
+  "feature_key": "devier_les_attaques",
+  "name_fr": "Dévier les attaques",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 3,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l4_chute_ralentie",
+  "class_id": "monk",
+  "feature_key": "chute_ralentie",
+  "name_fr": "Chute ralentie",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 4,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l5_attaque_supplementaire",
+  "class_id": "monk",
+  "feature_key": "attaque_supplementaire",
+  "name_fr": "Attaque supplémentaire",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l5_frappe_etourdissante",
+  "class_id": "monk",
+  "feature_key": "frappe_etourdissante",
+  "name_fr": "Frappe étourdissante",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l6_frappes_renforcees",
+  "class_id": "monk",
+  "feature_key": "frappes_renforcees",
+  "name_fr": "Frappes renforcées",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 6,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l7_esquive_extraordinaire",
+  "class_id": "monk",
+  "feature_key": "esquive_extraordinaire",
+  "name_fr": "Esquive extraordinaire",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 7,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l10_concentration_sur_soi",
+  "class_id": "monk",
+  "feature_key": "concentration_sur_soi",
+  "name_fr": "Concentration sur soi",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 10,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l14_ame_de_diamant_maitrise_de_tous_les_jets_de_sauvegarde",
+  "class_id": "monk",
+  "feature_key": "ame_de_diamant_maitrise_de_tous_les_jets_de_sauvegarde",
+  "name_fr": "Âme de diamant (maîtrise de tous les jets de sauvegarde)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 14,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l15_focalisation_parfaite",
+  "class_id": "monk",
+  "feature_key": "focalisation_parfaite",
+  "name_fr": "Focalisation parfaite",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 15,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l18_defense_superieure",
+  "class_id": "monk",
+  "feature_key": "defense_superieure",
+  "name_fr": "Défense supérieure",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 18,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l19_don_epique",
+  "class_id": "monk",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "monk_l20_corps_et_esprit",
+  "class_id": "monk",
+  "feature_key": "corps_et_esprit",
+  "name_fr": "Corps et esprit",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "warlock_l2_ruse_magique",
+  "class_id": "warlock",
+  "feature_key": "ruse_magique",
+  "name_fr": "Ruse magique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "warlock_l9_contacter_le_patron",
+  "class_id": "warlock",
+  "feature_key": "contacter_le_patron",
+  "name_fr": "Contacter le patron",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 9,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "warlock_l11_arcanum_mystique_niveau_6",
+  "class_id": "warlock",
+  "feature_key": "arcanum_mystique_niveau_6",
+  "name_fr": "Arcanum mystique (niveau 6)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 11,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "warlock_l13_arcanum_mystique_niveau_7",
+  "class_id": "warlock",
+  "feature_key": "arcanum_mystique_niveau_7",
+  "name_fr": "Arcanum mystique (niveau 7)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 13,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "warlock_l15_arcanum_mystique_niveau_8",
+  "class_id": "warlock",
+  "feature_key": "arcanum_mystique_niveau_8",
+  "name_fr": "Arcanum mystique (niveau 8)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 15,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "warlock_l17_arcanum_mystique_niveau_9",
+  "class_id": "warlock",
+  "feature_key": "arcanum_mystique_niveau_9",
+  "name_fr": "Arcanum mystique (niveau 9)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 17,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "warlock_l19_don_epique",
+  "class_id": "warlock",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "warlock_l20_maitre_occulte",
+  "class_id": "warlock",
+  "feature_key": "maitre_occulte",
+  "name_fr": "Maître occulte",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l2_chatiment_du_paladin",
+  "class_id": "paladin",
+  "feature_key": "chatiment_du_paladin",
+  "name_fr": "Châtiment du Paladin",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l2_style_de_combat",
+  "class_id": "paladin",
+  "feature_key": "style_de_combat",
+  "name_fr": "Style de combat",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l3_impulsion_divine",
+  "class_id": "paladin",
+  "feature_key": "impulsion_divine",
+  "name_fr": "Impulsion divine",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 3,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l5_attaque_supplementaire",
+  "class_id": "paladin",
+  "feature_key": "attaque_supplementaire",
+  "name_fr": "Attaque supplémentaire",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l5_destrier_fidele",
+  "class_id": "paladin",
+  "feature_key": "destrier_fidele",
+  "name_fr": "Destrier fidèle",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l6_aura_de_protection",
+  "class_id": "paladin",
+  "feature_key": "aura_de_protection",
+  "name_fr": "Aura de protection",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 6,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l10_aura_de_courage",
+  "class_id": "paladin",
+  "feature_key": "aura_de_courage",
+  "name_fr": "Aura de courage",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 10,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l11_frappes_radieuses",
+  "class_id": "paladin",
+  "feature_key": "frappes_radieuses",
+  "name_fr": "Frappes radieuses",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 11,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l14_toucher_restaurateur",
+  "class_id": "paladin",
+  "feature_key": "toucher_restaurateur",
+  "name_fr": "Toucher restaurateur",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 14,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "paladin_l19_don_epique",
+  "class_id": "paladin",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l2_explorateur_accompli",
+  "class_id": "ranger",
+  "feature_key": "explorateur_accompli",
+  "name_fr": "Explorateur accompli",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l2_style_de_combat",
+  "class_id": "ranger",
+  "feature_key": "style_de_combat",
+  "name_fr": "Style de combat",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l5_attaque_supplementaire",
+  "class_id": "ranger",
+  "feature_key": "attaque_supplementaire",
+  "name_fr": "Attaque supplémentaire",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l6_vagabond",
+  "class_id": "ranger",
+  "feature_key": "vagabond",
+  "name_fr": "Vagabond",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 6,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l9_expertise",
+  "class_id": "ranger",
+  "feature_key": "expertise",
+  "name_fr": "Expertise",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 9,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l10_infatigable",
+  "class_id": "ranger",
+  "feature_key": "infatigable",
+  "name_fr": "Infatigable",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 10,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l13_chasseur_implacable",
+  "class_id": "ranger",
+  "feature_key": "chasseur_implacable",
+  "name_fr": "Chasseur implacable",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 13,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l14_voile_de_la_nature",
+  "class_id": "ranger",
+  "feature_key": "voile_de_la_nature",
+  "name_fr": "Voile de la nature",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 14,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l17_chasseur_precis",
+  "class_id": "ranger",
+  "feature_key": "chasseur_precis",
+  "name_fr": "Chasseur précis",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 17,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l18_sens_sauvages",
+  "class_id": "ranger",
+  "feature_key": "sens_sauvages",
+  "name_fr": "Sens sauvages",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 18,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l19_don_epique",
+  "class_id": "ranger",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "ranger_l20_tueur_d_ennemis",
+  "class_id": "ranger",
+  "feature_key": "tueur_d_ennemis",
+  "name_fr": "Tueur d'ennemis",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l2_ruse",
+  "class_id": "rogue",
+  "feature_key": "ruse",
+  "name_fr": "Ruse",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 2,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l3_visee_stable",
+  "class_id": "rogue",
+  "feature_key": "visee_stable",
+  "name_fr": "Visée stable",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 3,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l5_frappe_rusee",
+  "class_id": "rogue",
+  "feature_key": "frappe_rusee",
+  "name_fr": "Frappe rusée",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l5_esquive_extraordinaire",
+  "class_id": "rogue",
+  "feature_key": "esquive_extraordinaire",
+  "name_fr": "Esquive extraordinaire",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 5,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l6_expertise",
+  "class_id": "rogue",
+  "feature_key": "expertise",
+  "name_fr": "Expertise",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 6,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l7_talent_fiable",
+  "class_id": "rogue",
+  "feature_key": "talent_fiable",
+  "name_fr": "Talent fiable",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 7,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l10_amelioration_de_caracteristiques_don",
+  "class_id": "rogue",
+  "feature_key": "amelioration_de_caracteristiques_don",
+  "name_fr": "Amélioration de caractéristiques / Don",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 10,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l11_frappe_rusee_amelioree",
+  "class_id": "rogue",
+  "feature_key": "frappe_rusee_amelioree",
+  "name_fr": "Frappe rusée améliorée",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 11,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l14_frappe_rusee_nouveaux_effets",
+  "class_id": "rogue",
+  "feature_key": "frappe_rusee_nouveaux_effets",
+  "name_fr": "Frappe rusée (nouveaux effets)",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 14,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l15_esprit_fuyant",
+  "class_id": "rogue",
+  "feature_key": "esprit_fuyant",
+  "name_fr": "Esprit fuyant",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 15,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l18_insaisissable",
+  "class_id": "rogue",
+  "feature_key": "insaisissable",
+  "name_fr": "Insaisissable",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 18,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l19_don_epique",
+  "class_id": "rogue",
+  "feature_key": "don_epique",
+  "name_fr": "Don épique",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 19,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ },
+ {
+  "id": "rogue_l20_coup_de_chance",
+  "class_id": "rogue",
+  "feature_key": "coup_de_chance",
+  "name_fr": "Coup de chance",
+  "name_en": null,
+  "rules_version": "dnd_5_2024",
+  "entity_type": "class_feature",
+  "level": 20,
+  "source": "recherche-dd-2024-et-actual-plays.md (SRD 5.2/5.2.1 + tables PHB 2024 reproduites)",
+  "description_todo": "Description non reproduite — PHB 2024 fermé (nom et niveau sourcés uniquement)."
+ }
 ]
