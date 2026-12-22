@@ -54,9 +54,24 @@ class CharacterTemplate(db.Model):
     character_class = db.Column(db.String(50))
     race = db.Column(db.String(50))
     level = db.Column(db.Integer, default=1)
+    # Lot G (2026-12-22) : niveaux par classe (multiclassage) et journal
+    # des montées de niveau (avec les PDF régénérés, versionnés).
+    class_levels_json = db.Column(db.Text)
+    level_history_json = db.Column(db.Text)
     notes = db.Column(db.Text)
     private_notes = db.Column(db.Text)
     player_private_notes = db.Column(db.Text)
+    # Lot F (2026-12-22) — Wiki second cerveau : prévu / avéré / fils
+    # ouverts, secret MJ et pin de carte (masquable par le MJ).
+    wiki_prevu = db.Column(db.Text)
+    wiki_avere = db.Column(db.Text)
+    wiki_fils_ouverts = db.Column(db.Text)
+    wiki_mj_secret = db.Column(db.Text)
+    map_label = db.Column(db.String(150))
+    map_pin_x = db.Column(db.Float)
+    map_pin_y = db.Column(db.Float)
+    pin_visible_players = db.Column(db.Boolean, default=True, nullable=False)
+
     personality_traits = db.Column(db.Text)
     ideals = db.Column(db.Text)
     bonds = db.Column(db.Text)
